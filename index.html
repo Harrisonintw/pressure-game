@@ -3,478 +3,404 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#ffe7d4">
-<title>Turn Over! 翻身大作戰</title>
+<meta name="theme-color" content="#5b8cff">
+<title>Turn Over Puzzle 翻身解謎</title>
 <style>
-:root{--ink:#2d2a4a;--sub:#6b6785;--bg:#ffe7d4;--card:#fff;--sun:#ffcc33;--sunD:#e2a800;--teal:#1fa39b;--coral:#ff6b6b;--ok:#25b46e;--warn:#ff9f1c;--bad:#ef476f;--lilac:#8f7cf7}
+:root{--ink:#1d2550;--sub:#5d6690;--sky:#5b8cff;--sky2:#7fa6ff;--board:#eef3ff;--g:#2ec27e;--o:#ffa630;--r:#ff5a5f;--foam:#ffd84d;--foamD:#e0b520}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;color:var(--ink);font-family:"Arial Rounded MT Bold","SF Pro Rounded","PingFang TC","Noto Sans TC",-apple-system,sans-serif;-webkit-user-select:none;user-select:none}
-body{background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
-radial-gradient(circle at 10% 14%,#ffd9bd 0 70px,transparent 71px),radial-gradient(circle at 92% 22%,#ffd9bd 0 46px,transparent 47px),
-radial-gradient(circle at 85% 78%,#ffdcc2 0 100px,transparent 101px),radial-gradient(circle at 6% 70%,#ffdcc2 0 56px,transparent 57px),
-radial-gradient(circle at 50% 104%,#ffd9bd 0 80px,transparent 81px)}
-#app{position:relative;max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:0 14px}
-header{display:flex;align-items:center;gap:8px;padding:10px 0 6px;flex:none}
-.logo{display:flex;align-items:center;gap:6px;font-weight:900;font-size:18px}
-.logo svg{width:34px;height:34px}
-header .sp{flex:1}
-.seg{display:flex;background:#fff;border-radius:99px;padding:3px;box-shadow:0 3px 0 rgba(45,42,74,.12)}
-.seg button{border:0;background:none;font:inherit;font-weight:800;font-size:13px;color:var(--sub);padding:6px 11px;border-radius:99px;cursor:pointer}
+html,body{height:100%;overflow:hidden;font-family:"Arial Rounded MT Bold","SF Pro Rounded","PingFang TC","Noto Sans TC",-apple-system,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.5px);background-size:26px 26px}
+#app{position:relative;max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:0 12px}
+.top{display:flex;align-items:center;gap:8px;padding:10px 0 8px;flex:none}
+.chip{background:#fff;border-radius:16px;padding:8px 12px;font-weight:900;font-size:15px;box-shadow:0 4px 0 rgba(29,37,80,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}
+.ib{width:40px;height:40px;flex:none;border-radius:14px;border:0;background:#fff;box-shadow:0 4px 0 rgba(29,37,80,.18);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.ib:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(29,37,80,.18)}
+.ib svg{width:22px;height:22px}
+.ib.y{background:var(--foam);box-shadow:0 4px 0 var(--foamD)}
+.seg{display:flex;background:#fff;border-radius:14px;padding:3px;box-shadow:0 4px 0 rgba(29,37,80,.18)}
+.seg button{border:0;background:none;font:inherit;font-weight:900;font-size:12px;color:var(--sub);padding:7px 9px;border-radius:11px;cursor:pointer}
 .seg button.on{background:var(--ink);color:#fff}
-.rbtn{width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 0 rgba(45,42,74,.12);display:grid;place-items:center;cursor:pointer}
-.rbtn svg{width:20px;height:20px}
-main{flex:1;min-height:0;display:flex;flex-direction:column}
-.fade{animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-h1{font-size:30px;line-height:1.2;font-weight:900}
-.lead{color:var(--sub);font-size:15px;line-height:1.55;margin-top:8px;font-family:-apple-system,"PingFang TC",sans-serif;font-weight:500}
-.btn{appearance:none;border:0;border-radius:20px;background:var(--sun);color:var(--ink);font:inherit;font-weight:900;font-size:19px;padding:15px 22px;cursor:pointer;box-shadow:0 6px 0 var(--sunD);transition:transform .08s,box-shadow .08s,opacity .2s}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--sunD)}
-.btn:disabled{opacity:.45;pointer-events:none}
-.btn.coral{background:var(--coral);color:#fff;box-shadow:0 6px 0 #d94b4b}
-.btn.coral:active{box-shadow:0 2px 0 #d94b4b}
-.btn.big{font-size:24px;padding:18px 22px}
-.card{background:var(--card);border-radius:28px;box-shadow:0 6px 0 rgba(45,42,74,.1)}
-/* start */
-.start{flex:1;display:flex;flex-direction:column;padding-top:8px}
-.hero{flex:1;min-height:200px;display:flex;align-items:center;justify-content:center}
-.hero svg{width:100%;max-height:300px}
-.note{font-size:12px;color:var(--sub);margin-top:10px;font-family:-apple-system,"PingFang TC",sans-serif}
-/* round */
-.guide{display:flex;align-items:flex-start;gap:8px;min-height:92px;flex:none;padding-top:2px}
-.guide .cp{width:62px;height:62px;flex:none}
-.bub{position:relative;flex:1;background:#fff;border-radius:20px;padding:11px 14px;font-size:15px;line-height:1.45;font-weight:800;box-shadow:0 4px 0 rgba(45,42,74,.1);min-height:58px}
-.bub::before{content:"";position:absolute;left:-9px;top:20px;border:9px solid transparent;border-left:0;border-right-color:#fff}
-.bub small{display:block;font-weight:600;font-size:13px;color:var(--sub);margin-top:4px;font-family:-apple-system,"PingFang TC",sans-serif}
-.bub.pop{animation:bump .35s}
-@keyframes bump{40%{transform:scale(1.04)}}
-.hint{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--sun);box-shadow:0 3px 0 var(--sunD);display:grid;place-items:center;cursor:pointer;margin-top:10px}
-.hint svg{width:20px;height:20px}
-.hint.hide{visibility:hidden}
-.stage{flex:1;min-height:0;position:relative;overflow:hidden;margin-top:8px}
-.stage canvas,.stage>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-.readout{flex:none;min-height:8px}
-.bar{flex:none;display:flex;align-items:center;gap:12px;padding:12px 0 14px}
-.dots{display:flex;align-items:center;gap:7px;flex:1}
-.dots i{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #e9c9ae}
-.dots i.done{background:var(--teal);box-shadow:none}
-.dots i.cur{width:30px;height:30px;background:none;box-shadow:none}
-.dots i.cur svg{width:30px;height:30px}
-.bar .btn{min-width:150px}
-.popx{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:26px;font-weight:900;padding:8px 18px;border-radius:99px;background:#fff;box-shadow:0 5px 0 rgba(45,42,74,.15);white-space:nowrap;pointer-events:none;animation:popx 1.6s ease-out forwards;z-index:3}
-@keyframes popx{0%{transform:translate(-50%,-30%) scale(.4);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15);opacity:1}28%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-90%);opacity:0}}
-.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.gauge{background:#fff;border-radius:16px;padding:8px 10px;box-shadow:0 4px 0 rgba(45,42,74,.08)}
-.gauge b{display:flex;justify-content:space-between;font-size:13px}
-.gauge b span{font-variant-numeric:tabular-nums}
-.gauge .tr{height:9px;border-radius:9px;background:#f1ece6;margin-top:6px;overflow:hidden}
-.gauge .tr i{display:block;height:100%;border-radius:9px;transition:width .1s,background .2s}
-.stars{display:inline-flex;gap:3px;vertical-align:middle}
-.stars svg{width:22px;height:22px}
-/* final */
-.final{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding-bottom:14px}
-.trophy{text-align:center;padding:16px 14px 14px;margin-top:4px}
-.trophy .cp{width:110px;height:110px;margin:0 auto}
-.trophy .big{font-size:40px;font-weight:900;margin-top:4px}
-.trophy .big svg{width:34px;height:34px;vertical-align:-4px}
-.badge{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:10px;animation:fade .4s ease both}
-.badge .ic{width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center}
-.badge .ic svg{width:30px;height:30px}
-.badge b{display:block;font-size:16px;line-height:1.3}
-.badge small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;font-family:-apple-system,"PingFang TC",sans-serif}
-.keep{margin-top:12px;background:#c8202f;color:#fff;text-align:center;border-radius:22px;padding:14px;font-weight:900;font-size:20px;line-height:1.15;letter-spacing:.04em}
-.fine{font-size:11.5px;color:var(--sub);line-height:1.5;margin-top:12px;font-family:-apple-system,"PingFang TC",sans-serif}
-#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.btn{border:0;border-radius:18px;font:inherit;font-weight:900;font-size:20px;padding:15px 20px;background:var(--foam);color:var(--ink);box-shadow:0 6px 0 var(--foamD);cursor:pointer;width:100%}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--foamD)}
+.btn.w{background:#fff;box-shadow:0 6px 0 rgba(29,37,80,.2)}
+.title{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;color:#fff;padding-bottom:30px}
+.title h1{font-size:44px;line-height:1.05;text-shadow:0 5px 0 rgba(29,37,80,.25)}
+.title p{font-size:16px;opacity:.95;line-height:1.5}
+.logoTiles{display:grid;grid-template-columns:repeat(4,46px);gap:6px;margin-bottom:6px}
+.logoTiles i{height:46px;border-radius:12px;box-shadow:0 5px 0 rgba(29,37,80,.25);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.title .btn{max-width:320px;margin-top:10px}
+.title small{opacity:.85;font-size:12px}
+.map{flex:1;position:relative}
+.map svg.path{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);text-align:center;cursor:pointer}
+.node .disc{width:78px;height:78px;margin:0 auto;border-radius:26px;background:#fff;box-shadow:0 7px 0 rgba(29,37,80,.25);display:grid;place-items:center;font-size:32px;font-weight:900}
+.node.cur .disc{background:var(--foam);box-shadow:0 7px 0 var(--foamD);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.node.lock{cursor:default}.node.lock .disc{background:#c9d6ff;color:#8b98c9}
+.node .nm{margin-top:10px;color:#fff;font-weight:900;font-size:15px;text-shadow:0 2px 0 rgba(29,37,80,.3);white-space:nowrap}
+.node .st{display:flex;justify-content:center;gap:2px;margin-top:4px}
+.st svg{width:20px;height:20px}
+.goal{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:9px 12px;font-weight:900;font-size:15px;box-shadow:0 4px 0 rgba(29,37,80,.15);flex:none}
+.goal .dot{width:14px;height:14px;border-radius:5px;background:var(--g);flex:none}
+.goal .cnt{margin-left:auto;color:var(--sub);font-size:13px;white-space:nowrap}
+.boardWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 0}
+.board{position:relative;background:var(--board);border-radius:26px;padding:12px;box-shadow:0 8px 0 rgba(29,37,80,.22)}
+.grid{position:relative;display:grid;gap:5px}
+.cell{position:relative;border-radius:12px}
+.cell.body{background:#ffe1cc;box-shadow:inset 0 -4px 0 rgba(29,37,80,.08)}
+.cell.gap{background:repeating-linear-gradient(45deg,#ffe9da 0 6px,#fff6ef 6px 12px);box-shadow:inset 0 0 0 2px #f2cdb5}
+.cell .pr{position:absolute;inset:18%;border-radius:50%;transition:background .25s,transform .25s}
+.cell .bone{position:absolute;right:2px;top:2px;width:15px;height:15px}
+.cell .bone svg{width:100%;height:100%}
+.cell .foam{position:absolute;inset:-1px;border-radius:12px;background-color:var(--foam);background-image:radial-gradient(circle,rgba(255,255,255,.55) 0 2.5px,transparent 3px);background-size:12px 12px;box-shadow:inset 0 -4px 0 var(--foamD);opacity:.95;animation:place .25s}
+@keyframes place{from{transform:scale(1.25);opacity:0}}
+.cell .foam.lock{background-color:#cfd8f7;box-shadow:inset 0 -4px 0 #a9b6e6;animation:none}
+.cell.face{background:#ffd3b5}
+.cell.face svg{position:absolute;inset:6%;width:88%;height:88%}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.cell.drop{outline:3px dashed var(--ink);outline-offset:-2px}
+.cell.bad{outline:3px solid var(--r);outline-offset:-2px}
+.tray{flex:none;display:flex;justify-content:center;gap:16px;background:rgba(255,255,255,.28);border-radius:22px;padding:12px;min-height:88px;align-items:center}
+.piece{display:grid;gap:4px;cursor:grab;touch-action:none;transition:opacity .2s}
+.piece i{border-radius:10px;background-color:var(--foam);background-image:radial-gradient(circle,rgba(255,255,255,.55) 0 2.5px,transparent 3px);background-size:12px 12px;box-shadow:inset 0 -4px 0 var(--foamD)}
+.piece.used{opacity:.22;pointer-events:none}
+.ghost{position:fixed;z-index:20;pointer-events:none;display:grid;gap:5px;opacity:.92}
+.ghost i{border-radius:12px;background:var(--foam);box-shadow:inset 0 -4px 0 var(--foamD),0 8px 14px rgba(29,37,80,.3)}
+.legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;color:#fff;font-size:12px;font-weight:800;padding:8px 0 10px;flex:none}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.sched{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:10px 0 12px}
+.night{background:#fff;border-radius:24px;padding:12px;box-shadow:0 8px 0 rgba(29,37,80,.22)}
+.slots{display:grid;gap:6px}
+.slot{aspect-ratio:1/1.1;border-radius:14px;background:var(--board);box-shadow:inset 0 0 0 2px #d5def7;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.slot.fill{background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}
+.slot.drop{box-shadow:inset 0 0 0 3px var(--sky);background:#e3ecff}
+.slot svg{width:88%;height:70%}
+.slot b{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:11px;color:var(--sub)}
+.meter{display:grid;gap:6px;margin-top:12px;align-items:center}
+.mlab{font-size:12.5px;font-weight:900;display:flex;align-items:center;gap:4px;white-space:nowrap;padding-right:4px}
+.mlab .w{font-size:10.5px;color:#fff;background:var(--r);border-radius:6px;padding:1px 5px}
+.mc{height:24px;border-radius:8px;background:#f0f3fb;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;transition:background .2s}
+.mc.lo{background:#ffd27a}.mc.hi{background:#ff8f5a}.mc.vh{background:#d94a7a}.mc.x{background:var(--r);animation:shake .4s}
+.cards{display:flex;justify-content:space-between;gap:6px;flex:none}
+.card{flex:1;background:#fff;border-radius:16px;padding:6px 2px 7px;box-shadow:0 5px 0 rgba(29,37,80,.2);text-align:center;cursor:grab;touch-action:none;transition:transform .12s}
+.card svg{width:100%;height:50px}
+.card b{display:block;font-size:12px}
+.card.sel{background:var(--foam);box-shadow:0 5px 0 var(--foamD);transform:translateY(-5px)}
+.rule{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;flex:none}
+.rule span{background:rgba(255,255,255,.92);border-radius:10px;padding:5px 8px;font-size:12px;font-weight:900}
+.rule i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.ov{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(29,37,80,.35);animation:fi .25s}
+@keyframes fi{from{opacity:0}}
+.panel{background:#fff;border-radius:28px;padding:22px 20px;width:90%;max-width:360px;text-align:center;box-shadow:0 10px 0 rgba(29,37,80,.25);animation:popin .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+.panel .lv{font-size:13px;font-weight:900;color:var(--sky);letter-spacing:.06em}
+.panel h2{font-size:28px;margin:4px 0 8px}
+.panel p{font-size:15px;line-height:1.5;color:var(--sub);margin-bottom:16px}
+.panel p b{color:var(--ink)}
+.panel .bigst{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.panel .bigst svg{width:46px;height:46px;opacity:0;animation:sin .4s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes sin{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+.panel .row{display:flex;gap:10px}
+.panel .row .btn{font-size:17px;padding:13px}
+.panel .ico{display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0 12px}
+.toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:10px 16px;font-weight:900;font-size:18px;box-shadow:0 6px 0 rgba(29,37,80,.2);z-index:9;white-space:nowrap;animation:tst 1.5s forwards;pointer-events:none}
+@keyframes tst{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%)}}
+.final{flex:1;overflow-y:auto;padding:6px 0 16px;display:flex;flex-direction:column;gap:10px}
+.final .hd{text-align:center;color:#fff;padding:8px 0}
+.final .hd h2{font-size:32px;text-shadow:0 4px 0 rgba(29,37,80,.25)}
+.final .hd .tot{font-size:22px;font-weight:900;margin-top:4px}
+.badge{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 5px 0 rgba(29,37,80,.18);animation:popin .4s both}
+.badge .bi{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;flex:none}
+.badge .bi svg{width:30px;height:30px}
+.badge b{display:block;font-size:16px}
+.badge small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px;line-height:1.35}
+.fine{color:#fff;opacity:.85;font-size:11.5px;line-height:1.5;text-align:center}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 </style>
 </head>
 <body>
-<canvas id="confetti"></canvas>
+<canvas id="cf"></canvas>
 <div id="app">
-  <header>
-    <div class="logo" id="logo"></div><div class="sp"></div>
-    <div class="seg"><button id="lzh">中文</button><button id="len">EN</button></div>
-    <button class="rbtn" id="snd" aria-label="sound"></button>
-  </header>
+  <div class="top" id="top"></div>
   <main id="main"></main>
 </div>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
-const D = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = a => a[Math.floor(Math.random() * a.length)];
 let LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh', SOUND = true;
 const L = (zh, en) => LANG === 'zh' ? zh : en;
-const SVGF = "'Arial Rounded MT Bold','SF Pro Rounded','PingFang TC','Noto Sans TC',sans-serif";
-const INK = '#2d2a4a', FONT = '"Arial Rounded MT Bold","SF Pro Rounded","PingFang TC","Noto Sans TC",-apple-system,sans-serif';
+const INK = '#1d2550';
 
-/* ============ sound ============ */
+/* ===== sound ===== */
 let AC = null;
 function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
-function tone(f, d = .15, type = 'sine', v = .06, f2 = null, delay = 0) {
-  if (!SOUND) return; const a = ac(); if (!a) return; const t0 = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
-  o.type = type; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + d);
-  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
-  o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + d + .05);
-}
-const SFX = {
-  tap: () => tone(700, .07, 'triangle', .05), pin: () => { tone(520, .08, 'triangle', .06); tone(780, .1, 'triangle', .05, null, .06); },
-  good: () => { tone(660, .12, 'triangle', .07); tone(990, .22, 'triangle', .06, null, .1); },
-  bad: () => { tone(300, .2, 'square', .04, 200); tone(220, .3, 'square', .04, 150, .16); },
-  meh: () => tone(440, .25, 'triangle', .05, 360), tick: () => tone(1500, .03, 'square', .02),
-  squish: () => tone(180, .35, 'sine', .08, 90), roll: () => { tone(260, .25, 'sine', .06, 520); },
-  win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .25, 'triangle', .06, null, i * .11)),
-  star: i => tone(760 + i * 200, .16, 'triangle', .06)
+function tone(f, d = .12, type = 'triangle', v = .06, f2 = null, dl = 0) { if (!SOUND) return; const a = ac(); if (!a) return; const t = a.currentTime + dl, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05); }
+const SFX = { pick: () => tone(600, .06), drop: () => { tone(330, .08, 'sine', .08); tone(500, .1, 'triangle', .05, null, .05); }, no: () => tone(200, .18, 'square', .04, 150), clear: () => tone(800, .06, 'sine', .04, 500),
+  win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .22, 'triangle', .06, null, i * .1)), star: i => tone(700 + i * 200, .15, 'triangle', .06), bad: () => tone(260, .15, 'square', .04, 180) };
+const buzz = ms => { if (navigator.vibrate) navigator.vibrate(ms); };
+
+/* ===== icons ===== */
+const STAR = f => `<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" fill="${f ? '#ffd84d' : '#dfe6fb'}" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+const I = {
+  map: `<svg viewBox="0 0 24 24"><path d="M4 7l5-2 6 2 5-2v12l-5 2-6-2-5 2z" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 5v12M15 7v12" stroke="${INK}" stroke-width="2.2"/></svg>`,
+  undo: `<svg viewBox="0 0 24 24"><path d="M8 7H4V3" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 7.5A8 8 0 1 1 4 13" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  bulb: `<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M9.8 19h4.4M10.5 21.5h3" stroke="${INK}" stroke-width="2" stroke-linecap="round"/></svg>`,
+  snd: on => `<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="${INK}"/>${on ? `<path d="M16 8.5q2.5 3.5 0 7M18.5 6q4.5 6 0 12" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>` : `<path d="M16 9l5 6M21 9l-5 6" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`}</svg>`,
+  bone: `<svg viewBox="0 0 20 20"><path d="M5 4a2.2 2.2 0 0 0-1.6 3.7L4.6 9 9 13.4l1.3 1.2A2.2 2.2 0 1 0 14 16a2.2 2.2 0 1 0 2-3.7L14.7 11 10.3 6.6 9 5.4A2.2 2.2 0 1 0 5 4z" fill="#fff" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24" width="30" height="30"><rect x="5" y="10" width="14" height="10" rx="3" fill="#8b98c9"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#8b98c9" stroke-width="2.6"/></svg>`
 };
-if (navigator.vibrate) SFX.buzz = () => navigator.vibrate(60); else SFX.buzz = () => { };
-
-/* ============ art ============ */
-function capy(mood = 'smile') {
-  const eyes = mood === 'happy' ? '<path d="M28 44q6-7 12 0M60 44q6-7 12 0" stroke="#2b1a10" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
-    : mood === 'wow' ? '<circle cx="34" cy="43" r="5.5" fill="#2b1a10"/><circle cx="66" cy="43" r="5.5" fill="#2b1a10"/><circle cx="36" cy="41" r="1.8" fill="#fff"/><circle cx="68" cy="41" r="1.8" fill="#fff"/>'
-    : mood === 'think' ? '<circle cx="34" cy="44" r="4" fill="#2b1a10"/><circle cx="66" cy="44" r="4" fill="#2b1a10"/><path d="M27 35l12-3M61 32l12 3" stroke="#2b1a10" stroke-width="3" stroke-linecap="round"/>'
-    : mood === 'sad' ? '<circle cx="34" cy="45" r="4" fill="#2b1a10"/><circle cx="66" cy="45" r="4" fill="#2b1a10"/><path d="M27 37l12 3M61 40l12-3" stroke="#2b1a10" stroke-width="3" stroke-linecap="round"/>'
-    : '<circle cx="34" cy="44" r="4.3" fill="#2b1a10"/><circle cx="66" cy="44" r="4.3" fill="#2b1a10"/><circle cx="35.5" cy="42.5" r="1.4" fill="#fff"/><circle cx="67.5" cy="42.5" r="1.4" fill="#fff"/>';
-  const mouth = mood === 'wow' ? '<ellipse cx="50" cy="76" rx="4" ry="4.5" fill="#5a2b1a"/>' : mood === 'sad' ? '<path d="M44 78q6-5 12 0" stroke="#3b2416" stroke-width="3" fill="none" stroke-linecap="round"/>' : '<path d="M43 73q7 6 14 0" stroke="#3b2416" stroke-width="3" fill="none" stroke-linecap="round"/>';
-  return `<svg viewBox="0 0 100 100"><ellipse cx="25" cy="25" rx="9" ry="8" fill="#8a5a36"/><ellipse cx="75" cy="25" rx="9" ry="8" fill="#8a5a36"/><ellipse cx="25" cy="26" rx="4.5" ry="4" fill="#5e3a22"/><ellipse cx="75" cy="26" rx="4.5" ry="4" fill="#5e3a22"/>
-  <rect x="12" y="20" width="76" height="70" rx="32" fill="#b98157"/><rect x="24" y="50" width="52" height="38" rx="19" fill="#9a6640"/>
-  <path d="M30 20q20-14 40 0l-4 7q-16-8-32 0z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 16.5c-1.6-2.3-5-1.2-4.4 1.4.4 1.8 4.4 4.3 4.4 4.3s4-2.5 4.4-4.3c.6-2.6-2.8-3.7-4.4-1.4z" fill="#ff6b6b"/>
-  ${eyes}<ellipse cx="24" cy="58" rx="6" ry="3.5" fill="#ff8f8f" opacity=".5"/><ellipse cx="76" cy="58" rx="6" ry="3.5" fill="#ff8f8f" opacity=".5"/>
-  <ellipse cx="42" cy="62" rx="3.2" ry="2.4" fill="#3b2416"/><ellipse cx="58" cy="62" rx="3.2" ry="2.4" fill="#3b2416"/>${mouth}</svg>`;
-}
-const STAR = f => `<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" fill="${f ? '#ffcc33' : '#ece4dc'}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-const stars = n => `<span class="stars">${[0, 1, 2].map(i => STAR(i < n)).join('')}</span>`;
-const BULB = `<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M9.8 19h4.4M10.5 21.5h3" stroke="${INK}" stroke-width="2" stroke-linecap="round"/></svg>`;
-const SPK = on => `<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="${INK}"/>${on ? `<path d="M16 8.5q2.5 3.5 0 7M18.5 6q4.5 6 0 12" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>` : `<path d="M16 9l5 6M21 9l-5 6" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`}</svg>`;
-// sleeping patient seen from above, used on the start screen and in round 2
-function sleeper(face = 'sleep', roll = 0) {
-  const f = face === 'sleep' ? '<path d="M-9 1q4 3 8 0M3 1q4 3 8 0" stroke="#2d2a4a" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="1" cy="10" rx="2.5" ry="2" fill="#2d2a4a"/>'
-    : face === 'ouch' ? '<path d="M-10-2l6 3-6 3M12-2l-6 3 6 3" stroke="#2d2a4a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 11l2-2 2 2 2-2 2 2" stroke="#2d2a4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
-    : '<path d="M-10 2q4-5 8 0M2 2q4-5 8 0" stroke="#2d2a4a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-4 8q5 5 10 0" stroke="#2d2a4a" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-  return `<g class="sl"><rect x="-70" y="-120" width="140" height="250" rx="22" fill="#fff" stroke="${INK}" stroke-width="3"/><rect x="-60" y="-110" width="120" height="230" rx="16" fill="#e6efff"/>
-  <rect x="-40" y="-104" width="80" height="40" rx="16" fill="#fff" stroke="${INK}" stroke-width="3"/>
-  <g transform="translate(${roll * 10},0)"><path d="M-46 -50 Q-50 40 -40 108 L40 108 Q50 40 46 -50 Q0 -62 -46 -50z" fill="#ff9f8a" stroke="${INK}" stroke-width="3" stroke-linejoin="round" transform="scale(${1 - Math.abs(roll) * .18},1)"/>
-  <path d="M-46 -50 Q0 -62 46 -50 L46 -38 Q0 -50 -46 -38z" fill="#ffd3c7" stroke="${INK}" stroke-width="3" stroke-linejoin="round" transform="scale(${1 - Math.abs(roll) * .18},1)"/>
-  <path d="M-30 0q30 8 60 0M-32 40q32 8 64 0M-30 78q30 8 60 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/></g>
-  <g transform="translate(${roll * 6},-80)"><circle r="21" fill="#ffd3b5" stroke="${INK}" stroke-width="3"/><path d="M-21-2a21 21 0 0 1 42 0q-10-12-24-9-10 2-18 9z" fill="#6b4a3a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><g transform="translate(${roll * 5},2)">${f}</g><ellipse cx="-12" cy="8" rx="4" ry="2.4" fill="#ff8f8f" opacity=".5"/><ellipse cx="14" cy="8" rx="4" ry="2.4" fill="#ff8f8f" opacity=".5"/></g></g>`;
+const face = (m = 'sleep') => `<svg viewBox="0 0 40 40"><path d="M4 18a16 16 0 0 1 32 0q-6-9-16-8-10 1-16 8z" fill="#6b4a3a"/>${m === 'sleep' ? '<path d="M11 22q3 3 6 0M23 22q3 3 6 0" stroke="#1d2550" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="30" rx="2" ry="1.6" fill="#1d2550"/>' : '<path d="M11 23q3-4 6 0M23 23q3-4 6 0" stroke="#1d2550" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M15 28q5 5 10 0" stroke="#1d2550" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}<ellipse cx="9" cy="27" rx="3" ry="1.8" fill="#ff8f8f" opacity=".55"/><ellipse cx="31" cy="27" rx="3" ry="1.8" fill="#ff8f8f" opacity=".55"/></svg>`;
+// pose card art: body cross-section seen from the feet
+const POSES = { B: 0, R30: 30, L30: -30, R90: 90, L90: -90 };
+function poseSvg(k, wound, size) {
+  const th = POSES[k], rx = 26, ry = 16, ph = th * Math.PI / 180, h = Math.sqrt((rx * Math.sin(ph)) ** 2 + (ry * Math.cos(ph)) ** 2), yM = 50;
+  const up = th > 0 ? 1 : -1, wedge = th && Math.abs(th) < 60 ? `<path d="M${up * 20} ${yM} L${up * 44} ${yM} L${up * 26} ${yM - 18} Z" fill="#ffd84d" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` : '';
+  const wm = wound === 'sac' ? `<rect x="-5" y="${ry - 4}" width="10" height="6" rx="2" fill="#fff" stroke="#ff5a5f" stroke-width="2"/>` : wound === 'R' ? `<rect x="${-rx - 2}" y="-3" width="6" height="10" rx="2" fill="#fff" stroke="#ff5a5f" stroke-width="2"/>` : wound === 'L' ? `<rect x="${rx - 4}" y="-3" width="6" height="10" rx="2" fill="#fff" stroke="#ff5a5f" stroke-width="2"/>` : '';
+  const sz = size ? `width="${size[0]}" height="${size[1]}"` : '';
+  return `<svg ${sz} viewBox="-50 4 100 56"><rect x="-48" y="${yM}" width="96" height="7" rx="3.5" fill="#bcd0ff" stroke="${INK}" stroke-width="2"/>${wedge}
+  <g transform="translate(0,${yM - h}) rotate(${-th})"><circle cx="0" cy="${-ry - 3}" r="10" fill="#ffd3b5" stroke="${INK}" stroke-width="2"/><ellipse rx="${rx}" ry="${ry}" fill="#9ec5ff" stroke="${INK}" stroke-width="2.4"/>
+  <circle cx="${-rx * .62}" cy="2" r="4.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="${rx * .62}" cy="2" r="4.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M-4 ${ry * .4}h8l-4 ${ry * .45}z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="${-rx * .62}" y="-6" text-anchor="middle" font-size="8" font-weight="900" fill="${INK}" font-family="Arial Rounded MT Bold,sans-serif">R</text><text x="${rx * .62}" y="-6" text-anchor="middle" font-size="8" font-weight="900" fill="${INK}" font-family="Arial Rounded MT Bold,sans-serif">L</text>${wm}</g></svg>`;
 }
 
-/* ============ text ============ */
-const TXT = {
-  title: ['躺著不動，\n為什麼也會受傷？', 'Why can lying still\ncause tissue damage?'],
-  lead: ['你是夜班護理師，水豚護理長會帶你玩三個關卡。每一關都要用到今天報告的觀念！', 'You are the night nurse. Head Nurse Capybara will guide you through three rounds. Each one needs an idea from today’s talk!'],
-  start: ['開始玩三個關卡', 'Play three rounds'], note: ['約 90 秒。教學示意，不是醫療建議；不收集任何資料。', 'About 90 seconds. For teaching, not medical advice. No data is collected.'],
-  next: ['下一關', 'Next round'], finish: ['看結果', 'See results']
-};
-const tx = k => L(...TXT[k]);
+/* ===== progress ===== */
+let SAVE;
+function resetRun() { SAVE = { stars: [0, 0, 0, 0], wound: ['sac', 'R', 'L'][Math.floor(Math.random() * 3)], seen: {} }; }
+resetRun();
+const LEVELS = [{ kind: 'foam', zh: '鋪海綿', en: 'Fill the Gap' }, { kind: 'foam', zh: '腳跟懸空', en: 'Float the Heels' }, { kind: 'plan', zh: '排夜班', en: 'Plan the Night' }, { kind: 'plan', zh: '避開傷口', en: 'Mind the Wound' }];
+const lvName = i => L(LEVELS[i].zh, LEVELS[i].en);
+let screen = 'title', curLv = 0, render = () => { };
 
-/* ============ app state ============ */
-let ST = null;
-function newRun() {
-  ST = { round: -1, stars: [0, 0, 0], note: ['', '', ''], r1: null, r2: null, r3: null };
+/* ===== top bar ===== */
+function topBar(mode) {
+  const lang = `<div class="seg"><button data-l="zh" class="${LANG === 'zh' ? 'on' : ''}">中文</button><button data-l="en" class="${LANG === 'en' ? 'on' : ''}">EN</button></div>`;
+  const snd = `<button class="ib" id="sndB" aria-label="sound">${I.snd(SOUND)}</button>`;
+  $('#top').innerHTML = mode === 'level'
+    ? `<button class="ib" id="mapB" aria-label="map">${I.map}</button><div class="chip">${curLv + 1} · ${lvName(curLv)}</div><div class="sp"></div><button class="ib" id="undoB" aria-label="reset">${I.undo}</button><button class="ib y" id="hintB" aria-label="hint">${I.bulb}</button>${snd}`
+    : `<div class="chip">Turn Over Puzzle</div><div class="sp"></div>${lang}${snd}`;
+  $('#top').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { LANG = b.dataset.l; document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : 'en'; render(); });
+  $('#sndB').onclick = () => { SOUND = !SOUND; $('#sndB').innerHTML = I.snd(SOUND); if (SOUND) SFX.pick(); };
+  if (mode === 'level') $('#mapB').onclick = () => { SFX.pick(); showMap(); };
 }
-let loopId = 0, cleanup = null;
-function stopLoop() { cancelAnimationFrame(loopId); if (cleanup) { cleanup(); cleanup = null; } }
+function toast(t, col = INK) { const e = document.createElement('div'); e.className = 'toast'; e.style.color = col; e.textContent = t; $('#main').appendChild(e); setTimeout(() => e.remove(), 1500); }
+function panel(html) { const ov = document.createElement('div'); ov.className = 'ov'; ov.innerHTML = `<div class="panel">${html}</div>`; $('#main').appendChild(ov); return ov; }
 
-/* ============ shell ============ */
-function renderHeader() {
-  $('#logo').innerHTML = capy('smile') + 'Turn Over!';
-  $('#lzh').classList.toggle('on', LANG === 'zh'); $('#len').classList.toggle('on', LANG === 'en');
-  $('#snd').innerHTML = SPK(SOUND); document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : 'en';
+/* ===== title ===== */
+function showTitle() {
+  screen = 'title'; render = showTitle; topBar('title');
+  const cols = ['#ffd84d', '#2ec27e', '#ff5a5f', '#fff', '#fff', '#ffd84d', '#ffa630', '#2ec27e'];
+  $('#main').innerHTML = `<div class="title"><div class="logoTiles">${cols.map((c, i) => `<i style="background:${c};animation-delay:${i * .12}s"></i>`).join('')}</div>
+  <h1>${L('翻身解謎', 'Turn Over<br>Puzzle')}</h1><p>${L('4 個小關卡<br>用今天學到的觀念過關', '4 quick levels<br>Use today’s ideas to solve them')}</p>
+  <button class="btn" id="play">${L('開始', 'Play')}</button><small>${L('約 90 秒 · 教學示意 · 不收集資料', 'About 90 s · teaching only · no data collected')}</small></div>`;
+  $('#play').onclick = () => { ac(); SFX.win(); showMap(); };
 }
-let refresh = () => { };
-$('#lzh').onclick = () => { LANG = 'zh'; renderHeader(); refresh(); };
-$('#len').onclick = () => { LANG = 'en'; renderHeader(); refresh(); };
-$('#snd').onclick = () => { SOUND = !SOUND; renderHeader(); if (SOUND) SFX.tap(); };
 
-function roundShell(idx) {
-  const m = $('#main'); m.className = 'fade'; void m.offsetWidth;
-  m.innerHTML = `<div class="guide"><div class="cp" id="cp"></div><div class="bub" id="bub"></div><button class="hint hide" id="hintBtn" aria-label="hint">${BULB}</button></div>
-  <div class="card stage" id="stage"></div><div class="readout" id="readout"></div>
-  <div class="bar"><div class="dots">${[0, 1, 2].map(i => `<i class="${i < idx ? 'done' : i === idx ? 'cur' : ''}">${i === idx ? capy('smile') : ''}</i>`).join('')}</div><button class="btn" id="go"></button></div>`;
+/* ===== map ===== */
+function showMap() {
+  screen = 'map'; render = showMap; topBar('title');
+  const u = SAVE.stars.findIndex(s => s === 0), cur = u < 0 ? 4 : u;
+  const P = [[27, 80], [72, 60], [28, 38], [72, 16]];
+  const path = P.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+  $('#main').innerHTML = `<div class="map"><svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${path}" stroke="rgba(255,255,255,.6)" fill="none" vector-effect="non-scaling-stroke" style="stroke-width:10px;stroke-dasharray:2 20;stroke-linecap:round"/></svg>
+  ${LEVELS.map((lv, i) => { const st = i < cur ? 'done' : i === cur ? 'cur' : 'lock'; return `<div class="node ${st}" data-i="${i}" style="left:${P[i][0]}%;top:${P[i][1]}%"><div class="disc">${st === 'lock' ? I.lock : i + 1}</div><div class="nm">${lvName(i)}</div><div class="st">${[0, 1, 2].map(k => STAR(k < SAVE.stars[i])).join('')}</div></div>`; }).join('')}</div>
+  ${cur >= 4 ? `<div style="padding:0 0 16px"><button class="btn" id="fin">${L('看總結', 'See summary')}</button></div>` : ''}`;
+  $('#main').querySelectorAll('.node').forEach(n => n.onclick = () => { const i = +n.dataset.i; if (i > cur) { SFX.no(); return; } ac(); SFX.pick(); startLevel(i); });
+  if ($('#fin')) $('#fin').onclick = showFinal;
 }
-let bubFn = () => '', goFn = () => '';
-function say(fn, mood = 'smile') { bubFn = fn; const b = $('#bub'); b.innerHTML = fn(); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); $('#cp').innerHTML = capy(mood); }
-function goBtn(fn, onClick, enabled = true, cls = '') { goFn = fn; const g = $('#go'); g.textContent = fn(); g.onclick = () => { ac(); onClick(); }; g.disabled = !enabled; g.className = 'btn ' + cls; }
-function popx(txt, col) { const el = document.createElement('div'); el.className = 'popx'; el.style.color = col; el.textContent = txt; $('#stage').appendChild(el); setTimeout(() => el.remove(), 1700); }
-function setHint(fn) { const h = $('#hintBtn'); if (!fn) { h.classList.add('hide'); return; } h.classList.remove('hide'); h.onclick = () => { SFX.tap(); const base = bubFn.base || bubFn; const nf = () => base().split('<small')[0] + `<small>${fn()}</small>`; nf.base = base; say(nf, 'think'); }; }
-function fitCanvas(cv) { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), W = Math.max(1, Math.round(r.width * d)), H = Math.max(1, Math.round(r.height * d)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return [c, r.width, r.height]; }
+function startLevel(i) { curLv = i; LEVELS[i].kind === 'foam' ? foamLevel(i) : planLevel(i); }
 
-/* ============ start ============ */
-function renderStart() {
-  stopLoop(); newRun();
-  const m = $('#main'); m.className = 'fade';
-  refresh = () => {
-    m.innerHTML = `<div class="start"><h1>${tx('title').replace('\n', '<br>')}</h1><p class="lead">${tx('lead')}</p>
-    <div class="hero"><svg viewBox="-150 -135 300 270"><g id="heroBed" transform="rotate(-8)">${sleeper('sleep')}</g>
-    <g transform="translate(88,62) scale(.95)"><g id="heroCapy"><g transform="translate(-50,-50)">${capy('happy').replace('<svg ', '<svg width="100" height="100" ')}</g></g></g>
-    <text x="-30" y="-108" font-family="${SVGF}" font-weight="900" font-size="22" fill="${INK}" opacity=".5" id="hz">z z</text></svg></div>
-    <button class="btn coral big" id="startBtn">${tx('start')}</button><div class="note">${tx('note')}</div></div>`;
-    $('#startBtn').onclick = () => { ac(); SFX.good(); startRound(0); };
-  };
-  refresh();
-  const t0 = performance.now();
-  (function anim(now) { const k = (now - t0) / 1000, b = $('#heroBed'), c = $('#heroCapy'), z = $('#hz'); if (!b) return;
-    b.setAttribute('transform', `rotate(${-8 + Math.sin(k * 1.6) * 5})`); c.setAttribute('transform', `translate(0,${Math.sin(k * 3.2) * 4})`); z.setAttribute('opacity', .3 + .3 * Math.sin(k * 2)); loopId = requestAnimationFrame(anim); })(t0);
+function introPanel(i, body, icons) {
+  if (SAVE.seen[i]) return; SAVE.seen[i] = 1;
+  const ov = panel(`<div class="lv">${L('第 ' + (i + 1) + ' 關', 'LEVEL ' + (i + 1))}</div><h2>${lvName(i)}</h2><div class="ico">${icons || ''}</div><p>${body}</p><button class="btn">${L('開始！', 'Go!')}</button>`);
+  ov.querySelector('.btn').onclick = () => { SFX.pick(); ov.remove(); };
 }
-function startRound(i) { stopLoop(); ST.round = i; [round1, round2, round3][i](); }
-
-/* ============ round 1: squeeze ============ */
-function round1() {
-  roundShell(0);
-  const R = ST.r1 = { bx: pick([.32, .5, .68]), pin: null, p: 0, mode: 'guess', down: false, px: .5, hot: null };
-  const stage = $('#stage'); stage.innerHTML = '<canvas id="cv"></canvas>'; const cv = $('#cv');
-  let geo = null;
-  const intro = () => say(() => L('第 1 關 · 壓一壓<br>壓到骨頭上方的皮膚時，<b>哪裡最先受傷？</b>點一下你猜的位置。', 'Round 1 · Squeeze<br>When skin over a bone is pressed, <b>where does damage start first?</b> Tap your guess.'));
-  intro();
-  goBtn(() => L('按下去！', 'Press!'), press, false, 'coral');
-  refresh = () => { $('#bub').innerHTML = bubFn(); $('#go').textContent = goFn(); };
-  function press() { R.mode = 'pressing'; R.t0 = performance.now(); R.px = R.bx; SFX.squish(); goBtn(() => L('按下去！', 'Press!'), () => { }, false, 'coral'); }
-  function reveal() {
-    R.mode = 'done'; const { hx, hy, H } = geo, d = Math.hypot(R.pin[0] - hx, R.pin[1] - hy) / H;
-    const nearSkin = R.pin[1] < geo.s0 + H * .22;
-    const n = d < .14 ? 3 : d < .28 ? 2 : 1; ST.stars[0] = n;
-    if (n === 3) { SFX.good(); popx(L('猜中了！', 'Spot on!'), '#25b46e'); } else if (n === 2) { SFX.meh(); popx(L('很接近！', 'Close!'), '#ff9f1c'); } else { SFX.bad(); popx(L('不是這裡！', 'Not there!'), '#ef476f'); }
-    say(() => (nearSkin && n < 3 ? L('很多人都猜皮膚！', 'Many people guess the skin!') + ' ' : '') + L('最紅的是<b>骨頭旁邊的深層組織</b>，皮膚看起來卻沒事。所以要看<b>變形</b>，不只看表面壓力。<small>還可以按住皮膚，自己移動試試。</small>', 'The hottest spot is <b>deep tissue next to the bone</b>, while the skin looks fine. So look at <b>deformation</b>, not only surface pressure.<small>You can still press the skin and slide around.</small>'), n === 3 ? 'happy' : 'wow');
-    goBtn(() => tx('next'), () => startRound(1));
-  }
-  const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  cv.addEventListener('pointerdown', e => {
-    cv.setPointerCapture(e.pointerId); const [x, y] = at(e); ac();
-    if (R.mode === 'guess' || R.mode === 'placed') { if (y > geo.s0 && y < geo.boneTop(x) - 4) { R.pin = [x, y]; R.mode = 'placed'; SFX.pin(); $('#go').disabled = false; say(() => L('想好了嗎？按「按下去！」看看。也可以重新點別的地方。', 'Ready? Hit “Press!”. You can tap again to move your pin.')); } }
-    else if (R.mode === 'done') { R.down = true; R.px = x / geo.W; }
-  });
-  cv.addEventListener('pointermove', e => { if (R.mode === 'done' && R.down) R.px = at(e)[0] / geo.W; });
-  const up = () => R.down = false; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  function frame(now) {
-    const [c, W, H] = fitCanvas(cv); c.clearRect(0, 0, W, H);
-    const s0 = H * .2, bx = W * R.bx, brx = W * .2, bry = H * .38, bcy = H + bry * .22;
-    const boneTop = x => { const k = (x - bx) / brx; return Math.abs(k) < 1 ? bcy - bry * Math.sqrt(1 - k * k) : H + 50; };
-    geo = { W, H, s0, boneTop, hx: bx, hy: boneTop(bx) - H * .06 };
-    if (R.mode === 'pressing') { R.p = Math.min(1, (now - R.t0) / 1200); if (R.p >= 1 && now - R.t0 > 1700) reveal(); }
-    else if (R.mode === 'done') R.p += ((R.down ? 1 : .55) - R.p) * .1;
-    const p = R.p, px = R.px * W;
-    const ind = x => p * H * .09 * Math.exp(-((x - px) ** 2) / (2 * (W * .08) ** 2));
-    const disp = (x, y) => { const bt = Math.min(boneTop(x), H); return y + ind(x) * clamp(1 - (y - s0) / (bt - s0), 0, 1); };
-    const over = boneTop(px) < H ? Math.exp(-((px - bx) ** 2) / (2 * (W * .15) ** 2)) : 0;
-    c.fillStyle = '#eaf3ff'; c.fillRect(0, 0, W, H);
-    const cell = 5;
-    for (let y = 0; y < H; y += cell) for (let x = 0; x < W; x += cell) {
-      const cx = x + cell / 2, cy = y + cell / 2; if (cy < disp(cx, s0)) continue; const bt = boneTop(cx); if (cy > bt) continue;
-      const lay = cy < disp(cx, s0 + 10) ? 0 : cy < disp(cx, H * .4) ? 1 : 2, base = [[255, 196, 170], [255, 225, 140], [240, 120, 120]][lay];
-      let k = 0, hc = [0, 0, 0];
-      if (p > .01) {
-        const w = W * .07 + .45 * (cy - s0), lat = Math.exp(-((cx - px) ** 2) / (2 * w * w)), dB = bt - cy;
-        const e = p * lat * (W * .09 / w) * (1 + 2.8 * over * Math.exp(-(dB * dB) / (2 * (H * .07) ** 2)));
-        hc = heat(e * 17); k = clamp(e * 2.4, 0, .95);
-      }
-      c.fillStyle = `rgb(${base[0] + (hc[0] - base[0]) * k | 0},${base[1] + (hc[1] - base[1]) * k | 0},${base[2] + (hc[2] - base[2]) * k | 0})`;
-      c.fillRect(x, y, cell + .5, cell + .5);
-    }
-    c.strokeStyle = INK; c.lineJoin = 'round';
-    [s0, s0 + 10, H * .4].forEach((yb, i) => { c.lineWidth = i ? 1.5 : 3; c.globalAlpha = i ? .25 : 1; c.beginPath(); let pen = false; for (let x = 0; x <= W; x += 3) { const y = disp(x, yb); if (y > boneTop(x)) { pen = false; continue; } pen ? c.lineTo(x, y) : c.moveTo(x, y); pen = true; } c.stroke(); });
-    c.globalAlpha = 1; c.lineWidth = 3; c.fillStyle = '#fff8e8'; c.beginPath(); c.ellipse(bx, bcy, brx, bry, 0, 0, 7); c.fill(); c.stroke();
-    c.font = `800 12px ${FONT}`; c.textAlign = 'left'; c.fillStyle = INK;
-    const lx = R.bx > .5 ? 10 : W - 10; c.textAlign = R.bx > .5 ? 'left' : 'right';
-    c.fillText(L('皮膚', 'skin'), lx, s0 - 8); c.fillText(L('脂肪', 'fat'), lx, H * .33); c.fillStyle = '#fff'; c.fillText(L('肌肉', 'muscle'), lx, H * .64);
-    c.textAlign = 'center'; c.fillStyle = INK; c.fillText(L('骨頭', 'bone'), bx, H - 12);
-    // finger
-    const fx = R.mode === 'done' ? px : bx, fy = disp(fx, s0), lift = R.mode === 'guess' || R.mode === 'placed' ? 18 + Math.sin(now / 300) * 4 : 0;
-    c.save(); c.translate(fx, fy - 3 - lift); c.fillStyle = '#ffd3b5'; c.lineWidth = 3; c.beginPath(); c.roundRect(-15, -70, 30, 70, 14); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(-9, -63, 18, 15, 6); c.fill(); c.restore();
-    // pin
-    if (R.pin) { const [x, y] = R.pin; c.save(); c.translate(x, y); c.fillStyle = '#8f7cf7'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.arc(0, -16, 9, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(0, -7); c.lineTo(0, 0); c.stroke(); c.fillStyle = '#fff'; c.font = `900 10px ${FONT}`; c.fillText('?', 0, -12.5); c.restore(); }
-    if (R.mode === 'done') {
-      const { hx, hy } = geo; const pulse = 1 + .12 * Math.sin(now / 200);
-      c.setLineDash([5, 5]); c.lineWidth = 2; c.beginPath(); c.moveTo(R.pin[0], R.pin[1]); c.lineTo(hx, hy); c.stroke(); c.setLineDash([]);
-      c.save(); c.translate(hx, hy); c.scale(pulse, pulse); c.fillStyle = '#ffcc33'; c.lineWidth = 2.5; c.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 6 : 14, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill(); c.stroke(); c.restore();
-    }
-    if (R.mode === 'guess') { c.globalAlpha = .7 + .3 * Math.sin(now / 250); c.font = `900 16px ${FONT}`; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = INK; c.strokeText(L('點一下你猜的位置', 'tap your guess'), W / 2, H * .56); c.fillStyle = '#fff'; c.fillText(L('點一下你猜的位置', 'tap your guess'), W / 2, H * .56); c.globalAlpha = 1; }
-    loopId = requestAnimationFrame(frame);
-  }
-  loopId = requestAnimationFrame(frame);
+function hintPanel(t) { const ov = panel(`<div class="lv">${L('提示', 'HINT')}</div><p style="color:${INK};font-weight:900;font-size:17px;margin:10px 0 16px">${t}</p><button class="btn">OK</button>`); ov.querySelector('.btn').onclick = () => ov.remove(); }
+function winPanel(stars, line) {
+  SAVE.stars[curLv] = Math.max(SAVE.stars[curLv], stars); const last = curLv === 3;
+  setTimeout(() => { SFX.win(); confetti(stars === 3 ? 120 : 60); }, 150);
+  const ov = panel(`<div class="lv">${L('過關！', 'CLEAR!')}</div><div class="bigst">${[0, 1, 2].map(k => STAR(k < stars)).join('')}</div><p style="color:${INK};font-weight:900;font-size:16px">${line}</p>
+  <div class="row"><button class="btn w" id="again">${L('重玩', 'Retry')}</button><button class="btn" id="next">${last ? L('看總結', 'Summary') : L('下一關', 'Next')}</button></div>`);
+  ov.querySelectorAll('.bigst svg').forEach((s, k) => { s.style.animationDelay = (.2 + k * .2) + 's'; if (k < stars) setTimeout(() => SFX.star(k), 200 + k * 200); });
+  $('#again').onclick = () => { SFX.pick(); startLevel(curLv); };
+  $('#next').onclick = () => { SFX.pick(); last ? showFinal() : startLevel(curLv + 1); };
 }
-const STOPS = [[0, [255, 255, 255, 0]], [2, [90, 140, 255, .3]], [5, [40, 190, 230, .6]], [8, [70, 210, 130, .8]], [11, [255, 205, 60, .9]], [14, [255, 140, 50, .95]], [18, [239, 60, 90, 1]]];
-function heat(v) { if (v <= 0) return STOPS[0][1]; for (let i = 1; i < STOPS.length; i++) if (v <= STOPS[i][0]) { const [a, ca] = STOPS[i - 1], [b, cb] = STOPS[i], k = (v - a) / (b - a); return ca.map((c, j) => c + (cb[j] - c) * k); } return STOPS[STOPS.length - 1][1]; }
 
-/* ============ round 2: turn on time ============
- hidden rule (slide 20, simplified rat muscle line): tolerated hours = 1 + (32 - P) / 23 for 9 <= P <= 32 */
-const tol = P => P >= 32 ? Math.max(.4, 1 - (P - 32) / 40) : 1 + (32 - P) / 23;
-const SEC_PER_H = 3, MAX_H = 3;
-function round2() {
-  roundShell(1);
-  const R = ST.r2 = { loads: [pick([24, 26, 28, 30]), pick([12, 14, 16])], k: 0, t: 0, phase: 'ready', res: [] };
-  if (Math.random() < .5) R.loads.reverse();
-  const stage = $('#stage');
-  setHint(() => L('第 20 頁的線：約 32 kPa 不到 1 小時就越線；約 9 kPa 大約 2 小時。', 'Slide 20’s line: about 32 kPa crosses in under 1 hour; about 9 kPa in about 2 hours.'));
-  refresh = () => { $('#bub').innerHTML = bubFn(); $('#go').textContent = goFn(); draw(); };
+/* ===== foam puzzle =====
+ 5 x 12 grid, patient seen from above. Each body part shares its weight over the tiles that touch the bed.
+ Tile value = part weight / touching tiles x bone factor (teaching numbers). Green when <= 2.5. */
+const COLS = 5, ROWS = 12, LIMIT = 2.5;
+function bodyMap() {
+  const C = {}; const add = (c, r, reg, o = {}) => C[c + ',' + r] = Object.assign({ c, r, reg, touch: false, bony: 1 }, o);
+  add(2, 0, 'head', { touch: true, bony: 1.5, face: true });
+  for (let c = 1; c <= 3; c++) for (let r = 1; r <= 2; r++) add(c, r, 'back', { touch: r === 1 || c === 2 });
+  C['1,1'].bony = C['3,1'].bony = 1.5;
+  for (let c = 1; c <= 3; c++) { add(c, 3, 'pelvis'); add(c, 4, 'pelvis'); add(c, 5, 'pelvis', { touch: true }); }
+  C['2,5'].bony = 1.5;
+  for (const c of [1, 3]) { const leg = c === 1 ? 'legR' : 'legL'; add(c, 6, leg, { touch: true }); add(c, 7, leg); add(c, 8, leg); add(c, 9, leg, { calf: true }); add(c, 10, leg, { calf: true }); add(c, 11, leg, { touch: true, bony: 5, heel: true }); }
+  return C;
+}
+const WEIGHT = { head: 1.6, back: 6, pelvis: 8, legR: 2.4, legL: 2.4 };
+function computeFoam(C) {
+  const contact = k => { const x = C[k]; if (x.heel && Object.values(C).some(y => y.reg === x.reg && y.calf && y.foam)) return false; return x.touch || !!x.foam; };
+  const regs = {}, out = {}; for (const k in C) if (contact(k)) (regs[C[k].reg] = regs[C[k].reg] || []).push(k);
+  for (const k in C) out[k] = contact(k) ? WEIGHT[C[k].reg] / regs[C[k].reg].length * C[k].bony : null;
+  return out;
+}
+function foamLevel(i) {
+  screen = 'level';
+  const C = bodyMap();
+  if (i === 0) for (const c of [1, 3]) for (const r of [9, 10]) C[c + ',' + r].foam = 'lock';
+  if (i === 1) { C['1,3'].foam = 'lock'; C['2,3'].foam = 'lock'; }
+  const pieces = i === 0 ? [[[0, 0], [1, 0]], [[0, 0]]] : [[[0, 0], [0, 1]], [[0, 0], [0, 1]], [[0, 0], [1, 0]]];
+  const par = i === 0 ? 1 : 2, used = pieces.map(() => null); let solved = false;
+  const hint = () => i === 0 ? L('腰下面沒有碰到床。把海綿塞進空隙，讓更多面積一起分擔重量。', 'The waist is not touching the bed. Fill the gap so more area shares the weight.') : L('腳跟面積小又貼著骨頭，怎麼墊都很難變綠。把海綿放在小腿下面，腳跟就會懸空。', 'Heels are tiny and bony, so padding them rarely helps. Put foam under the calves so the heels float.');
+  render = draw;
   function draw() {
-    if (R.phase === 'chart') return drawChart();
-    const P = R.loads[R.k], h = R.t, ang = h / 12 * 360, rolled = R.phase === 'rolled', face = rolled ? (R.res[R.k].kind === 'late' ? 'ouch' : 'happy') : 'sleep';
-    stage.innerHTML = `<svg viewBox="-132 -128 292 270" preserveAspectRatio="xMidYMid meet">
-      <g transform="translate(-55,8) scale(.98) rotate(${rolled ? (R.k ? -14 : 14) : 0})">${sleeper(face, rolled ? (R.k ? -1 : 1) : 0)}</g>
-      <g transform="translate(95,-62)"><circle r="54" fill="#fff" stroke="${INK}" stroke-width="4"/>${[...Array(12)].map((_, i) => `<line x1="0" y1="-46" x2="0" y2="${i % 3 ? -41 : -37}" stroke="${INK}" stroke-width="${i % 3 ? 2 : 3.5}" transform="rotate(${i * 30})"/>`).join('')}
-        <path d="M0 0 L0 -36" stroke="${INK}" stroke-width="5" stroke-linecap="round" transform="rotate(${ang * 12})"/><path d="M0 0 L0 -24" stroke="#ff6b6b" stroke-width="6" stroke-linecap="round" transform="rotate(${300 + ang})"/><circle r="5" fill="${INK}"/>
-        <text y="80" text-anchor="middle" font-family="${SVGF}" font-weight="900" font-size="26" fill="${INK}">${h.toFixed(1)} ${L('小時', 'h')}</text></g>
-      <g transform="translate(95,62)"><rect x="-66" y="-30" width="132" height="74" rx="20" fill="#fff4d6" stroke="${INK}" stroke-width="3"/>
-        <text y="-6" text-anchor="middle" font-family="${SVGF}" font-weight="800" font-size="13" fill="${INK}">${L('臀部深處受力', 'Deep load, hips')}</text>
-        <text y="30" text-anchor="middle" font-family="${SVGF}" font-weight="900" font-size="34" fill="${P >= 20 ? '#ef476f' : '#ff9f1c'}">${P}<tspan font-size="16"> kPa</tspan></text></g>
-      <text x="95" y="130" text-anchor="middle" font-family="${SVGF}" font-weight="800" font-size="13" fill="#6b6785">${L(`第 ${R.k + 1} 位病人 / 共 2 位`, `Patient ${R.k + 1} of 2`)}</text></svg>`;
+    topBar('level');
+    $('#undoB').onclick = () => { SFX.clear(); foamLevel(i); };
+    $('#hintB').onclick = () => { SFX.pick(); hintPanel(hint()); };
+    const P = computeFoam(C), reds = Object.values(P).filter(v => v != null && v > LIMIT).length, usedN = used.filter(Boolean).length;
+    const vw = Math.min(innerWidth, 480) - 24, vh = innerHeight;
+    const cs = Math.max(26, Math.floor(Math.min((vw - 24 - 20) / COLS, (vh - 330) / ROWS - 5, 54)));
+    $('#main').innerHTML = `<div class="goal"><span class="dot"></span>${L('讓每一格都變綠', 'Make every tile green')}<span class="cnt">${L('紅色 ', 'red ')}${reds}</span></div>
+      <div class="boardWrap"><div class="board"><div class="grid" id="grid" style="grid-template-columns:repeat(${COLS},${cs}px);grid-auto-rows:${cs}px"></div></div></div>
+      <div class="tray" id="tray"></div>
+      <div class="legend"><span><i style="background:var(--g)"></i>${L('沒問題', 'OK')}</span><span><i style="background:var(--o)"></i>${L('有點多', 'a bit much')}</span><span><i style="background:var(--r)"></i>${L('變形太大', 'too much')}</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #e9bfa6"></i>${L('沒碰到床', 'not touching')}</span></div>`;
+    const g = $('#grid');
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const k = c + ',' + r, x = C[k], d = document.createElement('div'); d.className = 'cell'; d.dataset.k = k;
+      if (x) {
+        const v = P[k]; d.classList.add(x.face ? 'face' : v == null ? 'gap' : 'body');
+        if (x.face) { d.innerHTML = face(reds ? 'sleep' : 'happy'); d.style.boxShadow = `inset 0 0 0 4px ${v <= LIMIT ? '#2ec27e' : '#ff5a5f'}`; }
+        if (x.foam) d.innerHTML += `<div class="foam ${x.foam === 'lock' ? 'lock' : ''}"></div>`;
+        if (v != null && !x.face) { const col = v <= LIMIT ? 'var(--g)' : v <= 3.3 ? 'var(--o)' : 'var(--r)'; d.innerHTML += `<div class="pr" style="background:${col};transform:scale(${.55 + Math.min(.45, v / 8)})"></div>`; }
+        if (x.bony > 1 && !x.face) d.innerHTML += `<span class="bone">${I.bone}</span>`;
+        if (x.foam && x.foam !== 'lock') d.onclick = () => { if (solved) return; const pi = x.foam; for (const kk in C) if (C[kk].foam === pi) delete C[kk].foam; used[pi - 1] = null; SFX.clear(); draw(); };
+      }
+      g.appendChild(d);
+    }
+    const tray = $('#tray');
+    pieces.forEach((pc, pi) => {
+      const w = Math.max(...pc.map(p => p[0])) + 1, h = Math.max(...pc.map(p => p[1])) + 1, ts = Math.round(cs * .8);
+      const el = document.createElement('div'); el.className = 'piece' + (used[pi] ? ' used' : ''); el.style.gridTemplateColumns = `repeat(${w},${ts}px)`; el.style.gridAutoRows = ts + 'px';
+      for (let y = 0; y < h; y++) for (let x2 = 0; x2 < w; x2++) { const s = document.createElement('i'); if (!pc.some(p => p[0] === x2 && p[1] === y)) s.style.visibility = 'hidden'; el.appendChild(s); }
+      tray.appendChild(el); dragPiece(el, pc, pi, cs);
+    });
+    if (!reds && !solved) { solved = true; const n = usedN <= par ? 3 : usedN === par + 1 ? 2 : 1; setTimeout(() => winPanel(n, i === 0 ? L('面積越大，每一格的變形越小。骨頭的地方最容易出事。', 'More area, less deformation per tile. Bony spots are the first to fail.') : L('腳跟懸空，負荷直接歸零！', 'Float the heels and their load drops to zero!')), 450); }
   }
-  function intro() {
-    R.phase = 'ready'; R.t = 0;
-    say(() => L(`第 2 關 · 計時翻身<br>這位病人深處受力 <b>${R.loads[R.k]} kPa</b>。時鐘開始跑之後，在<b>快要受傷之前</b>按「翻身！」。<small>太晚會受傷，太早會一直吵醒病人。</small>`, `Round 2 · Turn on time<br>This patient has <b>${R.loads[R.k]} kPa</b> deep inside. Once the clock runs, press “Turn!” <b>just before damage starts</b>.<small>Too late hurts the tissue. Too early keeps waking the patient.</small>`));
-    goBtn(() => L('開始計時', 'Start clock'), run); draw();
+  function dragPiece(el, pc, pi, cs) {
+    el.addEventListener('pointerdown', e => {
+      if (solved) return; e.preventDefault(); ac(); SFX.pick();
+      const w = Math.max(...pc.map(p => p[0])) + 1, h = Math.max(...pc.map(p => p[1])) + 1, gh = document.createElement('div'); gh.className = 'ghost';
+      gh.style.gridTemplateColumns = `repeat(${w},${cs}px)`; gh.style.gridAutoRows = cs + 'px';
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const s = document.createElement('i'); if (!pc.some(p => p[0] === x && p[1] === y)) s.style.visibility = 'hidden'; gh.appendChild(s); }
+      document.body.appendChild(gh); el.style.opacity = .3; let target = null;
+      const clear = () => document.querySelectorAll('.cell.drop,.cell.bad').forEach(c => c.classList.remove('drop', 'bad'));
+      const move = ev => {
+        const gx = ev.clientX - (w * cs) / 2, gy = ev.clientY - h * cs - 24; gh.style.left = gx + 'px'; gh.style.top = gy + 'px'; clear();
+        const el2 = document.elementFromPoint(gx + cs / 2, gy + cs / 2), anchor = el2 && el2.closest('.cell'); target = null; if (!anchor) return;
+        const [a0, b0] = anchor.dataset.k.split(',').map(Number), ks = pc.map(p => (a0 + p[0]) + ',' + (b0 + p[1])), ok = ks.every(k => C[k] && !C[k].foam && !C[k].face);
+        ks.forEach(k => { const c = document.querySelector(`.cell[data-k="${k}"]`); if (c) c.classList.add(ok ? 'drop' : 'bad'); }); if (ok) target = ks;
+      };
+      const up = () => {
+        removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); gh.remove(); el.style.opacity = ''; clear();
+        if (target) { target.forEach(k => C[k].foam = pi + 1); used[pi] = target; SFX.drop(); buzz(20); draw(); } else SFX.no();
+      };
+      move(e); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    });
   }
-  function run() {
-    R.phase = 'run'; SFX.tap(); let last = performance.now(), lastTick = 0;
-    goBtn(() => L('翻身！', 'Turn!'), turn, true, 'coral big');
-    say(() => L('時鐘在跑……看準時機！', 'The clock is running… pick your moment!'), 'think');
-    const tick = now => { if (R.phase !== 'run') return; R.t = Math.min(MAX_H, R.t + (now - last) / 1000 / SEC_PER_H); last = now;
-      if (Math.floor(R.t * 4) !== lastTick) { lastTick = Math.floor(R.t * 4); SFX.tick(); }
-      draw(); if (R.t >= MAX_H) return turn(); loopId = requestAnimationFrame(tick); };
-    loopId = requestAnimationFrame(tick);
-  }
-  function turn() {
-    if (R.phase !== 'run') return; cancelAnimationFrame(loopId);
-    const P = R.loads[R.k], lim = tol(P), t = R.t, kind = t > lim ? 'late' : t < lim * .6 ? 'early' : 'ok';
-    R.res[R.k] = { P, t, lim, kind }; R.phase = 'rolled'; SFX.roll(); draw();
-    setTimeout(() => {
-      if (kind === 'ok') { SFX.good(); popx(L('剛剛好！', 'Just right!'), '#25b46e'); }
-      else if (kind === 'early') { SFX.meh(); popx(L('太早了', 'Too early'), '#ff9f1c'); }
-      else { SFX.bad(); SFX.buzz(); popx(L('太晚了！', 'Too late!'), '#ef476f'); }
-      say(() => kind === 'ok' ? L(`安全！你在 ${t.toFixed(1)} 小時翻身，在受傷之前。`, `Safe! You turned at ${t.toFixed(1)} h, before the damage.`)
-        : kind === 'early' ? L(`安全，但 ${t.toFixed(1)} 小時就翻，病人整晚會一直被吵醒。`, `Safe, but turning at ${t.toFixed(1)} h will wake the patient all night.`)
-          : L(`在 ${t.toFixed(1)} 小時才翻，裡面已經受傷了，但皮膚還看不出來！`, `Turning at ${t.toFixed(1)} h was too late. The tissue is hurt inside, but the skin does not show it yet!`), kind === 'late' ? 'sad' : kind === 'ok' ? 'happy' : 'smile');
-      goBtn(() => R.k === 0 ? L('下一位病人', 'Next patient') : L('看答案', 'Show answer'), () => { if (R.k === 0) { R.k = 1; intro(); } else chart(); });
-    }, 450);
-  }
-  function chart() {
-    R.phase = 'chart'; const pts = R.res.reduce((s, r) => s + (r.kind === 'ok' ? 2 : r.kind === 'early' ? 1 : 0), 0);
-    ST.stars[1] = pts >= 4 ? 3 : pts === 3 ? 2 : pts >= 1 ? 1 : 0; SFX.tap();
-    const hi = R.res.reduce((a, b) => a.P > b.P ? a : b), lo = R.res.reduce((a, b) => a.P > b.P ? b : a);
-    say(() => L(`<b>負荷越大，能撐的時間越短。</b>${hi.P} kPa 約 ${hi.lim.toFixed(1)} 小時就越線，${lo.P} kPa 可以撐到約 ${lo.lim.toFixed(1)} 小時。大小和時間都重要！<small>這條線是大鼠肌肉資料（第 20 頁），不是人的安全標準。</small>`, `<b>The bigger the load, the shorter the safe time.</b> ${hi.P} kPa crosses at about ${hi.lim.toFixed(1)} h; ${lo.P} kPa lasts about ${lo.lim.toFixed(1)} h. Both size and time matter!<small>The line is rat muscle data (slide 20), not a safety limit for people.</small>`), 'happy');
-    setHint(null); drawChart(); goBtn(() => tx('next'), () => startRound(2));
-  }
-  function drawChart() {
-    const x = h => -130 + h / MAX_H * 280, y = P => 110 - P / 40 * 220;
-    let line = ''; for (let P = 40; P >= 9; P -= 1) line += (line ? 'L' : 'M') + x(tol(P)).toFixed(1) + ' ' + y(P).toFixed(1);
-    line += `L${x(MAX_H)} ${y(9)}`;
-    const area = line + `L${x(MAX_H)} ${y(40)}Z`;
-    const dot = r => { const col = r.kind === 'ok' ? '#25b46e' : r.kind === 'early' ? '#ff9f1c' : '#ef476f'; return `<line x1="${x(0)}" y1="${y(r.P)}" x2="${x(r.t)}" y2="${y(r.P)}" stroke="${col}" stroke-width="5" stroke-linecap="round" opacity=".55"/><circle cx="${x(r.t)}" cy="${y(r.P)}" r="10" fill="${col}" stroke="${INK}" stroke-width="3"/><text x="${x(r.t) + (r.t > 2.2 ? -14 : 14)}" y="${y(r.P) - 12}" text-anchor="${r.t > 2.2 ? 'end' : 'start'}" font-family="${SVGF}" font-weight="900" font-size="13" fill="${INK}">${L('你', 'you')} ${r.t.toFixed(1)}h</text>`; };
-    const F = JSON.stringify(FONT);
-    stage.innerHTML = `<svg viewBox="-170 -135 340 285" preserveAspectRatio="xMidYMid meet">
-      <path d="${area}" fill="#ffe1e8"/><path d="${line}" fill="none" stroke="#ef476f" stroke-width="4" stroke-linejoin="round"/>
-      <text x="${x(2.2)}" y="${y(37)}" text-anchor="middle" font-family="${SVGF}" font-weight="900" font-size="16" fill="#ef476f">${L('受傷區', 'damage zone')}</text>
-      <text x="${x(.55)}" y="${y(4)}" text-anchor="middle" font-family="${SVGF}" font-weight="900" font-size="15" fill="#25b46e">${L('安全', 'safe')}</text>
-      <line x1="${x(0)}" y1="${y(0)}" x2="${x(MAX_H)}" y2="${y(0)}" stroke="${INK}" stroke-width="3"/><line x1="${x(0)}" y1="${y(0)}" x2="${x(0)}" y2="${y(40)}" stroke="${INK}" stroke-width="3"/>
-      ${[0, 1, 2, 3].map(h => `<text x="${x(h)}" y="${y(0) + 20}" text-anchor="middle" font-family="${SVGF}" font-weight="800" font-size="12" fill="#6b6785">${h}h</text>`).join('')}
-      ${[10, 20, 30, 40].map(P => `<text x="${x(0) - 8}" y="${y(P) + 4}" text-anchor="end" font-family="${SVGF}" font-weight="800" font-size="12" fill="#6b6785">${P}</text>`).join('')}
-      <text x="${x(0) - 8}" y="${y(40) - 14}" text-anchor="start" font-family="${SVGF}" font-weight="800" font-size="12" fill="#6b6785">kPa</text>
-      ${R.res.map(dot).join('')}</svg>`;
-  }
-  intro();
+  draw();
+  introPanel(i, i === 0 ? L('把海綿拖到病人身體下面，<b>讓每一格都變綠</b>。有骨頭圖示的地方最容易變紅。', 'Drag foam under the patient to <b>turn every tile green</b>. Tiles with a bone turn red first.') : L('這次腳跟紅了！<b>用最少的海綿</b>解決，星星最多。', 'This time the heels are red! <b>Use the fewest pieces</b> for the most stars.'),
+    `<span style="width:40px;height:40px;border-radius:10px;background:var(--foam);box-shadow:inset 0 -4px 0 var(--foamD)"></span><span style="font-size:26px;font-weight:900">→</span><span style="width:40px;height:40px;border-radius:10px;background:var(--g)"></span>`);
 }
 
-/* ============ round 3: turn to fit the person ============ */
-function round3() {
-  roundShell(2);
-  const W = pick(['sac', 'R', 'L']);
-  const who = { sac: [L('王爺爺', 'Grandpa Wang'), L('薦骨', 'sacrum')], R: [L('李阿姨', 'Auntie Lee'), L('右髖', 'right hip')], L: [L('陳奶奶', 'Grandma Chen'), L('左髖', 'left hip')] };
-  const R = ST.r3 = { wound: W, th: 0, hold: 0, t: 0, done: false, hinted: false };
-  const loads = th => { const a = Math.abs(th); return { sac: 24 * Math.max(0, Math.cos(Math.min(a * 2.6, 90) * D)), R: th > 0 ? 38 * Math.pow(th / 90, 2.2) : 0, L: th < 0 ? 38 * Math.pow(-th / 90, 2.2) : 0 }; };
-  const okSite = (k, v) => k === W ? v < .5 : v < 9;
-  const stage = $('#stage');
-  const name = () => ({ sac: [L('王爺爺', 'Grandpa Wang'), L('薦骨', 'sacrum')], R: [L('李阿姨', 'Auntie Lee'), L('右髖', 'right hip')], L: [L('陳奶奶', 'Grandma Chen'), L('左髖', 'left hip')] })[W];
-  say(() => L(`第 3 關 · 轉轉看<br>${name()[0]}的<b>${name()[1]}有傷口</b>。左右拖曳把病人轉到：<b>傷口完全不受壓</b>，其他骨頭也都是綠色。`, `Round 3 · Turn to fit<br>${name()[0]} has a <b>wound on the ${name()[1]}</b>. Drag left or right until <b>the wound has no load</b> and the other bones are green.`));
-  setHint(() => L('平躺壓薦骨，90° 側躺壓髖骨。試試 30° 左右，而且要轉離傷口那一側。', 'Lying flat loads the sacrum; 90° loads a hip. Try about 30°, turned away from the wound.'));
-  goBtn(() => L('轉到目標並停住', 'Reach the goal and hold'), () => { }, false);
-  $('#readout').innerHTML = `<div class="gauges">${['R', 'sac', 'L'].map(k => `<div class="gauge" id="g${k}"><b>${{ R: L('右髖', 'R hip'), sac: L('薦骨', 'Sacrum'), L: L('左髖', 'L hip') }[k]}${k === W ? ' ✚' : ''}<span></span></b><div class="tr"><i></i></div></div>`).join('')}</div>`;
-  refresh = () => { $('#bub').innerHTML = bubFn(); $('#go').textContent = goFn(); document.querySelectorAll('.gauge').forEach(g => { const k = g.id.slice(1); g.querySelector('b').firstChild.textContent = { R: L('右髖', 'R hip'), sac: L('薦骨', 'Sacrum'), L: L('左髖', 'L hip') }[k] + (k === W ? ' ✚' : ''); }); };
-  stage.innerHTML = '<svg id="sv" viewBox="-180 -130 360 260" preserveAspectRatio="xMidYMid meet"></svg>'; const sv = $('#sv');
-  let x0 = 0, th0 = 0, drag = false;
-  sv.addEventListener('pointerdown', e => { if (R.done) return; sv.setPointerCapture(e.pointerId); drag = true; x0 = e.clientX; th0 = R.th; ac(); });
-  sv.addEventListener('pointermove', e => { if (drag) { const nt = clamp(th0 - (e.clientX - x0) * .55, -90, 90); if (Math.round(nt / 15) !== Math.round(R.th / 15)) SFX.tick(); R.th = nt; } });
-  const up = () => drag = false; sv.addEventListener('pointerup', up); sv.addEventListener('pointercancel', up);
-  const F = JSON.stringify(FONT);
-  let last = performance.now();
-  function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now; if (!R.done) R.t += dt;
-    const th = R.th, ld = loads(th), allOk = Object.entries(ld).every(([k, v]) => okSite(k, v));
-    if (!R.done) { R.hold = allOk && !drag ? R.hold + dt : allOk ? R.hold + dt * .6 : 0; if (R.hold >= 1) win(); }
-    if (!R.done && !R.hinted && R.t > 14) { R.hinted = true; $('#hintBtn').click(); }
-    // gauges
-    for (const k of ['R', 'sac', 'L']) { const v = ld[k], g = $('#g' + k); if (!g) continue; const ok = okSite(k, v), col = ok ? '#25b46e' : (k === W || v >= 18) ? '#ef476f' : '#ff9f1c'; g.querySelector('span').textContent = v.toFixed(0); const i = g.querySelector('i'); i.style.width = Math.min(100, v / 38 * 100 + (v > 0 ? 4 : 0)) + '%'; i.style.background = col; }
-    // body seen from the feet
-    const rx = 92, ry = 58, ph = th * D, hgt = Math.sqrt((rx * Math.sin(ph)) ** 2 + (ry * Math.cos(ph)) ** 2), yM = 92;
-    const k = Math.min(1, Math.abs(th) / 40), up2 = th > 0 ? 1 : -1;
-    const wedge = Math.abs(th) > 8 ? `<path d="M${up2 * 70} ${yM} L${up2 * 150} ${yM} L${up2 * 92} ${yM - 70 * k} Z" fill="#ffcc33" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` : '';
-    const col = key => okSite(key, ld[key]) ? '#25b46e' : (key === W || ld[key] >= 18) ? '#ef476f' : '#ff9f1c';
-    const bandage = (x, y, rot) => `<g transform="translate(${x},${y}) rotate(${rot})"><rect x="-13" y="-6" width="26" height="12" rx="4" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle r="3" fill="#ef476f"/></g>`;
-    const arc = (a) => { const r = 120, q = (-90 - a) * D; return [Math.cos(q) * r, yM - 8 + Math.sin(q) * r]; };
-    const [nx, ny] = arc(th);
-    const ring = R.hold > 0 ? `<circle cx="0" cy="-104" r="15" fill="none" stroke="#e8e0d8" stroke-width="6"/><circle cx="0" cy="-104" r="15" fill="none" stroke="#25b46e" stroke-width="6" stroke-dasharray="${(R.hold * 94.2).toFixed(1)} 94.2" transform="rotate(-90 0 -104)" stroke-linecap="round"/>` : '';
-    sv.innerHTML = `
-      <path d="M-120 ${yM - 8} A120 120 0 0 1 120 ${yM - 8}" fill="none" stroke="#f1e6dc" stroke-width="12" stroke-linecap="round"/>
-      ${[-90, -60, -30, 0, 30, 60, 90].map(a => { const [x1, y1] = arc(a); return `<circle cx="${x1}" cy="${y1}" r="3" fill="#d9c7b8"/>`; }).join('')}
-      <circle cx="${nx}" cy="${ny}" r="10" fill="#fff" stroke="${INK}" stroke-width="3"/>
-      <rect x="-165" y="${yM}" width="330" height="22" rx="11" fill="#cfe0ff" stroke="${INK}" stroke-width="3"/>
-      ${wedge}
-      <g transform="translate(0,${yM - hgt}) rotate(${-th})">
-        <circle cx="0" cy="${-ry - 6}" r="30" fill="#ffd3b5" stroke="${INK}" stroke-width="3"/>
-        <path d="M-30 ${-ry - 10}a30 30 0 0 1 60 0q-14-14-32-10-16 3-28 10z" fill="#6b4a3a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-        ${R.done ? `<path d="M-13 ${-ry - 6}q5-6 10 0M3 ${-ry - 6}q5-6 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-7 ${-ry + 4}q7 6 14 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>` : allOk ? `<path d="M-13 ${-ry - 7}q5 4 10 0M3 ${-ry - 7}q5 4 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="${-ry + 4}" r="2.5" fill="${INK}"/>` : `<path d="M-14 ${-ry - 10}l7 4-7 4M14 ${-ry - 10}l-7 4 7 4" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6 ${-ry + 5}l3-3 3 3 3-3 3 3" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`}
-        <ellipse rx="${rx}" ry="${ry}" fill="#8ec2ff" stroke="${INK}" stroke-width="3.5"/>
-        <ellipse rx="${rx * .85}" ry="${ry * .8}" fill="#ffc9b0"/>
-        <path d="M-12 ${ry * .55}Q0 ${ry * .88} 12 ${ry * .55}L8 ${ry * .12}H-8Z" fill="#fff8e8" stroke="${col('sac')}" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M-12 ${ry * .2}Q-44 ${-ry * .3} -52 ${ry * .08}M12 ${ry * .2}Q44 ${-ry * .3} 52 ${ry * .08}" stroke="#fff8e8" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <circle cx="${-rx * .68}" cy="${ry * .08}" r="13" fill="#fff8e8" stroke="${col('R')}" stroke-width="4"/>
-        <circle cx="${rx * .68}" cy="${ry * .08}" r="13" fill="#fff8e8" stroke="${col('L')}" stroke-width="4"/>
-        <text x="${-rx * .4}" y="${-ry * .35}" text-anchor="middle" font-family="${SVGF}" font-weight="900" font-size="14" fill="${INK}">R</text>
-        <text x="${rx * .4}" y="${-ry * .35}" text-anchor="middle" font-family="${SVGF}" font-weight="900" font-size="14" fill="${INK}">L</text>
-        ${W === 'sac' ? bandage(0, ry - 2, 0) : W === 'R' ? bandage(-rx + 2, ry * .08, 90) : bandage(rx - 2, ry * .08, 90)}
-      </g>
-      <text x="-165" y="-104" font-family="${SVGF}" font-weight="900" font-size="30" fill="${INK}">${Math.round(Math.abs(th))}°</text>
-      <text x="-165" y="-84" font-family="${SVGF}" font-weight="800" font-size="12" fill="#6b6785">${Math.abs(th) < 5 ? L('平躺', 'on back') : th > 0 ? L('右側朝下', 'right side down') : L('左側朝下', 'left side down')}</text>
-      <text x="165" y="-104" text-anchor="end" font-family="${SVGF}" font-weight="900" font-size="14" fill="#ff6b6b">‹ ${L('拖曳翻身', 'drag to roll')} ›</text>
-      <text x="165" y="-86" text-anchor="end" font-family="${SVGF}" font-weight="800" font-size="11" fill="#9a93ad">${L('從腳那邊看', 'seen from the feet')}</text>
-      ${ring}`;
-    loopId = requestAnimationFrame(frame);
+/* ===== night plan puzzle =====
+ Each pose loads some bones. Light load: up to 2 hours in a row; heavy: 1 hour; too heavy (90 deg): not even 1 hour.
+ One hour of rest resets a bone. A wound may never be loaded. Fewer turns = better sleep = more stars. */
+const LOADS = { B: { sac: 'hi' }, R30: { R: 'lo' }, L30: { L: 'lo' }, R90: { R: 'vh' }, L90: { L: 'vh' } };
+const CAP = { lo: 2, hi: 1, vh: 0 };
+function evalPlan(plan, wound) {
+  const grid = {}, bad = [];
+  for (const s of ['R', 'sac', 'L']) { let run = 0; grid[s] = plan.map((p, t) => { const lv = p && LOADS[p][s]; if (!lv) { run = 0; return null; } run++; const x = s === wound || run > CAP[lv]; if (x) bad.push([s, t]); return { lv, x }; }); }
+  const turns = plan.reduce((n, p, t) => n + (t && p && plan[t - 1] && p !== plan[t - 1] ? 1 : 0), 0);
+  return { grid, bad, turns, full: plan.every(Boolean) };
+}
+function planLevel(i) {
+  screen = 'level';
+  const N = i === 2 ? 4 : 6, wound = i === 3 ? SAVE.wound : null, par = i === 2 ? 1 : wound === 'sac' ? 2 : 3;
+  const plan = Array(N).fill(null); let sel = null, solved = false;
+  const hours = ['22', '23', '00', '01', '02', '03'];
+  const sname = s => ({ R: L('右髖', 'R hip'), sac: L('薦骨', 'Sacrum'), L: L('左髖', 'L hip') })[s];
+  const pname = k => ({ B: L('平躺', 'Back'), R30: L('右 30°', 'R 30°'), L30: L('左 30°', 'L 30°'), R90: L('右 90°', 'R 90°'), L90: L('左 90°', 'L 90°') })[k];
+  const hint = () => wound ? L(`傷口在${sname(wound)}，一小時都不能壓。其他骨頭：輕壓最多 2 小時、重壓 1 小時，休息 1 小時就恢復。`, `The wound is on the ${sname(wound)}: never load it. Other bones: light up to 2 h, heavy 1 h, and 1 h of rest resets.`) : L('30° 側躺只輕壓一邊的髖骨，可以撐 2 小時。90° 太重，一小時都不行。', 'A 30° tilt lightly loads one hip, fine for 2 hours. 90° is too heavy for even 1 hour.');
+  render = draw;
+  function draw() {
+    topBar('level');
+    $('#undoB').onclick = () => { SFX.clear(); plan.fill(null); sel = null; draw(); };
+    $('#hintB').onclick = () => { SFX.pick(); hintPanel(hint()); };
+    const ev = evalPlan(plan, wound);
+    $('#main').innerHTML = `<div class="goal"><span class="dot"></span>${L(`排滿 ${N} 小時，不能有 ✕`, `Fill ${N} hours with no ✕`)}<span class="cnt">${L('翻身 ', 'turns ')}${ev.turns}</span></div>
+    <div class="sched"><div class="night"><div class="slots" style="grid-template-columns:repeat(${N},1fr);margin-top:20px">${plan.map((p, t) => `<div class="slot ${p ? 'fill' : ''}" data-t="${t}"><b>${hours[t]}:00</b>${p ? poseSvg(p, wound) : `<span style="font-size:24px;font-weight:900;color:#b7c3e8">+</span>`}</div>`).join('')}</div>
+      <div class="meter" style="grid-template-columns:auto repeat(${N},1fr)">${['R', 'sac', 'L'].map(s => `<div class="mlab">${sname(s)}${s === wound ? `<span class="w">${L('傷口', 'wound')}</span>` : ''}</div>${ev.grid[s].map(c => `<div class="mc ${c ? (c.x ? 'x' : c.lv) : ''}">${c && c.x ? '✕' : ''}</div>`).join('')}`).join('')}</div></div>
+      <div class="rule"><span><i style="background:#ffd27a"></i>${L('輕壓 ≤ 2 小時', 'light ≤ 2 h')}</span><span><i style="background:#ff8f5a"></i>${L('重壓 ≤ 1 小時', 'heavy ≤ 1 h')}</span><span><i style="background:#d94a7a"></i>${L('太重，不行', 'too heavy')}</span></div>
+      <div class="cards">${Object.keys(POSES).map(k => `<div class="card ${sel === k ? 'sel' : ''}" data-p="${k}">${poseSvg(k, wound)}<b>${pname(k)}</b></div>`).join('')}</div></div>`;
+    document.querySelectorAll('.slot').forEach(s => s.onclick = () => { if (solved) return; const t = +s.dataset.t; if (sel) { plan[t] = sel; SFX.drop(); afterPlace(t); } else if (plan[t]) { plan[t] = null; SFX.clear(); draw(); } else { SFX.no(); toast(L('先選一張姿勢卡', 'Pick a pose card first')); } });
+    document.querySelectorAll('.card').forEach(dragCard);
   }
-  function win() {
-    R.done = true; const n = R.t <= 12 ? 3 : R.t <= 22 ? 2 : 1; ST.stars[2] = n; SFX.good(); setTimeout(SFX.win, 200); popx(L('完成！', 'Done!'), '#25b46e'); confetti(60);
-    const side = W === 'sac' ? L('往左或往右都可以', 'either side works') : W === 'R' ? L('要往左轉', 'turn to the left') : L('要往右轉', 'turn to the right');
-    say(() => L(`約 30° 側躺讓骨頭都休息。傷口在${name()[1]}，所以${side}。<b>每個人的情況不同，預防也要跟著不同。</b>`, `A tilt of about 30° lets the bones rest. The wound is on the ${name()[1]}, so ${side}. <b>Every person is different, so prevention should fit the person.</b>`), 'happy');
-    setHint(null); goBtn(() => tx('finish'), renderFinal);
+  function afterPlace(t) {
+    draw(); const ev = evalPlan(plan, wound), b = ev.bad.find(b => b[1] === t);
+    if (b) { SFX.bad(); buzz(60); toast(b[0] === wound ? L('壓到傷口了！', 'That presses the wound!') : L(`${sname(b[0])}撐不住！`, `The ${sname(b[0])} can’t take it!`), '#ff5a5f'); }
+    if (ev.full && !ev.bad.length && !solved) { solved = true; const n = ev.turns <= par ? 3 : ev.turns <= par + 2 ? 2 : 1; setTimeout(() => winPanel(n, wound ? L('傷口位置不同，最好的排法也不同。預防要配合每個人。', 'A different wound means a different best plan. Prevention should fit the person.') : L('負荷越大，能撐的時間越短。大小和時間都重要。', 'The bigger the load, the shorter the safe time. Both size and time matter.')), 500); }
   }
-  loopId = requestAnimationFrame(frame);
+  function dragCard(cd) {
+    cd.addEventListener('pointerdown', e => {
+      if (solved) return; ac(); const k = cd.dataset.p, x0 = e.clientX, y0 = e.clientY; let dragging = false, gh = null, over = null;
+      const move = ev => {
+        if (!dragging && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) { dragging = true; gh = cd.cloneNode(true); gh.style.cssText = `position:fixed;z-index:20;pointer-events:none;width:${cd.offsetWidth}px;transform:scale(1.1) rotate(-4deg);`; document.body.appendChild(gh); }
+        if (!dragging) return; gh.style.left = ev.clientX - cd.offsetWidth / 2 + 'px'; gh.style.top = ev.clientY - cd.offsetHeight - 14 + 'px';
+        document.querySelectorAll('.slot.drop').forEach(s => s.classList.remove('drop')); const el = document.elementFromPoint(ev.clientX, ev.clientY - cd.offsetHeight / 2 - 14); over = el && el.closest('.slot'); if (over) over.classList.add('drop');
+      };
+      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+        if (dragging) { gh.remove(); if (over) { const t = +over.dataset.t; plan[t] = k; sel = null; SFX.drop(); afterPlace(t); } else draw(); }
+        else { sel = k; SFX.pick(); draw(); } };
+      addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    });
+  }
+  draw();
+  introPanel(i, i === 2 ? L('把姿勢卡放進每個小時（點卡片再點格子，或直接拖過去）。<b>骨頭撐太久就會出現 ✕</b>。翻身越少，星星越多。', 'Put a pose card in every hour (tap a card, then a slot, or drag it). <b>A bone loaded too long gets a ✕</b>. Fewer turns, more stars.') : L(`這位病人的<b>${sname(wound)}有傷口</b>，傷口一小時都不能壓。`, `This patient has a <b>wound on the ${sname(wound)}</b>. It cannot be loaded for even one hour.`),
+    i === 2 ? poseSvg('L30', null, [90, 52]) + poseSvg('R30', null, [90, 52]) : poseSvg('B', wound, [120, 68]));
 }
 
-/* ============ final ============ */
-function renderFinal() {
-  stopLoop(); const m = $('#main'); m.className = 'fade'; const total = ST.stars.reduce((a, b) => a + b, 0);
-  const B = [['#8f7cf7', '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="#fff" stroke="#2d2a4a" stroke-width="2.4"/><path d="M15 15l5 5" stroke="#2d2a4a" stroke-width="3" stroke-linecap="round"/></svg>', ['看變形，不只看壓力', 'Look at deformation, not only pressure'], ['壓一壓', 'Squeeze']],
-  ['#ff9f1c', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#fff" stroke="#2d2a4a" stroke-width="2.4"/><path d="M12 7v5l3.5 2" stroke="#2d2a4a" stroke-width="2.4" stroke-linecap="round"/></svg>', ['大小和時間都重要', 'Both size and time matter'], ['計時翻身', 'Turn on time']],
-  ['#25b46e', '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#fff" stroke="#2d2a4a" stroke-width="2.4" stroke-linejoin="round"/></svg>', ['預防要配合每個人', 'Prevention should fit the person'], ['轉轉看', 'Turn to fit']]];
-  refresh = () => {
-    m.innerHTML = `<div class="final"><div class="card trophy"><div class="cp">${capy(total >= 7 ? 'happy' : total >= 4 ? 'smile' : 'wow')}</div>
-      <div class="big">${STAR(1)} ${total} / 9</div><div class="lead" style="margin-top:2px">${total >= 7 ? L('太厲害了！你是夜班高手。', 'Amazing! You are a night-shift pro.') : total >= 4 ? L('做得不錯！再玩一次會更好。', 'Nice work! One more try will be even better.') : L('再試一次，記得三個重點！', 'Try again and remember the three ideas!')}</div></div>
-      ${B.map((b, i) => `<div class="card badge" style="animation-delay:${.15 + i * .15}s"><div class="ic" style="background:${b[0]}">${b[1]}</div><div style="flex:1"><b>${L(...b[2])}</b><small>${L('關卡', 'Round')} ${i + 1} · ${L(...b[3])}</small></div>${stars(ST.stars[i])}</div>`).join('')}
-      <div class="keep">KEEP CALM<br><span style="font-size:13px">AND</span><br>TURN OVER</div>
-      <button class="btn coral" style="margin-top:14px" id="again">${L('再玩一次', 'Play again')}</button>
-      <div class="fine">${L('教學示意，不是醫療建議。第 2 關的線簡化自大鼠肌肉資料（第 20 頁），不是人的安全標準。不收集任何資料。', 'For teaching, not medical advice. The line in round 2 is simplified from rat muscle data (slide 20), not a safety limit for people. No data is collected.')}</div></div>`;
-    $('#again').onclick = () => { ac(); SFX.good(); newRun(); startRound(0); };
-  };
-  refresh(); ST.stars.forEach((n, i) => { if (n) setTimeout(() => SFX.star(i), 300 + i * 220); });
-  if (total >= 7) setTimeout(() => { SFX.win(); confetti(140); }, 600);
+/* ===== final ===== */
+function showFinal() {
+  screen = 'final'; render = showFinal; topBar('title');
+  const tot = SAVE.stars.reduce((a, b) => a + b, 0);
+  const B = [['#2ec27e', `<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="9" rx="3" fill="#ffd84d" stroke="${INK}" stroke-width="2"/><path d="M7 9V6M12 9V5M17 9V6" stroke="${INK}" stroke-width="2" stroke-linecap="round"/></svg>`, L('看變形，不只看壓力', 'Look at deformation, not only pressure'), L('骨頭附近變形最大；增加面積、讓腳跟懸空，都能減少變形。（第 1、2 關）', 'Tissue near bone deforms most; more area and floating heels reduce it. (Levels 1–2)')],
+  ['#ffa630', `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#fff" stroke="${INK}" stroke-width="2.2"/><path d="M12 7v5l3.5 2" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/></svg>`, L('大小和時間都重要', 'Both size and time matter'), L('輕壓撐得久，重壓撐不久，90° 一小時都不行。（第 3 關）', 'Light loads last longer, heavy ones less, and 90° not even an hour. (Level 3)')],
+  ['#ff5a5f', `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#fff" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/></svg>`, L('預防要配合每個人', 'Prevention should fit the person'), L('傷口位置不同，最好的翻身排法也不同。（第 4 關）', 'A different wound means a different best plan. (Level 4)')]];
+  $('#main').innerHTML = `<div class="final"><div class="hd"><h2>${L('全部過關！', 'All clear!')}</h2><div class="tot">${STAR(1).replace('<svg', '<svg width="26" height="26" style="vertical-align:-5px"')} ${tot} / 12</div></div>
+    ${B.map((b, k) => `<div class="badge" style="animation-delay:${.1 + k * .15}s"><div class="bi" style="background:${b[0]}">${b[1]}</div><div><b>${b[2]}</b><small>${b[3]}</small></div></div>`).join('')}
+    <div class="badge" style="background:#c8202f;color:#fff;justify-content:center;font-weight:900;font-size:20px;line-height:1.15;text-align:center;display:block;animation-delay:.6s">KEEP CALM<br><span style="font-size:12px">AND</span><br>TURN OVER</div>
+    <button class="btn" id="re">${L('再玩一次', 'Play again')}</button>
+    <div class="fine">${L('教學示意的數值，不是醫療建議，也不是人的安全標準。不收集任何資料。', 'Teaching numbers only: not medical advice or a safety limit for people. No data is collected.')}</div></div>`;
+  $('#re').onclick = () => { SFX.pick(); resetRun(); showMap(); };
+  if (tot >= 9) setTimeout(() => confetti(140), 300);
 }
 
-/* ============ confetti ============ */
+/* ===== confetti ===== */
 function confetti(n) {
-  const cv = $('#confetti'), [c, W, H] = fitCanvas(cv), P = [], cols = ['#ff6b6b', '#ffcc33', '#25b46e', '#8ec2ff', '#8f7cf7', '#ff9f1c'];
-  for (let i = 0; i < n; i++) P.push({ x: W / 2 + (Math.random() - .5) * 120, y: H * .35, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, r: Math.random() * 6, s: 6 + Math.random() * 6, col: cols[i % 6] });
-  let k = 0; (function f() { c.clearRect(0, 0, W, H); P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += .2; c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.col; c.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); c.restore(); }); if (++k < 150) requestAnimationFrame(f); else c.clearRect(0, 0, W, H); })();
+  const cv = $('#cf'), r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = r.width * d; cv.height = r.height * d; const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
+  const W = r.width, H = r.height, cols = ['#ffd84d', '#2ec27e', '#ff5a5f', '#fff', '#ffa630', '#9ec5ff'], P = [];
+  for (let k = 0; k < n; k++) P.push({ x: W / 2 + (Math.random() - .5) * 100, y: H * .4, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, a: Math.random() * 6, s: 6 + Math.random() * 6, c: cols[k % 6] });
+  let f = 0; (function step() { c.clearRect(0, 0, W, H); P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.fillStyle = p.c; c.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); c.restore(); }); if (++f < 150) requestAnimationFrame(step); else c.clearRect(0, 0, W, H); })();
 }
-
-renderHeader(); renderStart();
+addEventListener('resize', () => { if (screen === 'level' && !document.querySelector('.ov')) render(); });
+document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : 'en';
+showTitle();
 </script>
 </body>
 </html>
