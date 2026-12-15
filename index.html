@@ -2,532 +2,574 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1E2350">
-<title>Keep Calm and Turn Over</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a1020">
+<title>Turn Over · Night Shift</title>
 <style>
-:root{--night:#1E2350;--night2:#2E3778;--cream:#FFF6E5;--sun:#FFC93C;--sun2:#E0A100;--mint:#5EE6B5;--coral:#FF6B6B;--ink:#232645;--sky:#9DB4FF}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:"Arial Rounded MT Bold","Varela Round","PingFang TC","Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none;overflow:hidden}
-body{background:radial-gradient(120% 80% at 50% 0%,#3A4590 0%,var(--night2) 35%,var(--night) 75%)}
-#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:tw 2.4s ease-in-out infinite alternate}
-@keyframes tw{from{opacity:.15}to{opacity:.9}}
-#wrap{position:relative;height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.top{display:flex;align-items:center;gap:8px;min-height:44px}
-.logo{display:flex;align-items:center;gap:6px;color:#fff;font-weight:bold;font-size:15px;flex:1}
-.logo svg{width:40px;height:30px}
-.pill{display:flex;background:rgba(255,255,255,.14);border-radius:22px;padding:3px}
-.pill button{border:0;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:bold;padding:7px 11px;border-radius:18px;cursor:pointer}
-.pill button.on{background:#fff;color:var(--night)}
-.round{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#scr{flex:1;display:flex;flex-direction:column;min-height:0;gap:10px;padding-top:6px}
-.btn3d{display:block;border:0;border-radius:22px;background:var(--sun);color:var(--ink);font:inherit;font-weight:bold;font-size:22px;padding:15px 28px;box-shadow:0 6px 0 var(--sun2),0 10px 18px rgba(0,0,0,.25);cursor:pointer;transition:transform .08s,box-shadow .08s;margin:0 auto}
-.btn3d:active{transform:translateY(5px);box-shadow:0 1px 0 var(--sun2),0 3px 8px rgba(0,0,0,.25)}
-.btn3d.mint{background:var(--mint);box-shadow:0 6px 0 #2FB386,0 10px 18px rgba(0,0,0,.25)}
-.btn3d:focus-visible{outline:4px solid #fff;outline-offset:3px}
-h1{color:#fff;font-size:34px;line-height:1.08;margin:6px 0 0;text-align:center;text-shadow:0 4px 0 rgba(0,0,0,.25)}
-.sub{color:#DCE3FF;text-align:center;font-size:16px;line-height:1.4}
-.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.chip{background:rgba(255,255,255,.16);color:#fff;border-radius:16px;padding:6px 11px;font-size:13.5px;font-weight:bold}
-.chip.y{background:var(--sun);color:var(--ink)}
-.talk{display:flex;gap:8px;align-items:flex-start}
-.talk svg.m{flex:none;width:78px;height:62px;animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-5px)}}
-.bubble{position:relative;background:#fff;border-radius:18px;padding:12px 14px;font-size:16.5px;line-height:1.45;flex:1;box-shadow:0 6px 0 rgba(0,0,0,.12)}
-.bubble:before{content:"";position:absolute;left:-9px;top:20px;border:9px solid transparent;border-right-color:#fff;border-left:0}
-.bubble b{color:#C2410C}
-.bubble small{display:block;color:#6B6F8E;font-size:12.5px;margin-top:6px;line-height:1.4}
-.hud{display:flex;align-items:center;gap:8px;color:#fff}
-.lv{display:flex;gap:4px}
-.lv i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25);display:block}
-.lv i.on{background:#fff}.lv i.done{background:var(--sun)}
-.coin{display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.25);border-radius:16px;padding:4px 10px 4px 5px;font-weight:bold;font-size:18px;color:var(--sun);min-width:76px}
-.coin:before{content:"★";width:22px;height:22px;border-radius:50%;background:var(--sun);color:#8A5A00;display:flex;align-items:center;justify-content:center;font-size:14px}
-.hudx{margin-left:auto;font-weight:bold;font-size:14px;display:flex;align-items:center;gap:6px}
-.timer{height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
-.timer>div{height:100%;width:100%;background:linear-gradient(90deg,var(--mint),var(--sun));border-radius:5px}
-.scene{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.scene svg.play{display:block;max-width:100%;max-height:100%;width:auto;height:100%;touch-action:none;border-radius:22px}
-.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:bold;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.3);pointer-events:none;animation:cpop .5s ease-out}
-@keyframes cpop{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
-.pos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.pos button{border:0;background:var(--cream);border-radius:14px;padding:4px 2px 6px;cursor:pointer;font:inherit;font-weight:bold;font-size:12.5px;color:var(--ink);box-shadow:0 4px 0 #D9C7A5}
-.pos button:active{transform:translateY(3px);box-shadow:0 1px 0 #D9C7A5}
-.pos svg{display:block;width:100%;height:auto}
-.lvbig{color:var(--sun);font-weight:bold;font-size:20px;text-align:center;letter-spacing:2px}
-.ctrl{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:18px;padding:10px 12px;color:#fff;font-size:15px;line-height:1.35}
-.ctrl .hand{flex:none;font-size:30px;animation:tap 1s ease-in-out infinite}
-@keyframes tap{50%{transform:translateY(5px) scale(.92)}}
-.ctrl .hand.sw{animation:sw 1.2s ease-in-out infinite}
-@keyframes sw{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
-.stars{display:flex;justify-content:center;gap:8px}
-.stars span{font-size:52px;color:rgba(255,255,255,.2);text-shadow:0 4px 0 rgba(0,0,0,.25)}
-.stars span.on{color:var(--sun);animation:spop .5s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes spop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
-.pct{color:#fff;font-size:20px;text-align:center;font-weight:bold}
-.medal{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);border-radius:16px;padding:9px 12px;color:#fff}
-.medal .m{flex:none;width:42px;height:42px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:bold;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--sun2)}
-.medal small{display:block;color:var(--sun);font-size:13px}
-.fine{color:#AEB7E6;font-size:11.5px;line-height:1.45;text-align:center}
-.pop{font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;animation:pop .95s ease-out forwards;transform-box:fill-box;transform-origin:center}
-@keyframes pop{0%{opacity:0;transform:translateY(8px) scale(.6)}18%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-38px) scale(1)}}
-.pt{animation:pt .7s ease-out forwards;transform-box:fill-box}
-@keyframes pt{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
-.shake{animation:shake .32s}
-@keyframes shake{20%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
-.throb{animation:throb .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes throb{from{transform:scale(.85);opacity:.7}to{transform:scale(1.15);opacity:1}}
-.zz{animation:zz 2.2s ease-in-out infinite;transform-box:fill-box}
-@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
-.in{animation:in .35s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+:root{--bg:#0a1020;--panel:#111a2e;--line:#22304c;--ink:#e8eef9;--mute:#8e9bb6;--acc:#7cc4ff;--warn:#ffb454;--bad:#ff5d5d;--deep:#b98cff;--ok:#5fd39a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#app{max-width:520px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:10px 14px 6px;flex:none}
+.brand{font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+.brand b{color:var(--ink);font-weight:700}
+header .sp{flex:1}
+.chip{border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:12px;padding:5px 10px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.chip.on{color:var(--ink);border-color:#3a4c72;background:#16223b}
+section{display:none;flex:1;min-height:0;flex-direction:column;padding:0 14px 14px}
+section.show{display:flex}
+h1{font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+h2{font-size:21px;font-weight:750}
+p{color:var(--mute);line-height:1.55;font-size:15px}
+.btn{appearance:none;border:0;border-radius:14px;background:var(--acc);color:#061325;font:inherit;font-weight:700;font-size:17px;padding:15px 18px;width:100%;cursor:pointer;transition:transform .08s;flex:none}
+.btn:active{transform:scale(.98)}
+canvas{display:block;touch-action:none}
+#title .top{padding:6px 2px 12px}
+#title .top p{margin-top:8px}
+#toyWrap{position:relative;border-radius:16px;overflow:hidden;background:#0d1628;border:1px solid var(--line);flex:1;min-height:190px;max-height:320px}
+#toy{width:100%;height:100%;cursor:pointer}
+#toyCap{min-height:68px;margin:12px 2px;font-size:15px;line-height:1.5;color:var(--ink)}
+#toyCap .hint{color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:6px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.row{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.row .k{flex:none;width:52px;font-size:12px;color:var(--mute);padding-top:2px}
+.row .v{font-size:15px;line-height:1.5}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.how div{background:#0c1426;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.45;color:var(--mute)}
+.how b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+#case .fill{flex:1}
+#hud{display:flex;align-items:center;gap:12px;padding:2px 2px 8px;flex:none}
+#clock{font-variant-numeric:tabular-nums;font-size:26px;font-weight:750;letter-spacing:.02em}
+#who{font-size:12px;color:var(--mute);line-height:1.3}
+#sleepBox{margin-left:auto;text-align:right;font-size:11px;color:var(--mute)}
+#sleepBar{width:92px;height:6px;border-radius:9px;background:#1b2742;margin-top:5px;overflow:hidden}
+#sleepBar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .4s}
+#bedWrap{flex:1;min-height:0;position:relative}
+#bed{width:100%;height:100%;border-radius:16px}
+#coach{min-height:46px;padding:8px 4px;font-size:14px;line-height:1.45;color:var(--ink);flex:none}
+#coach.warn{color:var(--warn)}
+#roll{width:100%;height:140px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:ew-resize;flex:none}
+#report{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#report .head{padding:4px 2px 2px}
+#report .head p{margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 10px}
+.stat .n{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .l{font-size:11.5px;color:var(--mute);margin-top:2px;line-height:1.3}
+.figs{display:grid;grid-template-columns:112px 1fr;gap:10px;margin-top:10px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+.fig .cap{font-size:11px;color:var(--mute);margin:2px 2px 6px}
+#repBody,#repLine{width:100%;height:220px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mute);margin:8px 2px 0}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.lesson .t{font-weight:750;font-size:15px}
+.lesson .t small{display:block;font-weight:500;font-size:12px;color:var(--acc);letter-spacing:.04em;margin-bottom:3px}
+.lesson p{font-size:14px;margin-top:6px;color:#b9c4da}
+.fine{font-size:11.5px;color:#66738f;margin:12px 2px 6px;line-height:1.5}
+.btns{display:grid;gap:8px;margin-top:12px}
 </style>
 </head>
 <body>
-<div id="sky"></div>
-<div id="wrap">
-  <div class="top">
-    <div class="logo" id="logo"></div>
-    <div class="pill" id="lang"><button type="button" data-l="zh">中文</button><button type="button" data-l="en">EN</button></div>
-    <button class="round" id="snd" type="button" aria-label="Sound">🔊</button>
+<div id="app">
+<header>
+  <div class="brand"><b>Turn Over</b> · Night Shift</div><div class="sp"></div>
+  <button class="chip" id="lzh">中文</button><button class="chip" id="len">EN</button>
+  <button class="chip" id="snd"></button>
+</header>
+
+<section id="title">
+  <div class="top"><h1 data-t="titleH"></h1><p data-t="titleP"></p></div>
+  <div id="toyWrap"><canvas id="toy"></canvas></div>
+  <div id="toyCap"></div>
+  <button class="btn" id="goCase" data-t="startBtn"></button>
+</section>
+
+<section id="case">
+  <div class="card">
+    <div class="tag" data-t="handover"></div>
+    <h2 id="caseName"></h2>
+    <div class="row"><div class="k" data-t="kNote"></div><div class="v" id="caseNote"></div></div>
+    <div class="row"><div class="k" data-t="kGoal"></div><div class="v" data-t="goal"></div></div>
+    <div class="how">
+      <div><b data-t="howScanH"></b><span data-t="howScan"></span></div>
+      <div><b data-t="howRollH"></b><span data-t="howRoll"></span></div>
+    </div>
   </div>
-  <div id="scr"></div>
+  <div class="fill"></div>
+  <button class="btn" id="goNight" data-t="takeOver"></button>
+</section>
+
+<section id="night">
+  <div id="hud"><div id="clock">22:00</div><div id="who"></div>
+    <div id="sleepBox"><span data-t="sleep"></span> <span id="sleepN">100%</span><div id="sleepBar"><i style="width:100%"></i></div></div></div>
+  <div id="bedWrap"><canvas id="bed"></canvas></div>
+  <div id="coach"></div>
+  <canvas id="roll"></canvas>
+</section>
+
+<section id="report">
+  <div class="head"><div class="tag" data-t="morning"></div><h2 id="rating"></h2><p id="ratingP"></p></div>
+  <div class="stats">
+    <div class="stat"><div class="n" id="sInside"></div><div class="l" data-t="stInside"></div></div>
+    <div class="stat"><div class="n" id="sSkin"></div><div class="l" data-t="stSkin"></div></div>
+    <div class="stat"><div class="n" id="sSleep"></div><div class="l" data-t="stSleep"></div></div>
+  </div>
+  <div class="figs">
+    <div class="fig"><div class="cap" data-t="figBody"></div><canvas id="repBody"></canvas></div>
+    <div class="fig"><div class="cap" data-t="figLine"></div><canvas id="repLine"></canvas></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--ok)"></i><span data-t="lgOk"></span></span><span><i style="background:var(--warn)"></i><span data-t="lgStrain"></span></span><span><i style="background:var(--deep)"></i><span data-t="lgDeep"></span></span><span><i style="background:var(--bad)"></i><span data-t="lgSkin"></span></span></div>
+  <div id="lessons"></div>
+  <div class="btns"><button class="btn" id="again" data-t="again"></button></div>
+  <div class="fine" data-t="fine"></div>
+</section>
 </div>
+
 <script>
-"use strict";
-/* ============ basics ============ */
-const NS = 'http://www.w3.org/2000/svg';
-const scr = document.getElementById('scr');
-const K = {skin:'#F6C9A0',skinLine:'#C98F63',bone:'#F2EBDA',boneLine:'#BDAF91',muscle:'#E8907F',fat:'#FFE08A',bed:'#DCE6FF',bedLine:'#9AACE0',ink:'#232645',red:'#FF4D4D',mint:'#22C38E',sun:'#FFC93C',coral:'#FF6B6B',night:'#1E2350'};
-const pick = a => a[Math.floor(Math.random() * a.length)];
-const rnd = (a, b) => a + Math.random() * (b - a);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.innerHTML = html; return e; };
-const sv = (tag, attrs = {}, html = '') => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
-const toSvg = (svg, x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(svg.getScreenCTM().inverse()); };
-let lang = 'zh', soundOn = true, playing = false, current = null;
-const T = (en, zh) => lang === 'zh' ? zh : en;
-const hm = h => { const m = Math.round(h * 60); return lang === 'zh' ? `${Math.floor(m / 60)} 小時 ${m % 60} 分` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`; };
-const clk = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
+'use strict';
+const $ = s => document.querySelector(s);
+const D = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+let LANG = 'zh', SOUND = true;
 
-/* stars in the sky */
-(() => { const s = document.getElementById('sky'); for (let i = 0; i < 46; i++) { const d = el('i', {class: 'star'}); d.style.left = rnd(0, 100) + '%'; d.style.top = rnd(0, 100) + '%'; d.style.animationDelay = rnd(0, 2.4) + 's'; const z = rnd(1.5, 3.5); d.style.width = d.style.height = z + 'px'; s.append(d); } })();
-
-/* sound: tiny synth, no files */
-let AC = null;
-function beep(freqs, dur = .09, type = 'sine', vol = .14) {
-  if (!soundOn) return;
-  try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    if (AC.state === 'suspended') AC.resume();
-    freqs.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * dur; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur * 1.6); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur * 1.7); });
-  } catch (e) {}
-}
-const SFX = {
-  good: () => beep([660, 990]), bad: () => { beep([200, 150], .13, 'square', .07); if (navigator.vibrate) navigator.vibrate(70); },
-  turn: () => beep([330, 494, 660], .05, 'triangle'), alarm: () => beep([880, 700], .07, 'square', .04),
-  clear: () => beep([523, 659, 784, 1047], .11, 'triangle', .12), tick: () => beep([600], .05, 'sine', .08), go: () => beep([784, 1175], .12, 'triangle')
+/* ---------------- text ---------------- */
+const T = {
+  titleH: ['今晚，你是值班護理師', 'Tonight, you are the night nurse'],
+  titleP: ['先試試看：用手指按住下面的組織。哪裡被擠得最厲害？', 'Try it first: press and hold the tissue below. Where is it squeezed the most?'],
+  startBtn: ['開始值夜班', 'Start the night shift'],
+  toyIdle: ['按住皮膚，再左右移動手指。', 'Press the skin, then slide your finger.'],
+  toyBone: ['最紅的地方在骨頭旁邊，不在皮膚。所以損傷常常從深處開始，皮膚卻還看起來正常。', 'The hottest spot is next to the bone, not at the skin. Damage often starts deep while the skin still looks fine.'],
+  toySoft: ['離骨頭遠的地方，肌肉和脂肪能把力分散開來。', 'Away from the bone, muscle and fat spread the load out.'],
+  skin: ['皮膚', 'skin'], fat: ['脂肪', 'fat'], muscle: ['肌肉', 'muscle'], bone: ['骨頭', 'bone'],
+  handover: ['今晚交班', "Tonight's handover"], kNote: ['病況', 'Notes'], kGoal: ['任務', 'Goal'],
+  goal: ['撐到早上 06:00，不產生新的壓力性損傷，也讓病人睡得好。', 'Reach 06:00 with no new pressure injury, and let the patient sleep.'],
+  howScanH: ['按住病人', 'Press & hold'], howScan: ['掃描身體內部的變形。床墊只量得到皮膚表面的壓力。', 'Scan the deformation inside. The mat only measures pressure at the skin.'],
+  howRollH: ['左右拖曳下方面板', 'Drag the lower panel'], howRoll: ['幫病人翻身。每次翻身都會吵醒病人一下。', 'Roll the patient. Every turn wakes them a little.'],
+  takeOver: ['接班', 'Take over'], sleep: ['睡眠', 'Sleep'],
+  c1: ['床墊上的顏色是皮膚表面的壓力。按住病人身上任何地方，看看裡面。', 'The colors are pressure at the skin surface. Press and hold anywhere on the patient to look inside.'],
+  c2: ['夜班開始了。左右拖曳下面的面板來翻身。', 'The night has started. Drag the lower panel left or right to roll the patient.'],
+  stir: ['病人不舒服地動了一下。', 'The patient shifts uncomfortably.'],
+  woke: ['剛翻過又翻，病人被吵醒了。', 'Turned again so soon. The patient woke up.'],
+  vis: ['{s}的皮膚變色了。底下的組織其實早就受傷了。', 'The skin over the {s} has changed color. The tissue underneath was hurt long before.'],
+  sup: ['平躺', 'On back'], rdown: ['右側朝下', 'Right side down'], ldown: ['左側朝下', 'Left side down'], drag: ['拖曳翻身', 'drag to roll'],
+  surf: ['表面壓力', 'Surface'], inside: ['內部變形', 'Inside'],
+  stOk: ['正常', 'OK'], stLoad: ['受力中，時間正在累積', 'Under load, time is adding up'], stDeep: ['裡面已經受傷，皮膚看起來正常', 'Injured inside, skin looks normal'], stVis: ['已受傷，皮膚也看得出來', 'Injured, now visible on the skin'],
+  stFree: ['沒有碰到床', 'Not touching the bed'], stSoft: ['軟組織，負荷很小', 'Soft tissue, light load'], wound: ['原本的傷口', 'existing wound'], stWoundOn: ['正壓在傷口上，傷口會變嚴重', 'Pressing on the wound, it will get worse'], stWoundOff: ['傷口沒有受壓，可以休息', 'Wound is off-loaded and can rest'],
+  morning: ['06:00 · 早上查房', '06:00 · Morning round'],
+  stInside: ['個部位裡面受傷', 'sites injured inside'], stSkin: ['個部位皮膚看得出來', 'visible on the skin'], stSleep: ['睡眠剩下', 'sleep left'],
+  figBody: ['身體各部位', 'Body sites'], figLine: ['你整晚的翻身角度', 'Your angles through the night'],
+  lgOk: ['安全', 'safe'], lgStrain: ['差一點', 'close call'], lgDeep: ['裡面受傷', 'injured inside'], lgSkin: ['皮膚可見', 'visible'],
+  again: ['換下一位病人', 'Next patient'],
+  fine: ['教學示意，不是臨床工具。時間與負荷的關係簡化自大鼠肌肉資料（第 20 頁），不是人的安全標準；實際照護請依醫護團隊與指引。', 'A teaching model, not a clinical tool. The load and time rule is simplified from rat muscle data (slide 20), not a safety limit for people. Real care follows the care team and guidelines.']
 };
-document.getElementById('snd').addEventListener('click', e => { soundOn = !soundOn; e.currentTarget.textContent = soundOn ? '🔊' : '🔇'; if (soundOn) SFX.tick(); });
-document.querySelectorAll('#lang button').forEach(b => b.addEventListener('click', () => { if (playing) return; lang = b.dataset.l; document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en'; paintLang(); if (current) current(); }));
-function paintLang() { document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang)); document.getElementById('logo').innerHTML = `<svg viewBox="-56 -40 112 80">${pillo('happy')}</svg>Turn Over!`; }
+const t = k => (T[k] || [k, k])[LANG === 'zh' ? 0 : 1];
+const L2 = (zh, en) => LANG === 'zh' ? zh : en;
 
-/* ============ characters ============ */
-function eyes(mood, x, y, s = 1) {
-  const L = x - 9 * s, R = x + 9 * s;
-  if (mood === 'sleep') return `<path d="M${L - 4 * s} ${y} q${4 * s} ${4 * s} ${8 * s} 0 M${R - 4 * s} ${y} q${4 * s} ${4 * s} ${8 * s} 0" stroke="${K.ink}" stroke-width="${2.4 * s}" fill="none" stroke-linecap="round"/>`;
-  if (mood === 'pain') return `<path d="M${L - 4 * s} ${y - 3 * s} l${7 * s} ${3 * s} l${-7 * s} ${3 * s} M${R + 4 * s} ${y - 3 * s} l${-7 * s} ${3 * s} l${7 * s} ${3 * s}" stroke="${K.ink}" stroke-width="${2.4 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  if (mood === 'happy') return `<path d="M${L - 4 * s} ${y + 2 * s} q${4 * s} ${-6 * s} ${8 * s} 0 M${R - 4 * s} ${y + 2 * s} q${4 * s} ${-6 * s} ${8 * s} 0" stroke="${K.ink}" stroke-width="${2.6 * s}" fill="none" stroke-linecap="round"/>`;
-  return `<circle cx="${L}" cy="${y}" r="${3.6 * s}" fill="${K.ink}"/><circle cx="${R}" cy="${y}" r="${3.6 * s}" fill="${K.ink}"/><circle cx="${L + 1.2 * s}" cy="${y - 1.3 * s}" r="${1.1 * s}" fill="#fff"/><circle cx="${R + 1.2 * s}" cy="${y - 1.3 * s}" r="${1.1 * s}" fill="#fff"/>`;
+/* ---------------- sound ---------------- */
+let AC = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, d = .15, type = 'sine', v = .06, f2 = null, delay = 0) {
+  if (!SOUND) return; const a = ac(); if (!a) return; const t0 = a.currentTime + delay;
+  const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + d);
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + d); o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + d + .05);
 }
-function mouth(mood, x, y, s = 1) {
-  if (mood === 'pain') return `<path d="M${x - 6 * s} ${y + 4 * s} q${6 * s} ${-7 * s} ${12 * s} 0" stroke="${K.ink}" stroke-width="${2.4 * s}" fill="none" stroke-linecap="round"/><path d="M${x + 15 * s} ${y - 14 * s} q${4 * s} ${6 * s} 0 ${9 * s} q${-4 * s} ${-3 * s} 0 ${-9 * s}" fill="#7FD4FF"/>`;
-  if (mood === 'happy') return `<path d="M${x - 7 * s} ${y} q${7 * s} ${10 * s} ${14 * s} 0 z" fill="#B23A48"/>`;
-  if (mood === 'wow') return `<ellipse cx="${x}" cy="${y + 2 * s}" rx="${4 * s}" ry="${5 * s}" fill="#B23A48"/>`;
-  if (mood === 'sleep') return `<path d="M${x - 4 * s} ${y + 2 * s} q${4 * s} ${3 * s} ${8 * s} 0" stroke="${K.ink}" stroke-width="${2 * s}" fill="none" stroke-linecap="round"/>`;
-  return `<path d="M${x - 6 * s} ${y} q${6 * s} ${6 * s} ${12 * s} 0" stroke="${K.ink}" stroke-width="${2.4 * s}" fill="none" stroke-linecap="round"/>`;
+function whoosh() {
+  if (!SOUND) return; const a = ac(); if (!a) return; const n = Math.floor(a.sampleRate * .35), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = 700; f.Q.value = .8; g.gain.value = .12;
+  s.connect(f).connect(g).connect(a.destination); s.start();
 }
-function pillo(mood = 'happy') {
-  return `<path d="M-44 -30 Q-52 -36 -48 -24 Q-52 0 -48 24 Q-52 36 -40 30 Q0 36 40 30 Q52 36 48 24 Q52 0 48 -24 Q52 -36 40 -30 Q0 -36 -44 -30 Z" fill="${'#FFF6E5'}" stroke="#E2C99C" stroke-width="3"/>
-    <path d="M-38 -22 Q0 -27 38 -22 Q42 0 38 22 Q0 27 -38 22 Q-42 0 -38 -22 Z" fill="none" stroke="#EBD7B2" stroke-width="2" stroke-dasharray="4 4"/>
-    <circle cx="-24" cy="8" r="6" fill="#FFB3B3" opacity=".7"/><circle cx="24" cy="8" r="6" fill="#FFB3B3" opacity=".7"/>
-    ${eyes(mood === 'wow' ? 'ok' : mood, 0, -4, 1.1)}${mouth(mood, 0, 7, 1.1)}`;
-}
-function head(mood, x, y, r = 15) {
-  const s = r / 15;
-  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${K.skin}" stroke="${K.skinLine}" stroke-width="2"/><path d="M${x - r} ${y - 2 * s} Q${x - r * .6} ${y - r * 1.25} ${x} ${y - r * 1.05} Q${x + r * .7} ${y - r * 1.2} ${x + r} ${y - 3 * s} Q${x + r * .4} ${y - r * .6} ${x} ${y - r * .7} Q${x - r * .5} ${y - r * .55} ${x - r} ${y - 2 * s}Z" fill="#5B3A29"/>${eyes(mood, x, y + 1 * s, s * .8)}${mouth(mood, x, y + 7 * s, s * .7)}`;
-}
-function burst(svg, x, y, color, n = 12) {
-  for (let i = 0; i < n; i++) {
-    const a = Math.PI * 2 * i / n + rnd(-.2, .2), d = rnd(28, 60);
-    const c = sv(i % 3 ? 'circle' : 'rect', i % 3 ? {cx: x, cy: y, r: rnd(3, 6), fill: pick([color, K.sun, '#fff'])} : {x: x - 4, y: y - 4, width: 8, height: 8, rx: 2, fill: pick([color, K.sun]), class: 'pt'});
-    c.setAttribute('class', 'pt'); c.style.setProperty('--dx', Math.cos(a) * d + 'px'); c.style.setProperty('--dy', Math.sin(a) * d + 'px');
-    svg.append(c); setTimeout(() => c.remove(), 750);
-  }
-}
-function pop(svg, x, y, text, color, size = 22) { const t = sv('text', {x, y, 'text-anchor': 'middle', class: 'pop', fill: color, 'font-size': size}); t.textContent = text; svg.append(t); setTimeout(() => t.remove(), 1000); }
-function loop(update) { let last = performance.now(), on = true; const f = now => { if (!on) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (update(dt) === false) on = false; else requestAnimationFrame(f); }; requestAnimationFrame(f); return () => { on = false; }; }
+const SFX = { roll: whoosh, scan: () => tone(880, .08, 'sine', .025), chime: () => { tone(660, .5, 'sine', .04); tone(990, .7, 'sine', .03, null, .12); }, warn: () => tone(220, .35, 'triangle', .07, 180), wake: () => tone(520, .18, 'square', .03, 380) };
 
-/* ============ game state ============ */
-const plan = {l1: pick(['tap', 'swipe']), l2: pick(['tap', 'hold']), l3: pick(['tap', 'drag']), loads: pick([[28, 22, 15, 11], [30, 20, 14, 12], [26, 24, 16, 10]])};
-const CTRL = {tap: ['TAP', '點擊', '👆'], swipe: ['SWIPE', '滑動', '👉'], hold: ['HOLD', '按住', '✊'], drag: ['DRAG', '拖曳', '🔄']};
-const LV = [
-  {en: 'Deep Scan', zh: '深層掃描', msgEn: 'Look at deformation, not only pressure', msgZh: '要看變形，不只是看壓力'},
-  {en: 'Night Shift', zh: '夜班', msgEn: 'Both size and time matter', msgZh: '大小和時間都重要'},
-  {en: 'Turn Table', zh: '翻身轉盤', msgEn: 'Prevention should fit the person', msgZh: '預防應該配合每個人的情況'}
+/* ---------------- palette ---------------- */
+const STOPS = [[0, [20, 40, 80, 0]], [2, [35, 80, 170, .5]], [5, [25, 150, 195, .78]], [8, [70, 200, 125, .88]], [11, [240, 215, 75, .95]], [14, [255, 150, 55, 1]], [18, [240, 60, 60, 1]]];
+function heat(v) {
+  if (v <= 0) return STOPS[0][1];
+  for (let i = 1; i < STOPS.length; i++) if (v <= STOPS[i][0]) { const [a, ca] = STOPS[i - 1], [b, cb] = STOPS[i], k = (v - a) / (b - a); return ca.map((c, j) => c + (cb[j] - c) * k); }
+  return STOPS[STOPS.length - 1][1];
+}
+const rgba = c => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3]})`;
+
+/* ---------------- model ----------------
+ deep = load next to the bone (teaching value, kPa-like); surface = deep / amp, which is what a pressure mat sees.
+ Time rule (slide 20, simplified rat line): tolerated hours = 1 + (32 - P) / 23 for P >= 9; no build-up below 9. */
+const S = (side, u) => side === 'R' ? -u : side === 'L' ? u : 0; // patient's right appears on the viewer's left
+const SITES = [];
+function site(id, side, zh, en, u, v, amp, sig, bony, f) { SITES.push({ id, side, zh, en, u, v, amp, sig, bony, f }); }
+// f(t): t = tilt toward this site's side in degrees (+ = this side down); centre sites get |tilt|
+site('occ', 'C', '後腦', 'back of the head', 0, .062, 1.4, .03, 1, t => 10 * Math.max(0, Math.cos(Math.min(t * 2, 90) * D)));
+site('sac', 'C', '薦骨', 'sacrum', 0, .525, 2.3, .036, 1, t => 24 * Math.max(0, Math.cos(Math.min(t * 2.6, 90) * D)));
+for (const sd of ['R', 'L']) {
+  const R = sd === 'R';
+  site('scap' + sd, sd, R ? '右肩胛' : '左肩胛', R ? 'right shoulder blade' : 'left shoulder blade', .055, .235, 1.5, .03, 1, t => t >= 0 ? 11 * Math.max(0, 1 - t / 45) : 11 * Math.max(0, 1 + t / 35));
+  site('sh' + sd, sd, R ? '右肩外側' : '左肩外側', R ? 'right shoulder' : 'left shoulder', .128, .18, 2.2, .028, 1, t => t > 0 ? 26 * Math.pow(t / 90, 2) : 0);
+  site('glu' + sd, sd, R ? '右臀肌' : '左臀肌', R ? 'right buttock' : 'left buttock', .055, .505, 1.0, .05, 0, t => t >= 0 ? 3.5 * Math.cos(t * D) + 7.6 * Math.sin(Math.min(2 * t, 180) * D) : 3.5 * Math.max(0, 1 + t / 30));
+  site('tro' + sd, sd, R ? '右髖骨' : '左髖骨', R ? 'right hip bone' : 'left hip bone', .106, .49, 3.0, .03, 1, t => t > 0 ? 38 * Math.pow(t / 90, 2.2) : 0);
+  site('heel' + sd, sd, R ? '右腳跟' : '左腳跟', R ? 'right heel' : 'left heel', .045, .972, 2.0, .022, 1, t => t >= 0 ? 18 * Math.max(0, 1 - 1.05 * Math.sin(t * D)) : 18 * Math.max(0, 1 + t / 35));
+  site('mal' + sd, sd, R ? '右腳踝外側' : '左腳踝外側', R ? 'right ankle' : 'left ankle', .072, .945, 2.4, .022, 1, t => t > 0 ? 22 * Math.pow(t / 90, 2) : 0);
+}
+const sname = s => L2(s.zh, s.en);
+const tol = P => P >= 32 ? Math.max(.4, 1 - (P - 32) / 40) : 1 + (32 - P) / 23;
+
+const PROFILES = [
+  { id: 'thin', zh: '陳奶奶，84 歲', en: 'Mrs. Chen, 84', nz: '非常瘦，骨頭很靠近皮膚。', ne: 'Very thin. Her bones sit close to the skin.', bony: 1.25, feel: 1 },
+  { id: 'sac', zh: '王先生，70 歲', en: 'Mr. Wang, 70', nz: '薦骨已經有一個傷口，貼著紗布。', ne: 'Already has a wound over his sacrum, covered by a dressing.', bony: 1, feel: 1, wound: 'sac' },
+  { id: 'hip', zh: '李女士，66 歲', en: 'Ms. Lee, 66', nz: '左側髖部剛開完刀，有手術傷口。', ne: 'Had surgery on her left hip and has a wound there.', bony: 1, feel: 1, wound: 'troL' },
+  { id: 'sci', zh: '黃先生，45 歲', en: 'Mr. Huang, 45', nz: '脊髓損傷，臀部和腿沒有感覺，痛的時候也不會動。', ne: 'Spinal cord injury. He cannot feel his hips or legs, so he will not stir when it hurts.', bony: 1.1, feel: 0 }
 ];
-const result = [0, 0, 0];
-let score = 0;
 
-function hud(level, right) {
-  const h = el('div', {class: 'hud'});
-  h.innerHTML = `<div class="lv">${[0, 1, 2].map(i => `<i class="${i < level ? 'done' : i === level ? 'on' : ''}"></i>`).join('')}</div><div class="coin" id="coin">${score}</div><div class="hudx" id="hudx">${right || ''}</div>`;
-  const t = el('div', {class: 'timer'}, '<div id="tbar"></div>');
-  scr.append(h, t);
-  return {coin: v => { document.getElementById('coin').textContent = Math.max(0, Math.round(score + v)); }, time: f => { document.getElementById('tbar').style.width = clamp(f, 0, 1) * 100 + '%'; }, right: html => { document.getElementById('hudx').innerHTML = html; }};
+let G = null, lastProfile = -1;
+function newGame(force) {
+  let pi = force != null ? force : -1;
+  if (pi < 0) do { pi = Math.floor(Math.random() * PROFILES.length); } while (pi === lastProfile);
+  lastProfile = pi; const P = PROFILES[pi];
+  const st = {}; SITES.forEach(s => st[s.id] = { dose: 0, start: 0, maxDeep: 0, run: 0, bestRun: 0, bestRunP: 0, vis: false });
+  st.sac.dose = .1; st.heelR.dose = st.heelL.dose = .05;
+  if (P.wound) st[P.wound].dose = 1.25;
+  Object.values(st).forEach(o => o.start = o.dose);
+  G = { P, st, tilt: 0, committed: 0, h: 0, running: false, sleep: 100, turns: 0, lastTurn: -9, scans: 0, scanned: false, log: [], stirT: 0, wobble: 0, ended: false, t30: 0, t90: 0, tSup: 0, t0: 0 };
 }
-function countdown(box, go) {
-  let n = 3; const c = el('div', {class: 'count'}, '3'); box.append(c); SFX.tick();
-  const t = setInterval(() => { n--; c.remove(); if (n < 0) { clearInterval(t); go(); return; } const d = el('div', {class: 'count'}, n ? String(n) : 'GO!'); box.append(d); n ? SFX.tick() : SFX.go(); setTimeout(() => d.remove(), n ? 520 : 480); }, 540);
-}
-
-/* ============ screens ============ */
-function startScreen() {
-  current = startScreen; playing = false; scr.innerHTML = '';
-  const art = `<svg viewBox="0 0 360 230" style="width:100%;max-height:34dvh">
-    <circle cx="300" cy="46" r="26" fill="#FFF3C4"/><circle cx="312" cy="38" r="24" fill="${K.night}" opacity=".0"/>
-    <rect x="40" y="128" width="280" height="62" rx="18" fill="${K.bed}" stroke="${K.bedLine}" stroke-width="4"/>
-    <rect x="48" y="104" width="64" height="40" rx="14" fill="#fff" stroke="#E2E8F7" stroke-width="3"/>
-    <path d="M100 120 Q200 92 312 124 L312 168 Q200 178 100 168 Z" fill="#7C9BF5" stroke="#5B7BE0" stroke-width="3"/>
-    ${head('sleep', 82, 112, 20)}
-    <text x="110" y="78" font-size="20" font-weight="bold" fill="#fff" class="zz">z</text><text x="124" y="64" font-size="26" font-weight="bold" fill="#fff" class="zz" style="animation-delay:.7s">Z</text>
-    <rect x="52" y="190" width="12" height="26" rx="4" fill="${K.bedLine}"/><rect x="296" y="190" width="12" height="26" rx="4" fill="${K.bedLine}"/>
-    <g transform="translate(250,108) scale(.62)"><g style="animation:bob 1.6s ease-in-out infinite">${pillo('happy')}</g></g></svg>`;
-  scr.append(el('div', {class: 'in', style: 'text-align:center'}, art));
-  scr.append(el('h1', {class: 'in'}, 'Keep Calm<br>and Turn Over'));
-  scr.append(el('div', {class: 'sub in'}, T('Tonight you are the night-shift hero. Use what you learned in the talk to keep your patients safe!', '今晚你是夜班英雄！用報告學到的觀念，保護病人的組織！')));
-  scr.append(el('div', {class: 'chips in'}, `<span class="chip">${T('3 levels', '3 個關卡')}</span><span class="chip">${T('about 90 s', '約 90 秒')}</span><span class="chip y">🎲 ${T('random controls', '操作隨機')}</span>`));
-  const b = el('button', {class: 'btn3d in', type: 'button', style: 'margin-top:6px'}, T('PLAY ▶', '開始玩 ▶'));
-  b.addEventListener('click', () => { SFX.go(); splash(0); });
-  scr.append(b);
-  scr.append(el('div', {class: 'fine', style: 'margin-top:auto'}, T('Phones and laptops · no login · no data collected', '手機、筆電都能玩 · 不需登入 · 不收集資料')));
-}
-const MISSION = [
-  () => [T('Patients roll in. The sensor only reads the <b>surface</b>. Look at the X-ray: find who is <b>deforming most inside</b>!', '病人一個個推進來。感測器只量得到<b>表面</b>。看 X 光：找出<b>裡面變形最大</b>的人！'),
-    plan.l1 === 'tap' ? T('Tap the high-risk patients only.', '只點高風險的病人。') : T('Swipe right = high risk. Swipe left = low risk.', '往右滑＝高風險，往左滑＝低風險。')],
-  () => [T('Four patients, four loads. Turn each one <b>just before</b> the danger line from the rat study (slide 20). Pillows are limited, so <b>do not turn too early</b>!', '四位病人、四種負荷。在大鼠研究的危險線（第 20 頁）<b>之前一點點</b>幫他們翻身。枕頭有限，<b>太早翻會浪費</b>！'),
-    plan.l2 === 'tap' ? T('Tap a patient to turn them.', '點一下病人就能翻身。') : T('Hold a patient until the ring fills.', '按住病人直到圓圈填滿。')],
-  () => [T('Each patient is hurt in a different place. Roll them so the sore can rest. Find the <b>best</b> angle for this person!', '每位病人受傷的地方都不一樣。幫他翻身讓傷口休息，找出最適合<b>這個人</b>的角度！'),
-    plan.l3 === 'tap' ? T('Tap one of the five positions.', '點選五個姿勢中的一個。') : T('Drag left or right on the patient, then let go.', '在病人身上左右拖曳，放開就確定。')]
-];
-function splash(level) {
-  current = () => splash(level); playing = false; scr.innerHTML = '';
-  const mode = [plan.l1, plan.l2, plan.l3][level], c = CTRL[mode], m = MISSION[level]();
-  scr.append(el('div', {class: 'lvbig in', style: 'margin-top:4dvh'}, `LEVEL ${level + 1}`));
-  scr.append(el('h1', {class: 'in'}, T(LV[level].en, LV[level].zh)));
-  const talk = el('div', {class: 'talk in', style: 'margin-top:10px'}, `<svg class="m" viewBox="-56 -40 112 80">${pillo('wow')}</svg><div class="bubble">${m[0]}</div>`);
-  scr.append(talk);
-  scr.append(el('div', {class: 'ctrl in'}, `<span class="hand${mode === 'swipe' || mode === 'drag' ? ' sw' : ''}">${c[2]}</span><div><b style="color:var(--sun)">${T('Your control', '你的操作')}: ${T(c[0], c[1])}</b><br>${m[1]}</div>`));
-  const b = el('button', {class: 'btn3d in', type: 'button', style: 'margin-top:auto;margin-bottom:4dvh'}, 'GO!');
-  b.addEventListener('click', () => [play1, play2, play3][level]());
-  scr.append(b);
-}
-function clear(level, raw, max, lineEn, lineZh, smallEn, smallZh, extra) {
-  const pct = clamp(Math.round(100 * raw / max), 0, 100);
-  result[level] = pct; score += Math.max(0, Math.round(raw));
-  const show = () => {
-    current = show; playing = false; scr.innerHTML = '';
-    const st = pct >= 75 ? 3 : pct >= 45 ? 2 : 1;
-    scr.append(el('div', {class: 'lvbig in', style: 'margin-top:2dvh'}, `LEVEL ${level + 1} ${T('CLEAR!', '過關！')}`));
-    scr.append(el('div', {class: 'stars'}, [0, 1, 2].map(i => `<span class="${i < st ? 'on' : ''}" style="animation-delay:${.15 + i * .18}s">★</span>`).join('')));
-    scr.append(el('div', {class: 'pct in'}, `${pct}%`));
-    scr.append(el('div', {class: 'talk in'}, `<svg class="m" viewBox="-56 -40 112 80">${pillo('happy')}</svg><div class="bubble"><b>${T(LV[level].msgEn, LV[level].msgZh)}</b><br>${T(lineEn, lineZh)}${extra ? extra() : ''}<small>${T(smallEn, smallZh)}</small></div>`));
-    const b = el('button', {class: 'btn3d in', type: 'button', style: 'margin-top:auto;margin-bottom:2dvh'}, level < 2 ? T('NEXT LEVEL ▶', '下一關 ▶') : T('MY RESULT ▶', '看結果 ▶'));
-    b.addEventListener('click', () => level < 2 ? splash(level + 1) : finalScreen());
-    scr.append(b);
-  };
-  SFX.clear(); show();
-}
-function finalScreen() {
-  current = finalScreen; playing = false; scr.innerHTML = '';
-  const avg = Math.round(result.reduce((a, b) => a + b, 0) / 3);
-  const trophy = `<svg viewBox="0 0 120 110" style="width:110px;display:block;margin:0 auto"><path d="M30 10 H90 V40 Q90 70 60 74 Q30 70 30 40 Z" fill="${K.sun}" stroke="#E0A100" stroke-width="4"/><path d="M30 18 H14 Q12 44 34 50 M90 18 H106 Q108 44 86 50" fill="none" stroke="#E0A100" stroke-width="6" stroke-linecap="round"/><rect x="52" y="74" width="16" height="16" fill="#E0A100"/><rect x="36" y="90" width="48" height="12" rx="4" fill="#E0A100"/>${eyes('happy', 60, 36, 1)}${mouth('happy', 60, 46, 1)}</svg>`;
-  scr.append(el('div', {class: 'in', style: 'margin-top:1dvh'}, trophy));
-  scr.append(el('h1', {class: 'in', style: 'font-size:30px'}, `${avg}%`));
-  scr.append(el('div', {class: 'sub in'}, avg >= 75 ? T('Night-shift hero! Your patients slept safely.', '夜班英雄！病人一夜好眠。') : avg >= 45 ? T('Nice work, nurse!', '表現不錯，護理師！') : T('Your patients need you to practise more!', '病人還需要你多練習！')));
-  LV.forEach((L, i) => scr.append(el('div', {class: 'medal in', style: `animation-delay:${.1 + i * .1}s`}, `<div class="m">${i + 1}</div><div><b>${T(L.msgEn, L.msgZh)}</b><small>${T(L.en, L.zh)} · ${result[i]}% ${'★'.repeat(result[i] >= 75 ? 3 : result[i] >= 45 ? 2 : 1)}</small></div>`)));
-  const b = el('button', {class: 'btn3d mint in', type: 'button', style: 'margin-top:auto'}, T('PLAY AGAIN ↻', '再玩一次 ↻'));
-  b.addEventListener('click', () => location.reload());
-  scr.append(b);
-  scr.append(el('div', {class: 'fine'}, T('Game numbers are for teaching only. The danger line is the simplified rat muscle line from the talk, not a safety limit for people.', '遊戲數值僅供教學示意。危險線是報告中簡化的大鼠肌肉資料，不是人的安全標準。')));
-  SFX.clear();
+function siteLoad(s, tilt) {
+  const tt = s.side === 'C' ? Math.abs(tilt) : (s.side === 'R' ? tilt : -tilt);
+  let deep = Math.max(0, s.f(tt)); if (s.bony) deep *= G.P.bony; return { deep, surf: deep / s.amp };
 }
 
-/* ============ Level 1: Deep Scan ============ */
-function tissue(risky) {
-  const g = risky ? {fat: 57, skin: 66} : {fat: 42, skin: 64};
-  const bone = risky ? `<path d="M32 0 L78 0 L60 46 Q55 54 50 46 Z" fill="${K.bone}" stroke="${K.boneLine}" stroke-width="2"/>` : `<ellipse cx="55" cy="0" rx="34" ry="25" fill="${K.bone}" stroke="${K.boneLine}" stroke-width="2"/>`;
-  return `<rect width="110" height="${g.fat}" fill="${K.muscle}"/><rect y="${g.fat}" width="110" height="${g.skin - g.fat}" fill="${K.fat}"/><rect y="${g.skin}" width="110" height="${72 - g.skin}" fill="${K.skin}"/><rect y="72" width="110" height="10" fill="${K.bed}"/>${bone}`;
+/* ---------------- body geometry (top view) ---------------- */
+function bodyGeom(tilt, cw, ch) {
+  const L = Math.min(ch * .9, cw * 2.2), y0 = (ch - L) / 2, cx = cw / 2;
+  const a = Math.abs(tilt) * D, sg = Math.sign(tilt), c = .56 + .44 * Math.cos(a), sh = -sg * Math.sin(a) * .05 * L;
+  const X = u => cx + sh + u * L * c, Y = v => y0 + v * L;
+  const E = [], e = (x, y, rx, ry) => E.push([x, y, rx, ry]);
+  const arm = side => { const down = (side === 'R' && sg > 0) || (side === 'L' && sg < 0); return S(side, down ? .1 : .145); };
+  e(cx + sh * .5, Y(.068), L * .05 * (1 - .12 * Math.sin(a)), L * .058);
+  e(X(0), Y(.125), L * .025, L * .03);
+  e(X(0), Y(.3), L * .118 * c, L * .15);
+  e(X(0), Y(.5), L * .108 * c, L * .08);
+  for (const sd of ['R', 'L']) {
+    e(X(S(sd, .05)), Y(.645), L * .046 * c, L * .11); e(X(S(sd, .046)), Y(.84), L * .036 * c, L * .12); e(X(S(sd, .046)), Y(.968), L * .028 * c, L * .026);
+    e(X(arm(sd)), Y(.35), L * .028 * c, L * .15); e(X(arm(sd) * 1.02), Y(.51), L * .024 * c, L * .03);
+  }
+  const pos = {}; SITES.forEach(s => { pos[s.id] = [s.id === 'occ' ? cx + sh * .5 : X(S(s.side, s.u)), Y(s.v)]; });
+  return { L, cx, sh, c, sg, a, E, pos, X, Y };
 }
-let cid = 0;
-function bedCard(risky, kpa) {
-  const id = 'c' + (++cid);
-  return `<rect x="0" y="0" width="300" height="112" rx="22" fill="${K.bed}" stroke="${K.bedLine}" stroke-width="4"/>
-    <rect x="10" y="12" width="52" height="40" rx="12" fill="#fff"/>${head('sleep', 36, 36, 16)}
-    <path d="M58 20 Q120 8 170 22 L170 98 Q120 106 58 98 Z" fill="#7C9BF5" stroke="#5B7BE0" stroke-width="3"/>
-    <clipPath id="${id}"><circle cx="112" cy="58" r="40"/></clipPath>
-    <circle cx="112" cy="58" r="43" fill="#fff"/>
-    <g clip-path="url(#${id})"><svg x="72" y="18" width="80" height="80" viewBox="15 0 80 80">${tissue(risky)}</svg></g>
-    <text x="112" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#5B7BE0">X-RAY</text>
-    <rect x="182" y="22" width="106" height="68" rx="12" fill="#14213A" stroke="#4A5B86" stroke-width="3"/>
-    <text x="235" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#7CF7C8" letter-spacing="1">SENSOR</text>
-    <text x="235" y="76" text-anchor="middle" font-size="30" font-weight="bold" fill="#7CF7C8" font-family="Courier New,monospace">${kpa}<tspan font-size="14"> kPa</tspan></text>`;
-}
-function play1() {
-  playing = true; current = null; scr.innerHTML = '';
-  const mode = plan.l1, N = 10, gap = 1.25, speed = 165;
-  const ui = hud(0, `${T('Scanned', '已掃描')} <span id="n1">0</span>/${N}`);
-  const box = el('div', {class: 'scene'}); scr.append(box);
-  const s = sv('svg', {class: 'play', viewBox: '0 0 360 540'}); box.append(s);
-  s.innerHTML = `<rect width="360" height="540" fill="#2A3270"/>
-    ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="0" y="${i * 96}" width="360" height="48" fill="#2F3878"/>`).join('')}
-    <rect x="0" y="470" width="360" height="70" fill="#FF6B6B" opacity=".18"/><line x1="0" y1="470" x2="360" y2="470" stroke="#FF6B6B" stroke-width="4" stroke-dasharray="12 8"/>
-    ${mode === 'swipe' ? `<g font-size="15" font-weight="bold"><text x="12" y="505" fill="#7CF7C8">⬅ ${T('LOW', '低風險')}</text><text x="348" y="505" text-anchor="end" fill="#FFC93C">${T('HIGH', '高風險')} ➡</text></g>` : `<text x="180" y="508" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFB3B3">${T('Do not let high-risk patients pass!', '別讓高風險病人溜走！')}</text>`}`;
-  const kinds = shuffle(Array.from({length: N}, (_, i) => i % 2 === 0));
-  const riskyN = kinds.filter(Boolean).length, max = mode === 'tap' ? riskyN * 10 : riskyN * 10 + (N - riskyN) * 5;
-  let raw = 0, spawned = 0, t = 0, done = 0, running = false;
-  const beds = [];
-  const resolve = (b, dir) => {
-    if (b.state || !running) return;
-    const right = mode === 'tap' ? b.risky : (dir > 0) === b.risky;
-    const cx = b.x + 150 + b.drag, cy = b.y + 56;
-    if (right) { raw += b.risky ? 10 : 5; b.state = 'out'; b.vx = (dir || 1) * 900; SFX.good(); burst(s, cx, cy, b.risky ? K.sun : K.mint); pop(s, 180, cy, b.risky ? T('Deep strain found! +10', '找到深層變形！+10') : T('Low risk, OK! +5', '低風險，沒問題！+5'), b.risky ? '#C2410C' : K.mint, 21); }
-    else { raw -= 5; b.state = 'wrong'; b.g.style.opacity = .45; b.g.classList.add('shake'); SFX.bad(); pop(s, 180, cy, b.risky ? T('That was high risk! −5', '那是高風險！−5') : T('Not this one! −5', '不是這個！−5'), K.red, 21); }
-    ui.coin(raw);
-  };
-  const spawn = () => {
-    const risky = kinds[spawned++], kpa = risky ? Math.round(rnd(4, 6.4)) : Math.round(rnd(7, 9.4));
-    const g = sv('g', {style: 'cursor:pointer'}); g.innerHTML = bedCard(risky, kpa);
-    const b = {g, risky, y: -120, x: 30, vx: 0, state: null, drag: 0};
-    s.append(g); beds.push(b);
-    if (mode === 'tap') g.addEventListener('pointerdown', e => { e.preventDefault(); resolve(b, 1); });
-    else {
-      let sx = null;
-      g.addEventListener('pointerdown', e => { if (b.state) return; e.preventDefault(); g.setPointerCapture(e.pointerId); sx = toSvg(s, e.clientX, e.clientY).x; });
-      g.addEventListener('pointermove', e => { if (sx == null || b.state) return; b.drag = toSvg(s, e.clientX, e.clientY).x - sx; });
-      const up = () => { if (sx == null) return; const d = b.drag; sx = null; b.drag = 0; if (Math.abs(d) > 45) resolve(b, Math.sign(d)); };
-      g.addEventListener('pointerup', up); g.addEventListener('pointercancel', () => { sx = null; b.drag = 0; });
-    }
-  };
-  countdown(box, () => { running = true; loop(dt => {
-    t += dt;
-    if (spawned < N && t >= spawned * gap) spawn();
-    for (const b of beds) {
-      if (b.gone) continue;
-      if (b.state === 'out') { b.x += b.vx * dt; b.g.style.opacity = Math.max(0, 1 - Math.abs(b.x - 30) / 300); } else b.y += speed * dt;
-      b.g.setAttribute('transform', `translate(${b.x + b.drag},${b.y}) rotate(${b.drag / 12},150,56)`);
-      if (b.state !== 'out' && b.y > 360 && !b.passed) {
-        b.passed = true;
-        if (!b.state) {
-          if (mode === 'tap' && b.risky) { raw -= 5; SFX.bad(); pop(s, 180, 450, T('A deep risk got away! −5', '高風險病人溜走了！−5'), K.red, 19); }
-          if (mode === 'swipe') { raw -= 5; SFX.bad(); pop(s, 180, 450, T('Too slow! −5', '太慢了！−5'), K.red, 19); }
-          b.state = 'passed'; ui.coin(raw);
-        }
-      }
-      if (b.y > 560 || Math.abs(b.x - 30) > 330) { b.gone = true; b.g.remove(); done++; document.getElementById('n1').textContent = done; }
-    }
-    ui.time(1 - t / (N * gap + 3.4));
-    if (done >= N) {
-      running = false;
-      setTimeout(() => clear(0, raw, max,
-        'The sensor only sees the surface. A sharp bone with thin tissue concentrates the load, so the tissue inside deforms much more, even when the reading is lower. Damage can start deep, near the bone.',
-        '感測器只看得到表面。骨頭尖、組織薄的人負荷會集中，裡面的組織變形大很多，即使讀數比較低也一樣。損傷可能從靠近骨頭的深層開始。',
-        'Sharp bone + thin tissue = high risk.', '尖骨頭＋薄組織＝高風險。'), 450);
-      return false;
-    }
-  }); });
+const bodyLayer = document.createElement('canvas');
+function drawBody(ctx, g, fillA, lineA, wob = 0) {
+  const w = ctx.canvas.width, h = ctx.canvas.height, o = bodyLayer;
+  if (o.width !== w || o.height !== h) { o.width = w; o.height = h; }
+  const x = o.getContext('2d'), m = ctx.getTransform();
+  x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.setTransform(m.a, m.b, m.c, m.d, m.e + wob * m.a, m.f);
+  const path = () => { x.beginPath(); g.E.forEach(([ex, ey, rx, ry]) => { x.moveTo(ex + rx, ey); x.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2); }); };
+  x.lineWidth = 3; x.strokeStyle = `rgba(225,235,255,${lineA})`; path(); x.stroke();
+  x.globalCompositeOperation = 'destination-out'; path(); x.fill(); x.globalCompositeOperation = 'source-over';
+  x.fillStyle = `rgba(210,225,255,${fillA})`; path(); x.fill();
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(o, 0, 0); ctx.restore();
 }
 
-/* ============ Level 2: Night Shift ============ */
-const cross = P => P >= 32 ? 1 : P <= 9 ? Infinity : 1 + (32 - P) / 23; // same simplified rat line as slide 20
-const BLANKET = ['#7C9BF5', '#F59AC0', '#7EDCB5', '#FFB86B'];
-function play2() {
-  playing = true; current = null; scr.innerHTML = '';
-  const mode = plan.l2, NIGHT = 5, SPEED = 5 / 22;
-  const ui = hud(1, '');
-  const box = el('div', {class: 'scene'}); scr.append(box);
-  const s = sv('svg', {class: 'play', viewBox: '0 0 360 500'}); box.append(s);
-  s.innerHTML = `<rect width="360" height="500" fill="#2A3270"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<line x1="${i * 52}" y1="0" x2="${i * 52}" y2="500" stroke="#323C80" stroke-width="2"/>`).join('')}`;
-  let running = false, raw = 0, night = 0, dmgTick = 0;
-  const pts = shuffle(plan.loads).map((P, i) => {
-    const x = 10 + (i % 2) * 176, y = 12 + Math.floor(i / 2) * 242, tc = cross(P), off = rnd(0, .4);
-    const g = sv('g', {transform: `translate(${x},${y})`, style: 'cursor:pointer'});
-    g.innerHTML = `<rect class="glow" x="-6" y="-6" width="176" height="236" rx="26" fill="${K.red}" opacity="0"/>
-      <rect x="0" y="0" width="164" height="224" rx="22" fill="${K.bed}" stroke="${K.bedLine}" stroke-width="4"/>
-      <rect x="44" y="10" width="76" height="34" rx="12" fill="#fff"/>
-      <g class="face">${head('sleep', 82, 30, 17)}</g>
-      <path class="blk" d="M18 50 Q82 40 146 50 L146 178 Q82 188 18 178 Z" fill="${BLANKET[i]}" stroke="rgba(0,0,0,.15)" stroke-width="3"/>
-      <ellipse class="bump" cx="82" cy="120" rx="40" ry="52" fill="rgba(255,255,255,.18)"/>
-      <rect x="40" y="84" width="84" height="40" rx="10" fill="#14213A"/><text x="82" y="112" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFC93C" font-family="Courier New,monospace">${P}<tspan font-size="11">kPa</tspan></text>
-      <text class="lt" x="82" y="208" text-anchor="middle" font-size="22" font-weight="bold" fill="${K.ink}">0:00</text>
-      <text x="82" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="rgba(0,0,0,.45)">${T('time on load ↓', '受壓時間 ↓')}</text>
-      <circle class="ring" cx="82" cy="112" r="70" fill="none" stroke="${K.sun}" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 500" transform="rotate(-90 82 112)"/>`;
-    s.append(g);
-    return {P, tc, lt: off, g, x, y, side: 1, hold: 0, holding: false, alarmed: false, happy: 0, need: Math.floor((NIGHT + off) / tc)};
+/* ---------------- canvases ---------------- */
+function fit(cv) {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+  const W = Math.max(1, Math.round(r.width * d)), H = Math.max(1, Math.round(r.height * d));
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return [c, r.width, r.height];
+}
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+const HW = 54, HH = 84, heatCv = document.createElement('canvas'); heatCv.width = HW; heatCv.height = HH;
+const heatCtx = heatCv.getContext('2d'), heatImg = heatCtx.createImageData(HW, HH);
+const FONT = '-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif';
+
+/* ---------------- title toy: press the tissue ---------------- */
+const toy = { p: 0, x: .5, down: false, msg: 'toyIdle' };
+function drawToy() {
+  const [c, W, H] = fit($('#toy')); c.clearRect(0, 0, W, H);
+  const s0 = H * .17, bx = W / 2, brx = W * .2, bry = H * .36, bcy = H + bry * .25;
+  const boneTop = x => { const k = (x - bx) / brx; return Math.abs(k) < 1 ? bcy - bry * Math.sqrt(1 - k * k) : H + 50; };
+  const px = toy.x * W, p = toy.p;
+  const ind = x => p * H * .085 * Math.exp(-((x - px) ** 2) / (2 * (W * .08) ** 2));
+  const disp = (x, y) => { const bt = Math.min(boneTop(x), H); return y + ind(x) * clamp(1 - (y - s0) / (bt - s0), 0, 1); };
+  const over = boneTop(px) < H ? Math.exp(-((px - bx) ** 2) / (2 * (W * .16) ** 2)) : 0;
+  const cell = 5;
+  for (let y = 0; y < H; y += cell) for (let x = 0; x < W; x += cell) {
+    const cx = x + cell / 2, cy = y + cell / 2; if (cy < disp(cx, s0)) continue; const bt = boneTop(cx); if (cy > bt) continue;
+    const yy = cy < disp(cx, s0 + 9) ? 0 : cy < disp(cx, H * .38) ? 1 : 2, base = [[232, 180, 160], [214, 186, 120], [150, 62, 62]][yy];
+    const w = W * .07 + .45 * (cy - s0), lat = Math.exp(-((cx - px) ** 2) / (2 * w * w)), dB = bt - cy;
+    const conc = 1 + 2.8 * over * Math.exp(-(dB * dB) / (2 * (H * .07) ** 2));
+    const e = p * lat * (W * .09 / w) * conc, hc = heat(e * 17), k = clamp(hc[3] * Math.min(1, e * 2.2), 0, .92);
+    c.fillStyle = `rgb(${base[0] + (hc[0] - base[0]) * k | 0},${base[1] + (hc[1] - base[1]) * k | 0},${base[2] + (hc[2] - base[2]) * k | 0})`;
+    c.fillRect(x, y, cell + .5, cell + .5);
+  }
+  c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 1;
+  [s0, s0 + 9, H * .38].forEach(yb => { c.beginPath(); let pen = false; for (let x = 0; x <= W; x += 3) { const y = disp(x, yb); if (y > boneTop(x)) { pen = false; continue; } pen ? c.lineTo(x, y) : c.moveTo(x, y); pen = true; } c.stroke(); });
+  c.fillStyle = '#efe6d2'; c.beginPath(); c.ellipse(bx, bcy, brx, bry, 0, 0, Math.PI * 2); c.fill();
+  c.font = `600 11px ${FONT}`; c.textAlign = 'right';
+  const lab = (k, y, col) => { c.fillStyle = col; c.fillText(t(k), W - 10, y); };
+  lab('skin', s0 + 7, 'rgba(70,30,30,.8)'); lab('fat', H * .3, 'rgba(70,50,20,.75)'); lab('muscle', H * .6, 'rgba(255,225,225,.8)');
+  c.textAlign = 'center'; c.fillStyle = 'rgba(80,70,50,.85)'; c.fillText(t('bone'), bx, H - 12);
+  if (p > .02) { const fy = disp(px, s0); c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.ellipse(px, fy - 17, 13, 18, 0, 0, Math.PI * 2); c.fill(); }
+  else { c.fillStyle = `rgba(255,255,255,${.4 + .3 * Math.sin(performance.now() / 300)})`; c.font = `600 18px ${FONT}`; c.fillText('↓', W / 2, s0 - 10); }
+  return over;
+}
+function toyLoop() {
+  if (!$('#title').classList.contains('show')) return;
+  toy.p += ((toy.down ? 1 : 0) - toy.p) * (toy.down ? .08 : .15);
+  const over = drawToy();
+  if (toy.down && toy.p > .55) { const m = over > .45 ? 'toyBone' : 'toySoft'; if (m !== toy.msg) { toy.msg = m; capToy(); } }
+  requestAnimationFrame(toyLoop);
+}
+function capToy() { $('#toyCap').innerHTML = toy.msg === 'toyIdle' ? `<span class="hint">${t('toyIdle')}</span>` : t(toy.msg); }
+(() => {
+  const cv = $('#toy'), at = e => { const r = cv.getBoundingClientRect(); toy.x = clamp((e.clientX - r.left) / r.width, .04, .96); };
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); toy.down = true; at(e); ac(); });
+  cv.addEventListener('pointermove', e => { if (toy.down) at(e); });
+  const up = () => toy.down = false; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+})();
+
+/* ---------------- night: input ---------------- */
+const scan = { on: false, x: 0, y: 0, t0: 0, counted: false };
+(() => {
+  const cv = $('#bed'), at = e => { const r = cv.getBoundingClientRect(); scan.x = e.clientX - r.left; scan.y = e.clientY - r.top; };
+  cv.addEventListener('pointerdown', e => { if (!G || G.ended) return; cv.setPointerCapture(e.pointerId); scan.on = true; scan.t0 = performance.now(); scan.counted = false; at(e); ac(); SFX.scan(); });
+  cv.addEventListener('pointermove', e => { if (scan.on) at(e); });
+  const up = () => { scan.on = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const rv = $('#roll'); let x0 = 0, th0 = 0, drag = false;
+  rv.addEventListener('pointerdown', e => { if (!G || G.ended) return; rv.setPointerCapture(e.pointerId); drag = true; x0 = e.clientX; th0 = G.tilt; ac(); });
+  rv.addEventListener('pointermove', e => { if (drag) G.tilt = clamp(th0 - (e.clientX - x0) * .5, -90, 90); });
+  const end = () => { if (!drag) return; drag = false; commit(); }; rv.addEventListener('pointerup', end); rv.addEventListener('pointercancel', end);
+  let kt = null;
+  window.addEventListener('keydown', e => {
+    if (!G || G.ended || !$('#night').classList.contains('show')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { G.tilt = clamp(G.tilt + (e.key === 'ArrowLeft' ? 15 : -15), -90, 90); clearTimeout(kt); kt = setTimeout(commit, 600); e.preventDefault(); }
   });
-  const needAll = pts.reduce((a, p) => a + p.need, 0);
-  let tokens = needAll + 3; const max = needAll * 20;
-  const pillowIcon = `<svg viewBox="-56 -40 112 80" width="30" height="22">${pillo('happy')}</svg>`;
-  const clock = h => { const m = 22 * 60 + Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
-  const hudR = () => ui.right(`🌙 ${clock(night)} &nbsp; ${pillowIcon}×${tokens}`);
-  const ring = (p, f) => p.g.querySelector('.ring').setAttribute('stroke-dasharray', `${f * 440} 500`);
-  const turn = p => {
-    if (tokens <= 0) { p.g.classList.remove('shake'); void p.g.getBBox(); p.g.classList.add('shake'); SFX.bad(); pop(s, p.x + 82, p.y + 112, T('No pillows left!', '枕頭用完了！'), K.red, 18); return; }
-    tokens--;
-    const cx = p.x + 82, cy = p.y + 96;
-    if (p.lt > p.tc) { SFX.turn(); pop(s, cx, cy, T('Too late! +0', '太晚了！+0'), K.red, 21); }
-    else if (p.lt / p.tc >= .75) { raw += 20; SFX.good(); burst(s, cx, cy, K.sun, 14); pop(s, cx, cy, T('PERFECT! +20', '完美！+20'), '#C2410C', 24); }
-    else { raw += 5; SFX.turn(); pop(s, cx, cy, T('Too early +5', '太早了 +5'), '#5B7BE0', 20); }
-    p.lt = 0; p.side = -p.side; p.alarmed = false; p.happy = .8;
-    p.g.querySelector('.bump').setAttribute('cx', p.side > 0 ? 82 : 82);
-    p.g.querySelector('.bump').setAttribute('rx', p.side > 0 ? 40 : 30);
-    p.g.querySelector('.blk').setAttribute('transform', p.side > 0 ? '' : 'translate(164,0) scale(-1,1)');
-    ui.coin(raw); hudR();
-  };
-  pts.forEach(p => {
-    if (mode === 'tap') p.g.addEventListener('pointerdown', e => { e.preventDefault(); if (running) turn(p); });
-    else {
-      p.g.addEventListener('pointerdown', e => { e.preventDefault(); if (!running) return; p.g.setPointerCapture(e.pointerId); p.holding = true; p.hold = 0; });
-      const stop = () => { p.holding = false; p.hold = 0; ring(p, 0); };
-      p.g.addEventListener('pointerup', stop); p.g.addEventListener('pointercancel', stop);
-    }
-    p.g.addEventListener('contextmenu', e => e.preventDefault());
-  });
-  let lastMood = [];
-  const draw = () => pts.forEach((p, i) => {
-    p.g.querySelector('.lt').textContent = clk(p.lt);
-    const over = p.lt > p.tc, mood = p.happy > 0 ? 'happy' : over ? 'pain' : 'sleep';
-    if (lastMood[i] !== mood) { p.g.querySelector('.face').innerHTML = head(mood, 82, 30, 17); lastMood[i] = mood; }
-    p.g.querySelector('.glow').setAttribute('opacity', over ? .45 + .35 * Math.sin(night * 45) : 0);
-  });
-  draw(); hudR();
-  countdown(box, () => { running = true; loop(dt => {
-    const dh = dt * SPEED; night += dh; dmgTick += dh;
-    pts.forEach(p => {
-      p.lt += dh; if (p.happy > 0) p.happy -= dt;
-      if (p.lt > p.tc && !p.alarmed) { p.alarmed = true; SFX.alarm(); }
-      if (p.holding) { p.hold += dt; ring(p, Math.min(1, p.hold / .6)); if (p.hold >= .6) { p.holding = false; p.hold = 0; ring(p, 0); turn(p); } }
-    });
-    if (dmgTick >= .1) { dmgTick = 0; pts.forEach(p => { if (p.lt > p.tc) { raw -= 3; pop(s, p.x + 82, p.y + 170, T('ouch −3', '好痛 −3'), K.red, 15); } }); ui.coin(raw); }
-    draw(); ui.time(1 - night / NIGHT); hudR();
-    if (night >= NIGHT) {
-      running = false;
-      const chart = () => {
-        const X = h => 30 + h * 60, Y = k => 128 - k * 2.9;
-        return `<svg viewBox="0 0 290 150" style="display:block;width:100%;margin-top:8px;background:#F3F5FF;border-radius:12px">
-          ${[0, 1, 2, 3, 4].map(h => `<text x="${X(h)}" y="144" text-anchor="middle" font-size="10" fill="#6B6F8E">${h}h</text>`).join('')}
-          ${[0, 10, 20, 30, 40].map(k => `<line x1="30" y1="${Y(k)}" x2="${X(4.3)}" y2="${Y(k)}" stroke="#E0E4F2"/><text x="24" y="${Y(k) + 3}" text-anchor="end" font-size="10" fill="#6B6F8E">${k}</text>`).join('')}
-          ${pts.map(p => `<line x1="30" y1="${Y(p.P)}" x2="${X(p.tc)}" y2="${Y(p.P)}" stroke="#5B7BE0" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(p.tc)}" cy="${Y(p.P)}" r="4.5" fill="${K.red}"/>`).join('')}
-          <polyline points="${X(.25)},${Y(32)} ${X(1)},${Y(32)} ${X(2)},${Y(9)} ${X(4.3)},${Y(9)}" fill="none" stroke="${K.red}" stroke-width="3.5" stroke-linejoin="round"/>
-          <text x="${X(2.15)}" y="${Y(9) + 13}" font-size="9.5" font-weight="bold" fill="${K.red}">${T('danger line (rat muscle)', '危險線（大鼠肌肉）')}</text><text x="4" y="10" font-size="9.5" fill="#6B6F8E">kPa</text></svg><div style="font-size:13px;margin-top:6px;color:#232645">${pts.slice().sort((a, b) => b.P - a.P).map(p => `<b>${p.P} kPa</b> → ${clk(p.tc)}`).join(' · ')}</div>`;
-      };
-      setTimeout(() => clear(1, raw, max,
-        'Bigger loads cross the line sooner. A smaller load gives more time, but not unlimited time: in rat muscle, about 9 kPa was enough after 2 hours.',
-        '負荷越大，越快越過危險線。負荷小只是時間多一點，不是可以一直壓著：大鼠肌肉在 2 小時以上，大約 9 kPa 就夠了。',
-        'Rat data only, not a safety limit for people.', '這是大鼠資料，不是人的安全標準。', chart), 350);
-      return false;
-    }
-  }); });
+})();
+function commit() {
+  if (Math.abs(G.tilt - G.committed) < 10) return;
+  G.committed = G.tilt; G.turns++; SFX.roll();
+  let cost = 8; if (G.running && G.h - G.lastTurn < .75) { cost += 12; coach(t('woke'), true, 2600); SFX.wake(); }
+  G.lastTurn = G.h; G.sleep = Math.max(0, G.sleep - cost); G.wobble = 1;
+  if (!G.running) startClock();
+}
+let coachT = 0;
+function coach(msg, warn = false, ms = 0) { const el = $('#coach'); el.textContent = msg; el.classList.toggle('warn', warn); clearTimeout(coachT); if (ms) coachT = setTimeout(() => { el.textContent = ''; el.classList.remove('warn'); }, ms); }
+function startClock() { if (G.running) return; G.running = true; coach(t('c2'), false, 5000); SFX.chime(); }
+
+/* ---------------- night: loop ---------------- */
+const NIGHT_SEC = 60; // 8 game hours in 60 s
+let lastT = 0;
+function nightLoop(now) {
+  if (!G || G.ended || !$('#night').classList.contains('show')) return;
+  const dt = Math.min(.05, (now - (lastT || now)) / 1000); lastT = now;
+  if (scan.on && !scan.counted && now - scan.t0 > 350) { scan.counted = true; G.scans++; if (!G.scanned) { G.scanned = true; setTimeout(() => G && !G.running && startClock(), 1500); } }
+  if (!G.running && now - G.t0 > 10000) startClock();
+  if (G.running) step(dt * 8 / NIGHT_SEC);
+  drawBed(now); drawRoll();
+  if (G.h >= 8) return endNight();
+  requestAnimationFrame(nightLoop);
+}
+function step(dh) {
+  G.h += dh; let peak = 0;
+  for (const s of SITES) {
+    const o = G.st[s.id], { deep } = siteLoad(s, G.tilt); o.maxDeep = Math.max(o.maxDeep, deep); peak = Math.max(peak, deep);
+    if (deep >= 9) { o.dose += dh / tol(deep); o.run += dh; if (o.run >= o.bestRun) { o.bestRun = o.run; o.bestRunP = deep; } }
+    else { o.run = 0; if (o.dose < 1) o.dose = Math.max(0, o.dose - .7 * dh); }
+    if (o.dose >= 1.8 && !o.vis) { o.vis = true; SFX.warn(); if (navigator.vibrate) navigator.vibrate(120); coach(t('vis').replace('{s}', sname(s)), true, 4200); }
+  }
+  const a = Math.abs(G.tilt); if (a < 12) G.tSup += dh; else if (a <= 45) G.t30 += dh; else if (a >= 60) G.t90 += dh;
+  if (!G.log.length || G.h - G.log[G.log.length - 1].h >= .04) G.log.push({ h: G.h, tilt: G.tilt, peak });
+  G.stirT -= dh;
+  if (G.P.feel && G.stirT <= 0) {
+    const close = SITES.find(s => { const o = G.st[s.id]; return o.dose >= .62 && o.dose < 1 && siteLoad(s, G.tilt).deep >= 9; });
+    if (close) { G.stirT = .55; G.wobble = 1; coach(t('stir'), true, 2200); }
+  }
+  const m = 22 * 60 + Math.min(8, G.h) * 60, hh = Math.floor(m / 60) % 24, mm = Math.floor(m % 60);
+  $('#clock').textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+  $('#sleepN').textContent = Math.round(G.sleep) + '%'; $('#sleepBar i').style.width = G.sleep + '%';
 }
 
-/* ============ Level 3: Turn Table ============ */
-const A = 92, B = 60, BEDY = 300;
-const SITE = {sacrum: {x: 0, y: 56, en: 'sacrum', zh: '薦骨'}, rhip: {x: -90, y: 6, en: 'right hip', zh: '右髖'}, lhip: {x: 90, y: 6, en: 'left hip', zh: '左髖'}};
-const contact = th => Math.abs(th) < 8 ? 'sacrum' : th >= 75 ? 'rhip' : th <= -75 ? 'lhip' : null;
-function patientRoll(sores = [], mood = 'ok') {
-  return `<ellipse cx="0" cy="0" rx="${A}" ry="${B}" fill="${K.skin}" stroke="${K.skinLine}" stroke-width="4"/>
-    <ellipse cx="0" cy="6" rx="${A - 16}" ry="${B - 16}" fill="${K.muscle}" opacity=".35"/>
-    <path d="M-14 26 L14 26 L5 46 Q0 52 -5 46 Z" fill="${K.bone}" stroke="${K.boneLine}" stroke-width="2.5"/>
-    <circle cx="-66" cy="8" r="14" fill="${K.bone}" stroke="${K.boneLine}" stroke-width="2.5"/><circle cx="66" cy="8" r="14" fill="${K.bone}" stroke="${K.boneLine}" stroke-width="2.5"/>
-    <text x="-66" y="13" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B7BE0">R</text><text x="66" y="13" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B7BE0">L</text>
-    <circle cx="-30" cy="-22" r="7" fill="#FFB3B3" opacity=".7"/><circle cx="30" cy="-22" r="7" fill="#FFB3B3" opacity=".7"/>
-    ${eyes(mood, 0, -32, 1.3)}${mouth(mood, 0, -20, 1.2)}
-    ${sores.map(k => `<g class="throb"><path d="M${SITE[k].x} ${SITE[k].y - 16} l5 10 l11 1 l-8 7 l3 11 l-11 -6 l-11 6 l3 -11 l-8 -7 l11 -1 z" fill="${K.red}" stroke="#fff" stroke-width="2"/></g>`).join('')}`;
-}
-const place = th => { const r = th * Math.PI / 180, h = Math.sqrt(A * A * Math.sin(r) ** 2 + B * B * Math.cos(r) ** 2); return `translate(180,${BEDY - h}) rotate(${-th})`; };
-function play3() {
-  playing = true; current = null; scr.innerHTML = '';
-  const mode = plan.l3, ui = hud(2, '');
-  const box = el('div', {class: 'scene'}); scr.append(box);
-  const s = sv('svg', {class: 'play', viewBox: '0 0 360 380'}); box.append(s);
-  s.innerHTML = `<rect width="360" height="380" fill="#2A3270"/><circle cx="326" cy="96" r="16" fill="#FFF3C4" opacity=".85"/>
-    <rect x="16" y="${BEDY}" width="328" height="40" rx="14" fill="${K.bed}" stroke="${K.bedLine}" stroke-width="4"/>
-    <text x="180" y="366" text-anchor="middle" font-size="12" fill="#AEB7E6">${T('View from the feet', '從腳的方向看')}</text>
-    <g class="tag"><rect x="40" y="16" width="280" height="38" rx="19" fill="#fff"/><text class="lab" x="180" y="41" text-anchor="middle" font-size="17" font-weight="bold" fill="${K.red}"></text></g>
-    ${mode === 'drag' ? `<text x="34" y="200" font-size="34" fill="#fff" opacity=".5">⟲</text><text x="326" y="200" text-anchor="end" font-size="34" fill="#fff" opacity=".5">⟳</text>` : ''}`;
-  const glow = sv('ellipse', {cx: 180, cy: BEDY + 3, rx: 36, ry: 9, fill: K.red, opacity: 0}); s.append(glow);
-  const body = sv('g'); s.append(body);
-  const ANG = [90, 30, 0, -30, -90], NAMES = () => ['R 90°', 'R 30°', T('Back', '仰躺'), 'L 30°', 'L 90°'];
-  const ROUNDS = [...shuffle([['sacrum'], ['rhip'], ['lhip']]), pick([['sacrum', 'rhip'], ['sacrum', 'lhip']])];
-  let r = -1, th = 0, startTh = 0, left = 6, raw = 0, locked = true, dragX = null, mood = 'pain';
-  const lab = s.querySelector('.lab');
-  const show = () => { body.setAttribute('transform', place(th)); glow.setAttribute('opacity', contact(Math.round(th)) ? .55 : 0); };
-  const paint = () => { body.innerHTML = patientRoll(ROUNDS[r] || [], mood); };
-  if (mode === 'tap') {
-    const btns = el('div', {class: 'pos'});
-    ANG.forEach((a, i) => { const b = el('button', {type: 'button', 'aria-label': NAMES()[i]}, `<svg viewBox="-104 -74 208 148"><g transform="rotate(${-a})">${patientRoll([], 'ok')}</g></svg>${NAMES()[i]}`); b.addEventListener('click', () => choose(a)); btns.append(b); });
-    scr.append(btns);
+function drawBed(now) {
+  const [c, W, H] = fit($('#bed')); c.clearRect(0, 0, W, H);
+  c.fillStyle = '#0e1729'; rr(c, 0, 0, W, H, 16); c.fill();
+  const mx = 10, my = 10, mw = W - 20, mh = H - 20; c.fillStyle = '#0b1324'; rr(c, mx, my, mw, mh, 10); c.fill();
+  const g = bodyGeom(G.tilt, W, H);
+  c.fillStyle = '#16213a'; rr(c, W / 2 - g.L * .13, g.Y(.008), g.L * .26, g.L * .11, 12); c.fill();
+  const d = heatImg.data, sx = mw / HW, sy = mh / HH, loads = SITES.map(s => [s, siteLoad(s, G.tilt), g.pos[s.id]]);
+  const contact = x => { const side = (x - (g.cx + g.sh)) / (g.L * .12) * (g.sg > 0 ? 1 : -1); return clamp(1 - Math.sin(g.a) * 1.3 * side, .08, 1); };
+  for (let j = 0; j < HH; j++) for (let i = 0; i < HW; i++) {
+    const x = mx + (i + .5) * sx, y = my + (j + .5) * sy; let inside = false;
+    for (const [ex, ey, rx, ry] of g.E) { const u = (x - ex) / rx, v = (y - ey) / ry; if (u * u + v * v <= 1) { inside = true; break; } }
+    let v = inside ? 2.2 * contact(x) : 0;
+    for (const [s, ld, p] of loads) { if (ld.surf < .3) continue; const r = s.sig * g.L, dx = x - p[0], dy = y - p[1]; v += ld.surf * Math.exp(-(dx * dx + dy * dy) / (2 * r * r)); }
+    const col = heat(v), k = (j * HW + i) * 4; d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2]; d[k + 3] = col[3] * 255;
   }
-  function next() {
-    r++;
-    if (r >= ROUNDS.length) { finish(); return; }
-    const sores = ROUNDS[r];
-    th = startTh = sores.includes('rhip') ? 90 : sores.includes('lhip') ? -90 : 0;
-    mood = 'pain'; paint(); show();
-    lab.textContent = T('Sore: ', '傷口：') + sores.map(k => T(SITE[k].en, SITE[k].zh)).join(' + ');
-    left = 6; locked = false; ui.right(`${T('Patient', '病人')} ${r + 1}/${ROUNDS.length}`);
+  heatCtx.putImageData(heatImg, 0, 0);
+  c.save(); rr(c, mx, my, mw, mh, 10); c.clip(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(heatCv, mx, my, mw, mh);
+  c.fillStyle = 'rgba(160,190,255,.07)'; for (let y = my + 6; y < my + mh; y += 9) for (let x = mx + 6; x < mx + mw; x += 9) c.fillRect(x, y, 1.2, 1.2);
+  c.restore();
+  G.wobble *= .92; const wob = Math.sin(now / 35) * 2.5 * G.wobble, br = 1 + .006 * Math.sin(now / 900);
+  c.save(); c.translate(W / 2, H / 2); c.scale(br, br); c.translate(-W / 2, -H / 2); drawBody(c, g, .08, .55, wob); c.restore();
+  for (const s of SITES) {
+    const o = G.st[s.id], p = g.pos[s.id], isW = G.P.wound === s.id; if (!o.vis && !isW) continue;
+    if (s.u > .09 && siteLoad(s, G.tilt).deep < .5) continue; // lateral site rolled out of view
+    if (isW) { c.save(); c.translate(p[0] + wob, p[1]); c.fillStyle = 'rgba(245,245,240,.92)'; rr(c, -11, -8, 22, 16, 4); c.fill(); c.fillStyle = o.dose > o.start + .15 ? '#c0392b' : 'rgba(200,120,110,.8)'; c.beginPath(); c.arc(0, 0, 3.5 + Math.min(5, (o.dose - o.start) * 6), 0, 7); c.fill(); c.restore(); }
+    else { c.fillStyle = 'rgba(150,30,40,.9)'; c.beginPath(); c.ellipse(p[0] + wob, p[1], 8, 6, 0, 0, 7); c.fill(); c.strokeStyle = 'rgba(255,120,120,.8)'; c.lineWidth = 1.5; c.stroke(); }
   }
-  function choose(a) {
-    if (locked) return; locked = true;
-    const sores = ROUNDS[r], c = contact(a);
-    animateTo(a, () => {
-      if (c && sores.includes(c)) { raw -= 10; mood = 'pain'; SFX.bad(); s.classList.remove('shake'); void s.getBBox(); s.classList.add('shake'); pop(s, 180, 90, T('OUCH! Still on the sore −10', '好痛！還壓在傷口上 −10'), K.red, 18); }
-      else if (!c) { const g = 20 + Math.round(10 * left / 6); raw += g; mood = 'happy'; SFX.good(); burst(s, 180, 170, K.sun, 16); pop(s, 180, 90, T(`PERFECT! Both bones rest +${g}`, `完美！兩塊骨頭都休息 +${g}`), '#C2410C', 19); }
-      else { raw += 8; mood = 'ok'; SFX.turn(); pop(s, 180, 90, c === 'sacrum' ? T('Sore rests, but the sacrum takes it +8', '傷口休息了，但薦骨受壓 +8') : T('Sore rests, but a hip bone takes it +8', '傷口休息了，但髖骨受壓 +8'), '#5B7BE0', 15); }
-      paint(); show(); ui.coin(raw);
-      setTimeout(next, 1050);
-    });
-  }
-  function animateTo(a, cb) { const from = th, t0 = performance.now(); SFX.turn(); loop(() => { const f = Math.min(1, (performance.now() - t0) / 300); th = from + (a - from) * (1 - (1 - f) ** 3); show(); if (f >= 1) { cb(); return false; } }); }
-  function finish() {
-    setTimeout(() => clear(2, raw, ROUNDS.length * 30,
-      'On the back, the sacrum takes the load. At 90°, a hip bone takes it. A 30° tilt tries to rest both. The best position depends on where this person is already hurt.',
-      '仰躺時薦骨受力，側躺 90 度換成髖骨受力，側傾 30 度是想讓兩邊都休息。最好的姿勢要看這個人哪裡已經受傷。',
-      'The guideline suggests 30°, but the evidence is very uncertain, and no single schedule fits everyone.', '國際指引建議 30 度，但證據非常不確定，也沒有一套時間表適合每個人。'), 250);
-  }
-  if (mode === 'drag') {
-    s.addEventListener('pointerdown', e => { if (locked) return; e.preventDefault(); s.setPointerCapture(e.pointerId); dragX = toSvg(s, e.clientX, e.clientY).x; startTh = th; });
-    s.addEventListener('pointermove', e => { if (dragX == null || locked) return; th = clamp(startTh - (toSvg(s, e.clientX, e.clientY).x - dragX) * .7, -90, 90); show(); });
-    s.addEventListener('pointerup', () => {
-      if (dragX == null || locked) { dragX = null; return; }
-      dragX = null;
-      const a = ANG.reduce((b, x) => Math.abs(x - th) < Math.abs(b - th) ? x : b, 90);
-      if (a === startTh) { th = startTh; show(); return; }
-      choose(a);
-    });
-    s.addEventListener('pointercancel', () => { dragX = null; th = startTh; show(); });
-  }
-  countdown(box, () => { next(); loop(dt => {
-    if (r >= ROUNDS.length) return false;
-    if (!locked) { left -= dt; if (left <= 0) { locked = true; dragX = null; SFX.bad(); pop(s, 180, 90, T('Too slow! +0', '太慢了！+0'), K.red, 20); setTimeout(next, 900); } }
-    ui.time(Math.max(0, left) / 6);
-  }); });
+  if (G.wobble < .2) { c.fillStyle = `rgba(200,215,255,${.25 + .2 * Math.sin(now / 500)})`; c.font = `600 13px ${FONT}`; c.textAlign = 'left'; c.fillText('z z', g.cx + g.L * .07, g.Y(.03) + Math.sin(now / 700) * 2); }
+  c.font = `600 10px ${FONT}`; c.textAlign = 'left'; c.fillStyle = 'rgba(200,210,235,.65)';
+  c.fillText(L2('床墊壓力（皮膚表面）', 'Mat pressure (skin surface)'), mx + 8, my + mh - 24);
+  for (let i = 0; i < 60; i++) { c.fillStyle = rgba([...heat(i / 60 * 18).slice(0, 3), 1]); c.fillRect(mx + 8 + i * 1.6, my + mh - 17, 1.7, 6); }
+  c.fillStyle = 'rgba(200,210,235,.5)'; c.fillText(L2('低', 'low'), mx + 8, my + mh - 2); c.textAlign = 'right'; c.fillText(L2('高', 'high'), mx + 104, my + mh - 2);
+  if (!G.running && !scan.on) { const pulse = .5 + .5 * Math.sin(now / 300), p = g.pos.sac; c.strokeStyle = `rgba(124,196,255,${.35 + .4 * pulse})`; c.lineWidth = 2; c.beginPath(); c.arc(p[0], p[1] - g.L * .03, 24 + pulse * 6, 0, 7); c.stroke(); }
+  if (scan.on) drawLens(c, W, H, g);
 }
 
-paintLang();
-startScreen();
+function drawLens(c, W, H, g) {
+  let best = null, bd = 1e9; for (const s of SITES) { const p = g.pos[s.id], dd = Math.hypot(p[0] - scan.x, p[1] - scan.y); if (dd < bd) { bd = dd; best = s; } }
+  let inBody = false; for (const [ex, ey, rx, ry] of g.E) { const u = (scan.x - ex) / rx, v = (scan.y - ey) / ry; if (u * u + v * v <= 1.15) inBody = true; }
+  const near = bd < g.L * .06 ? best : null, ld = near ? siteLoad(near, G.tilt) : { deep: 0, surf: 0 }, o = near ? G.st[near.id] : null;
+  const r = Math.min(66, W * .18); let lx = clamp(scan.x, r + 6, W - r - 6), ly = scan.y - r - 46; if (ly < r + 6) ly = scan.y + r + 46; ly = clamp(ly, r + 6, H - r - 64);
+  const bony = !!(near && near.bony), contact = near ? ld.deep > .5 : (inBody && Math.abs(G.tilt) < 50), off = contact ? 0 : 10;
+  const top = ly - r, yM = ly + r * .5, yS = yM - 5 - off;
+  const gap = bony ? r * (.34 - (G.P.bony - 1) * .5) : r * .95, squeeze = clamp(ld.deep / 45, 0, .55) * gap * .45, boneBot = yS - gap + squeeze;
+  c.save(); c.beginPath(); c.arc(lx, ly, r, 0, 7); c.clip();
+  c.fillStyle = '#1a2235'; c.fillRect(lx - r, top, 2 * r, 2 * r);
+  c.fillStyle = contact ? '#3a4a6a' : '#1d2740'; c.fillRect(lx - r, yM, 2 * r, r);
+  if (inBody || near) {
+    const fatTop = yS - Math.min(gap * .3, r * .25);
+    c.fillStyle = '#93403f'; c.fillRect(lx - r, top, 2 * r, fatTop - top);
+    c.strokeStyle = 'rgba(0,0,0,.12)'; c.lineWidth = 1; for (let y = top + 5; y < fatTop; y += 6) { c.beginPath(); c.moveTo(lx - r, y); c.lineTo(lx + r, y + 2); c.stroke(); }
+    c.fillStyle = '#d6b878'; c.fillRect(lx - r, fatTop, 2 * r, yS - fatTop);
+    c.fillStyle = '#e8b4a0'; c.fillRect(lx - r, yS, 2 * r, 5);
+    c.fillStyle = '#efe6d2'; c.beginPath(); c.ellipse(lx, boneBot - r * .55, r * (bony ? .55 : .8), r * .55, 0, 0, 7); c.fill();
+    if (ld.deep > .5) { const k = clamp(ld.deep / 36, 0, 1), hc = heat(k * 18), gr = c.createRadialGradient(lx, boneBot + 4, 2, lx, boneBot + 4, r * .7); gr.addColorStop(0, `rgba(${hc[0] | 0},${hc[1] | 0},${hc[2] | 0},${.85 * k + .1})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(lx - r, top, 2 * r, 2 * r); }
+    if (o && o.dose >= 1) {
+      const f = clamp((o.dose - 1) / .8, 0, 1), rad = 6 + f * (yS - boneBot + 4); c.fillStyle = 'rgba(70,20,70,.85)'; c.beginPath();
+      for (let i = 0; i <= 24; i++) { const an = Math.PI * i / 24, q = rad * (1 + .18 * Math.sin(i * 2.3)), px = lx + Math.cos(an) * q * 1.25, py = boneBot + Math.sin(an) * q; i ? c.lineTo(px, py) : c.moveTo(px, py); }
+      c.fill(); if (o.dose >= 1.8) { c.fillStyle = '#9a2232'; c.fillRect(lx - r * .45, yS, r * .9, 5); }
+    }
+  }
+  c.restore();
+  c.strokeStyle = 'rgba(230,240,255,.9)'; c.lineWidth = 2.5; c.beginPath(); c.arc(lx, ly, r, 0, 7); c.stroke();
+  c.strokeStyle = 'rgba(230,240,255,.35)'; c.lineWidth = 1; c.beginPath(); c.moveTo(scan.x, scan.y); c.lineTo(lx, ly + (ly < scan.y ? r : -r)); c.stroke();
+  c.fillStyle = 'rgba(230,240,255,.9)'; c.beginPath(); c.arc(scan.x, scan.y, 4, 0, 7); c.fill();
+  let st, col = '#cfe3ff';
+  if (!near) st = inBody ? t('stSoft') : t('stFree');
+  else if (G.P.wound === near.id) { if (ld.deep >= 9) { st = t('stWoundOn'); col = '#ff8a8a'; } else { st = t('stWoundOff'); col = '#8fe0b5'; } }
+  else if (ld.deep < .5 && o.dose < 1) st = t('stFree');
+  else if (o.dose >= 1.8) { st = t('stVis'); col = '#ff8a8a'; }
+  else if (o.dose >= 1) { st = t('stDeep'); col = '#d4b6ff'; }
+  else if (o.dose >= .45 && ld.deep >= 9) { st = t('stLoad'); col = '#ffc879'; }
+  else st = t('stOk');
+  const name = near ? sname(near) + (G.P.wound === near.id ? ' · ' + t('wound') : '') : '';
+  const l2 = near && ld.deep > .5 ? `${t('surf')} ${ld.surf.toFixed(0)} kPa  ·  ${t('inside')} ${Math.round(clamp(ld.deep / 45, 0, .99) * 100)}%` : '';
+  const lines = [name, l2, st].filter(Boolean);
+  c.font = `700 13px ${FONT}`; const pw = Math.min(W - 12, Math.max(...lines.map(s => c.measureText(s).width)) + 24), ph = lines.length * 17 + 12;
+  const px = clamp(lx - pw / 2, 6, W - pw - 6); let py = ly + r + 8; if (py + ph > H - 4) py = ly - r - ph - 8;
+  c.fillStyle = 'rgba(10,16,32,.93)'; rr(c, px, py, pw, ph, 10); c.fill(); c.strokeStyle = 'rgba(124,196,255,.35)'; c.lineWidth = 1; c.stroke();
+  c.textAlign = 'left'; let yy = py + 19;
+  lines.forEach((s, i) => { const isName = i === 0 && !!name; c.font = isName ? `700 13px ${FONT}` : `500 12px ${FONT}`; c.fillStyle = s === st ? col : isName ? '#fff' : '#9fb0cf'; c.fillText(s, px + 12, yy); yy += 17; });
+}
+
+function drawRoll() {
+  const [c, W, H] = fit($('#roll')); c.clearRect(0, 0, W, H);
+  const yM = H - 28, rx = Math.min(W * .17, 62), ry = rx * .62, th = G.tilt, ph = th * D, cx = W / 2;
+  const pr = Math.min(W * .28, 108), pcy = yM - 4;
+  c.strokeStyle = 'rgba(140,160,200,.25)'; c.lineWidth = 1; c.beginPath(); c.arc(cx, pcy, pr, Math.PI, 0); c.stroke();
+  for (let a = -90; a <= 90; a += 15) { const q = (-90 - a) * D, r1 = pr - (a % 45 === 0 ? 8 : 4); c.beginPath(); c.moveTo(cx + Math.cos(q) * r1, pcy + Math.sin(q) * r1); c.lineTo(cx + Math.cos(q) * pr, pcy + Math.sin(q) * pr); c.stroke(); }
+  const q = (-90 - th) * D; c.strokeStyle = '#7cc4ff'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx + Math.cos(q) * (pr - 14), pcy + Math.sin(q) * (pr - 14)); c.lineTo(cx + Math.cos(q) * (pr + 5), pcy + Math.sin(q) * (pr + 5)); c.stroke();
+  c.fillStyle = '#1c2843'; rr(c, 14, yM, W - 28, 14, 6); c.fill();
+  if (Math.abs(th) > 8) { const up = th > 0 ? 1 : -1, k = Math.min(1, Math.abs(th) / 40), wx = cx + up * rx * .95; c.fillStyle = 'rgba(140,170,220,.35)'; c.beginPath(); c.moveTo(wx - up * 4, yM); c.lineTo(wx + up * rx * .9, yM); c.lineTo(wx + up * rx * .15, yM - ry * 1.3 * k); c.closePath(); c.fill(); }
+  const hgt = Math.sqrt((rx * Math.sin(ph)) ** 2 + (ry * Math.cos(ph)) ** 2);
+  c.save(); c.translate(cx, yM - hgt); c.rotate(-ph);
+  c.fillStyle = '#c99a86'; c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, 7); c.fill();
+  c.fillStyle = '#a86e62'; c.beginPath(); c.ellipse(0, 0, rx * .9, ry * .86, 0, 0, 7); c.fill();
+  c.fillStyle = '#efe6d2'; c.beginPath(); c.moveTo(-rx * .12, ry * .58); c.quadraticCurveTo(0, ry * .92, rx * .12, ry * .58); c.lineTo(rx * .08, ry * .2); c.lineTo(-rx * .08, ry * .2); c.closePath(); c.fill();
+  c.lineWidth = rx * .1; c.strokeStyle = '#efe6d2'; c.lineCap = 'round';
+  for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * rx * .12, ry * .3); c.quadraticCurveTo(s * rx * .45, -ry * .25, s * rx * .55, ry * .1); c.stroke(); c.beginPath(); c.arc(s * rx * .74, ry * .08, rx * .13, 0, 7); c.fill(); }
+  if (G.P.wound) { const sac = G.P.wound === 'sac'; c.save(); c.translate(sac ? 0 : rx * .97, sac ? ry * .96 : ry * .08); c.rotate(sac ? 0 : Math.PI / 2); c.fillStyle = '#f4f4ef'; rr(c, -9, -4, 18, 8, 2); c.fill(); c.restore(); }
+  c.fillStyle = 'rgba(40,20,20,.75)'; c.font = `700 12px ${FONT}`; c.textAlign = 'center'; c.fillText('R', -rx * .55, -ry * .3); c.fillText('L', rx * .55, -ry * .3);
+  c.restore();
+  c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = `800 24px ${FONT}`; c.fillText(Math.round(Math.abs(th)) + '°', 16, 32);
+  c.font = `500 12px ${FONT}`; c.fillStyle = '#9fb0cf'; c.fillText(Math.abs(th) < 5 ? t('sup') : th > 0 ? t('rdown') : t('ldown'), 16, 50);
+  c.textAlign = 'right'; c.fillStyle = 'rgba(159,176,207,.75)'; c.fillText('‹  ' + t('drag') + '  ›', W - 16, 32);
+  c.fillText(L2('從腳那邊看', 'seen from the feet'), W - 16, 50);
+}
+
+/* ---------------- report ---------------- */
+function endNight() {
+  G.ended = true; scan.on = false; SFX.chime();
+  G.res = SITES.map(s => { const o = G.st[s.id], w = G.P.wound === s.id, worse = w && o.dose > o.start + .15; return { s, o, w, inj: w ? worse : o.dose >= 1, vis: w ? o.vis : o.vis }; });
+  const inj = G.res.filter(r => r.inj), vis = G.res.filter(r => r.vis);
+  G.score = { inj: inj.length, vis: vis.length, sleep: Math.round(G.sleep) };
+  $('#sInside').textContent = inj.length; $('#sSkin').textContent = vis.length; $('#sSleep').textContent = Math.round(G.sleep) + '%';
+  $('#sInside').style.color = inj.length ? 'var(--deep)' : 'var(--ok)'; $('#sSkin').style.color = vis.length ? 'var(--bad)' : 'var(--ok)'; $('#sSleep').style.color = G.sleep >= 40 ? 'var(--ok)' : 'var(--warn)';
+  show('report'); $('#report').scrollTop = 0; renderReport(); requestAnimationFrame(() => { drawRepBody(); drawRepLine(); });
+}
+function renderReport() {
+  if (!G || !G.res) return; const inj = G.res.filter(r => r.inj), vis = G.res.filter(r => r.vis), hidden = inj.filter(r => !r.vis);
+  let rt, rp;
+  if (!inj.length && G.sleep >= 40) { rt = L2('漂亮的夜班', 'A great shift'); rp = L2('沒有新的損傷，病人也睡得不錯。', 'No new injury, and the patient slept well.'); }
+  else if (!inj.length) { rt = L2('組織安全，但病人沒睡好', 'Tissue safe, patient exhausted'); rp = L2('翻身太頻繁了。翻身有效，但時機要配合負荷。', 'Too many turns. Turning works, but the timing should match the load.'); }
+  else if (!vis.length) { rt = L2('看不見的損傷', 'Hidden damage'); rp = L2(`早上皮膚看起來都正常，但有 ${hidden.length} 個部位裡面已經受傷了。`, `The skin looks fine this morning, but ${hidden.length} site${hidden.length > 1 ? 's are' : ' is'} injured underneath.`); }
+  else { rt = L2('辛苦的一夜', 'A rough night'); rp = L2('等到皮膚看得出來時，深層的損傷早就開始了。', 'By the time the skin shows it, the deep damage started long before.'); }
+  $('#rating').textContent = rt; $('#ratingP').textContent = rp;
+  const pctIn = s => Math.round(clamp(G.st[s.id].maxDeep / 45, 0, .99) * 100);
+  const big = SITES.filter(s => s.bony && G.st[s.id].maxDeep > 9).sort((a, b) => G.st[b.id].maxDeep - G.st[a.id].maxDeep)[0];
+  let l1 = big ? L2(`今晚${sname(big)}在床墊上最高只有約 ${(G.st[big.id].maxDeep / big.amp).toFixed(0)} kPa，看起來不算紅；但骨頭旁邊的組織被擠壓得很厲害（內部變形約 ${pctIn(big)}%）。`, `Tonight the mat showed only about ${(G.st[big.id].maxDeep / big.amp).toFixed(0)} kPa at the ${sname(big)}, not very red. Next to the bone, the tissue was squeezed hard (inside about ${pctIn(big)}%).`) : L2('今晚沒有部位被擠壓得很厲害。', 'No site was squeezed hard tonight.');
+  l1 += ' ' + (G.scans ? L2(`你掃描了 ${G.scans} 次。`, `You scanned ${G.scans} time${G.scans > 1 ? 's' : ''}.`) : L2('你一次都沒有掃描，只看到了表面。', 'You never scanned, so you only saw the surface.'));
+  const lr = SITES.map(s => [s, G.st[s.id]]).sort((a, b) => b[1].bestRun - a[1].bestRun)[0];
+  const l2 = lr && lr[1].bestRun > .1 ? L2(`受力最久的是${sname(lr[0])}：大約 ${lr[1].bestRunP.toFixed(0)} kPa，連續 ${lr[1].bestRun.toFixed(1)} 小時。在這個模型裡，這個大小大約只能撐 ${tol(lr[1].bestRunP).toFixed(1)} 小時。負荷越大，能撐的時間越短。`, `Your longest load was the ${sname(lr[0])}: about ${lr[1].bestRunP.toFixed(0)} kPa for ${lr[1].bestRun.toFixed(1)} h. In this model that size is tolerated for only about ${tol(lr[1].bestRunP).toFixed(1)} h. The bigger the load, the shorter the safe time.`) : L2('今晚沒有部位長時間受力。', 'No site carried load for long tonight.');
+  const pct = x => Math.round(x / Math.max(.01, G.h) * 100);
+  const l3 = {
+    thin: L2(`陳奶奶很瘦，同樣的姿勢，骨頭旁邊的變形比一般人大，所以要更早翻身。今晚大約 ${pct(G.t30)}% 的時間是 30° 左右的側躺。`, `Mrs. Chen is thin, so the same position deforms the tissue near her bones more, and she needs turning sooner. You spent about ${pct(G.t30)}% of the night near a 30° tilt.`),
+    sac: L2(`王先生的傷口在薦骨，平躺就是壓在傷口上。今晚他平躺了約 ${G.tSup.toFixed(1)} 小時。往左或往右側躺 30°，薦骨就能離開床面。`, `Mr. Wang's wound is on his sacrum, so lying on his back presses on it. He spent about ${G.tSup.toFixed(1)} h on his back tonight. A 30° tilt to either side lifts the sacrum off the bed.`),
+    hip: L2(`李女士的傷口在左髖。左側 90° 側躺會直接壓在傷口上，但左側 30° 和平躺不會。今晚大約 ${pct(G.t90)}% 的時間超過 60°。`, `Ms. Lee's wound is on her left hip. Lying 90° on the left presses right on it, but a 30° tilt or lying on her back does not. You spent about ${pct(G.t90)}% of the night beyond 60°.`),
+    sci: L2(`黃先生感覺不到痛，所以不會動，也不會給你任何提示。對他來說，掃描與按時翻身是唯一的線索。你掃描了 ${G.scans} 次。`, `Mr. Huang cannot feel pain, so he never stirred or warned you. For him, scanning and timed turns are the only clues. You scanned ${G.scans} time${G.scans === 1 ? '' : 's'}.`)
+  }[G.P.id];
+  const card = (k, zh, en, body) => `<div class="lesson"><div class="t"><small>${L2('重點 ', 'Lesson ')}${k}</small>${L2(zh, en)}</div><p>${body}</p></div>`;
+  $('#lessons').innerHTML = card(1, '要看變形，不只是看壓力', 'Look at deformation, not only pressure', l1) + card(2, '大小和時間都重要', 'Both size and time matter', l2) + card(3, '預防要配合每個人的情況', 'Prevention should fit the person', l3);
+}
+function drawRepBody() {
+  const [c, W, H] = fit($('#repBody')); c.clearRect(0, 0, W, H); const g = bodyGeom(0, W, H);
+  drawBody(c, g, .1, .5);
+  for (const r of G.res) {
+    const p = g.pos[r.s.id], col = r.vis ? '#ff5d5d' : r.inj ? '#b98cff' : (r.o.dose >= .55 || r.o.maxDeep >= 20) ? '#ffb454' : '#5fd39a';
+    c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], r.inj ? 5.5 : 4, 0, 7); c.fill();
+    if (r.w) { c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.arc(p[0], p[1], 8, 0, 7); c.stroke(); }
+  }
+}
+function drawRepLine() {
+  const [c, W, H] = fit($('#repLine')); c.clearRect(0, 0, W, H);
+  const l = 38, r = W - 6, tp = 8, bt = H - 20, y = a => tp + (90 - a) / 180 * (bt - tp), x = h => l + h / 8 * (r - l);
+  c.font = `500 10px ${FONT}`; c.textAlign = 'right';
+  [[90, 'R 90°'], [30, 'R 30°'], [0, '0°'], [-30, 'L 30°'], [-90, 'L 90°']].forEach(([a, s]) => { c.strokeStyle = a === 0 ? 'rgba(160,180,220,.3)' : 'rgba(160,180,220,.12)'; c.lineWidth = 1; c.beginPath(); c.moveTo(l, y(a)); c.lineTo(r, y(a)); c.stroke(); c.fillStyle = '#7f8db0'; c.fillText(s, l - 4, y(a) + 3); });
+  c.textAlign = 'center'; ['22', '00', '02', '04', '06'].forEach((s, i) => { c.fillStyle = '#7f8db0'; c.fillText(s, x(i * 2), H - 5); });
+  c.lineWidth = 3; c.lineCap = 'round';
+  for (let i = 1; i < G.log.length; i++) { const a = G.log[i - 1], b = G.log[i]; c.strokeStyle = rgba([...heat(b.peak / 2).slice(0, 3), 1]); c.beginPath(); c.moveTo(x(a.h), y(a.tilt)); c.lineTo(x(b.h), y(b.tilt)); c.stroke(); }
+}
+
+/* ---------------- flow ---------------- */
+function show(id) { document.querySelectorAll('section').forEach(s => s.classList.toggle('show', s.id === id)); }
+function applyLang() {
+  document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : 'en';
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  $('#lzh').classList.toggle('on', LANG === 'zh'); $('#len').classList.toggle('on', LANG === 'en');
+  $('#snd').textContent = SOUND ? L2('聲音 開', 'Sound on') : L2('聲音 關', 'Sound off'); $('#snd').classList.toggle('on', SOUND);
+  capToy();
+  if (G) { $('#caseName').textContent = L2(G.P.zh, G.P.en); $('#caseNote').textContent = L2(G.P.nz, G.P.ne); $('#who').innerHTML = L2(G.P.zh, G.P.en).replace(/[，,] ?/, '<br>'); }
+  if ($('#report').classList.contains('show')) renderReport();
+}
+$('#lzh').onclick = () => { LANG = 'zh'; applyLang(); };
+$('#len').onclick = () => { LANG = 'en'; applyLang(); };
+$('#snd').onclick = () => { SOUND = !SOUND; applyLang(); if (SOUND) tone(660, .1); };
+$('#goCase').onclick = () => { ac(); newGame(); applyLang(); show('case'); };
+$('#goNight').onclick = () => {
+  show('night'); G.t0 = performance.now(); lastT = 0; scan.on = false;
+  $('#clock').textContent = '22:00'; $('#sleepN').textContent = '100%'; $('#sleepBar i').style.width = '100%';
+  coach(t('c1')); requestAnimationFrame(nightLoop);
+};
+$('#again').onclick = () => { newGame(); applyLang(); show('case'); };
+window.addEventListener('resize', () => { if ($('#report').classList.contains('show') && G && G.res) { drawRepBody(); drawRepLine(); } });
+if (new URLSearchParams(location.search).get('lang') === 'en') LANG = 'en';
+applyLang(); show('title'); requestAnimationFrame(toyLoop);
 </script>
 </body>
 </html>
