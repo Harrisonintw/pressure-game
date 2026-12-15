@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keep Calm and Turn Over</title>
+<style>
+:root{--navy:#005384;--brown:#6E4506;--pale:#DEE2EE;--tan:#EADCC3;--grey:#595959;--red:#B5473C;--ink:#1C1C1C;--light:#F4F5F7;--green:#2E7D4F}
+*{box-sizing:border-box}
+html,body{margin:0;background:#1F2A36;color:var(--ink);font-family:Arial,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{min-height:100dvh;display:flex;justify-content:center}
+#app{width:100%;max-width:min(520px,calc((100dvh - 150px) * .72));min-width:300px;padding:10px 10px 18px;display:flex;flex-direction:column;gap:8px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#fff}
+.dots{display:flex;gap:5px}
+.dot{width:24px;height:24px;border-radius:50%;background:#3A4756;color:#B8C4D0;font-weight:bold;font-size:13px;display:flex;align-items:center;justify-content:center}
+.dot.on{background:#fff;color:var(--navy)}.dot.done{background:var(--brown);color:#fff}
+.score{font-weight:bold;font-size:20px;color:#FFD94A;min-width:60px;text-align:center}
+.chip{background:var(--tan);color:var(--brown);font-weight:bold;font-size:12px;padding:5px 9px;border-radius:12px;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:#3A4756;overflow:hidden}
+.bar>div{height:100%;width:100%;background:#FFD94A;transition:width .1s linear}
+.status{display:flex;justify-content:space-between;color:#DDE5EE;font-size:13.5px;font-weight:bold;min-height:18px}
+.stage{position:relative;background:var(--light);border-radius:14px;overflow:hidden;touch-action:none}
+.stage svg{display:block;width:100%;height:auto;touch-action:none}
+.card{background:#fff;border-radius:14px;padding:14px}
+h1{font-size:28px;margin:4px 0 2px;color:var(--navy);line-height:1.15}
+h2{font-size:21px;margin:0 0 4px;color:var(--navy);line-height:1.25}
+.zh{color:var(--grey);font-size:14.5px;line-height:1.45;margin-top:3px}
+p{margin:0;line-height:1.4;font-size:16px}
+.k{font-weight:bold;color:var(--brown);font-size:12.5px;letter-spacing:.3px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:18px;font-weight:bold;background:#FFD94A;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.sec{background:var(--pale);color:var(--navy)}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.how{display:flex;gap:10px;align-items:center;background:var(--light);border-radius:12px;padding:10px;margin-top:10px}
+.how .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--brown);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}
+.pos{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.pos button{border:2px solid #3A4756;background:#fff;border-radius:10px;padding:3px 2px 5px;cursor:pointer;font-family:inherit;font-weight:bold;font-size:12px;color:var(--navy)}
+.pos button:active{background:#FFF3C4}
+.pos svg{display:block;width:100%;height:auto}
+.lanes{display:flex;justify-content:space-between;color:#fff;font-weight:bold;font-size:13px}
+.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;color:var(--navy);background:rgba(244,245,247,.78);pointer-events:none}
+.big{font-size:52px;font-weight:bold;color:var(--navy);text-align:center;line-height:1}
+.stars{color:var(--brown);font-size:22px;text-align:center;letter-spacing:2px}
+.badge{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--light);margin-top:8px}
+.medal{flex:none;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;font-size:19px;display:flex;align-items:center;justify-content:center}
+.note{font-size:12px;color:#AEBBC8;line-height:1.45}
+.card .note{color:var(--grey)}
+.pop{font-weight:bold;font-family:Arial;paint-order:stroke;stroke:#fff;stroke-width:4px;animation:pop .9s ease-out forwards;transform-box:fill-box}
+@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-34px) scale(1)}}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pulse{animation:pulse .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+.fade{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+const app = document.getElementById('app');
+const NS = 'http://www.w3.org/2000/svg';
+const C = {bone:'#ECE7D8',boneLine:'#B9B09A',muscle:'#CF8E84',fat:'#F4DF9E',skin:'#EDBE98',bed:'#C5D3E0',navy:'#005384',brown:'#6E4506',red:'#B5473C',grey:'#595959',green:'#2E7D4F',ink:'#1C1C1C'};
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.innerHTML = html; return e; };
+const sv = (tag, attrs = {}, html = '') => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
+const hm = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; };
+
+/* Random controls and cases for each player, so neighbours play differently. */
+const plan = {l1: pick(['tap', 'swipe']), l2: pick(['tap', 'hold']), l3: pick(['tap', 'drag']), loads: pick([[28, 22, 15, 11], [30, 20, 14, 12], [26, 24, 16, 10]])};
+const LABEL = {tap: 'TAP 點擊', swipe: 'SWIPE 滑動', hold: 'HOLD 按住', drag: 'DRAG 拖曳'};
+const LEVELS = [
+  {name: 'Deep Scan', zh: '深層掃描', msg: 'Look at deformation, not only pressure', msgZh: '要看變形，不只是看壓力'},
+  {name: 'Night Shift', zh: '夜班', msg: 'Both size and time matter', msgZh: '大小和時間都重要'},
+  {name: 'Turn Table', zh: '翻身轉盤', msg: 'Prevention should fit the person', msgZh: '預防應該配合每個人的情況'}
+];
+const result = [0, 0, 0];
+let total = 0;
+
+/* ---------- shared UI ---------- */
+function frame(level, mode) {
+  app.innerHTML = '';
+  const hud = el('div', {class: 'hud'});
+  const dots = el('div', {class: 'dots'});
+  for (let i = 0; i < 3; i++) dots.append(el('div', {class: 'dot' + (i < level ? ' done' : i === level ? ' on' : '')}, String(i + 1)));
+  const sc = el('div', {class: 'score'}, String(total));
+  hud.append(dots, sc, el('div', {class: 'chip'}, LABEL[mode]));
+  const bar = el('div', {class: 'bar'}, '<div></div>');
+  const status = el('div', {class: 'status'}, '<span></span><span></span>');
+  app.append(hud, bar, status);
+  return {
+    score: v => { sc.textContent = String(Math.max(0, Math.round(total + v))); },
+    time: f => { bar.firstChild.style.width = (clamp(f, 0, 1) * 100) + '%'; },
+    status: (a, b) => { status.children[0].innerHTML = a; status.children[1].innerHTML = b; }
+  };
+}
+function stage(vbW, vbH) {
+  const st = el('div', {class: 'stage'});
+  const s = sv('svg', {viewBox: `0 0 ${vbW} ${vbH}`});
+  st.append(s); app.append(st);
+  return {st, s};
+}
+function toSvg(svg, x, y) { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+function pop(svg, x, y, text, color, size = 20) {
+  const t = sv('text', {x, y, 'text-anchor': 'middle', class: 'pop', fill: color, 'font-size': size}); t.textContent = text;
+  svg.append(t); setTimeout(() => t.remove(), 950);
+}
+function loop(update) {
+  let last = performance.now(), on = true;
+  const f = now => { if (!on) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (update(dt) === false) on = false; else requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+  return () => { on = false; };
+}
+function countdown(st, go) {
+  const c = el('div', {class: 'count'}, '3'); st.append(c);
+  let n = 3;
+  const t = setInterval(() => { n--; if (n > 0) c.textContent = String(n); else if (n === 0) c.textContent = 'GO!'; else { clearInterval(t); c.remove(); go(); } }, 550);
+}
+function intro(level, mode, mission, missionZh, howIcon, how, howZh, startFn) {
+  app.innerHTML = '';
+  const c = el('div', {class: 'card fade'});
+  c.innerHTML = `<div class="k">LEVEL ${level + 1} / 3</div><h1>${LEVELS[level].name}</h1><div class="zh">${LEVELS[level].zh}</div>
+    <p style="margin-top:10px">${mission}</p><div class="zh">${missionZh}</div>
+    <div class="how"><div class="ic">${howIcon}</div><div><b>Your control: ${LABEL[mode]}</b><p style="font-size:14.5px">${how}</p><div class="zh" style="font-size:13.5px">${howZh}</div></div></div>`;
+  const b = el('button', {class: 'btn', type: 'button', style: 'margin-top:12px'}, 'Play 開始');
+  b.addEventListener('click', startFn);
+  c.append(b); app.append(c); b.focus();
+}
+function outro(level, raw, max, en, zh, extraHTML, next) {
+  const s = clamp(Math.round(100 * raw / max), 0, 100);
+  result[level] = s; total += Math.max(0, Math.round(raw));
+  app.innerHTML = '';
+  const c = el('div', {class: 'card fade'});
+  const st = s >= 75 ? '★★★' : s >= 45 ? '★★☆' : '★☆☆';
+  c.innerHTML = `<div class="k">LEVEL ${level + 1} CLEAR · ${LEVELS[level].name}</div><div class="big" style="margin-top:6px">${s}%</div><div class="stars">${st}</div>
+    <div class="badge"><div class="medal">${level + 1}</div><div><b>${LEVELS[level].msg}</b><div class="zh">${LEVELS[level].msgZh}</div></div></div>
+    <p style="margin-top:10px">${en}</p><div class="zh">${zh}</div>${extraHTML || ''}`;
+  const b = el('button', {class: 'btn', type: 'button', style: 'margin-top:12px'}, level < 2 ? 'Next level 下一關 →' : 'See my result 看結果 →');
+  b.addEventListener('click', next);
+  c.append(b); app.append(c); b.focus();
+}
+
+/* ---------- Level 1: Deep Scan ---------- */
+function miniTissue(risky) {
+  const g = risky ? {fat: 57, skin: 66, bed: 72} : {fat: 42, skin: 64, bed: 72};
+  const bone = risky ? `<path d="M32 0 L78 0 L60 46 Q55 54 50 46 Z" fill="${C.bone}" stroke="${C.boneLine}" stroke-width="1.5"/>`
+    : `<ellipse cx="55" cy="0" rx="34" ry="25" fill="${C.bone}" stroke="${C.boneLine}" stroke-width="1.5"/>`;
+  return `<rect width="110" height="${g.fat}" fill="${C.muscle}"/><rect y="${g.fat}" width="110" height="${g.skin - g.fat}" fill="${C.fat}"/><rect y="${g.skin}" width="110" height="${g.bed - g.skin}" fill="${C.skin}"/><rect y="${g.bed}" width="110" height="8" fill="${C.bed}"/>${bone}`;
+}
+function level1() {
+  const mode = plan.l1;
+  intro(0, mode,
+    'Beds keep coming. Each shows the bed sensor reading and an X-ray of the body. Find the people whose tissue deforms the most inside.',
+    '病床會一直出現，每張都有床面感測器的讀數和身體的 X 光剖面。找出裡面組織變形最大的人。',
+    mode === 'tap' ? '👆' : '↔️',
+    mode === 'tap' ? 'Tap the high-risk beds. Leave the others.' : 'Swipe right: high risk, check inside. Swipe left: low risk.',
+    mode === 'tap' ? '點擊高風險的病床，其他的不要點。' : '往右滑：高風險，要檢查；往左滑：低風險。', play1);
+}
+function play1() {
+  const mode = plan.l1, ui = frame(0, mode);
+  if (mode === 'swipe') app.append(el('div', {class: 'lanes'}, '<span>← low risk 低風險</span><span>check inside 檢查 →</span>'));
+  const {st, s} = stage(360, 520);
+  s.innerHTML = `<rect width="360" height="520" fill="#E9EDF2"/><line x1="0" y1="505" x2="360" y2="505" stroke="${C.red}" stroke-width="3" stroke-dasharray="8 6"/>`;
+  const N = 12, gap = 1.2, speed = 175;
+  const kinds = shuffle(Array.from({length: N}, (_, i) => i % 2 === 0));
+  const riskyN = kinds.filter(Boolean).length, max = mode === 'tap' ? riskyN * 10 : riskyN * 10 + (N - riskyN) * 5;
+  let raw = 0, spawned = 0, t = 0, done = 0;
+  const beds = [];
+  ui.status('Scanned 0/' + N, '');
+  const resolve = (b, dir) => {
+    if (b.state) return;
+    const right = mode === 'tap' ? b.risky : (dir > 0) === b.risky;
+    if (right) { raw += b.risky ? 10 : 5; b.state = 'out'; b.vx = (dir || 1) * 900; pop(s, 180, b.y + 50, b.risky ? 'Deep strain! +10' : 'Low risk +5', C.green, 22); }
+    else { raw -= 5; b.state = 'wrong'; b.g.style.opacity = .45; b.g.classList.add('shake'); pop(s, 180, b.y + 50, b.risky ? 'That one was high risk! −5' : 'Not this one −5', C.red, 21); }
+    ui.score(raw);
+  };
+  const spawn = () => {
+    const risky = kinds[spawned++];
+    const kpa = risky ? Math.round(rnd(4, 6.4)) : Math.round(rnd(7, 9.4));
+    const g = sv('g', {style: 'cursor:pointer'});
+    g.innerHTML = `<rect x="0" y="0" width="300" height="100" rx="14" fill="#fff" stroke="#C9D2DC" stroke-width="2"/>
+      <svg x="12" y="10" width="110" height="80" viewBox="0 0 110 80">${miniTissue(risky)}</svg>
+      <text x="140" y="38" font-size="13" fill="${C.grey}" font-family="Arial">Bed sensor 床面讀數</text>
+      <text x="140" y="80" font-size="36" font-weight="bold" fill="${C.navy}" font-family="Arial">${kpa} kPa</text>`;
+    const b = {g, risky, y: -110, x: 30, vx: 0, state: null, drag: 0};
+    s.append(g); beds.push(b);
+    if (mode === 'tap') g.addEventListener('pointerdown', e => { e.preventDefault(); resolve(b, 1); });
+    else {
+      let sx = null;
+      g.addEventListener('pointerdown', e => { if (b.state) return; e.preventDefault(); g.setPointerCapture(e.pointerId); sx = toSvg(s, e.clientX, e.clientY).x; });
+      g.addEventListener('pointermove', e => { if (sx == null || b.state) return; b.drag = toSvg(s, e.clientX, e.clientY).x - sx; });
+      const up = () => { if (sx == null) return; const d = b.drag; sx = null; b.drag = 0; if (Math.abs(d) > 45) resolve(b, Math.sign(d)); };
+      g.addEventListener('pointerup', up); g.addEventListener('pointercancel', () => { sx = null; b.drag = 0; });
+    }
+  };
+  countdown(st, () => loop(dt => {
+    t += dt;
+    if (spawned < N && t >= spawned * gap) spawn();
+    for (const b of beds) {
+      if (b.gone) continue;
+      if (b.state === 'out') { b.x += b.vx * dt; b.g.style.opacity = Math.max(0, 1 - Math.abs(b.x - 30) / 300); }
+      else b.y += speed * dt;
+      b.g.setAttribute('transform', `translate(${b.x + b.drag},${b.y})`);
+      if (b.state !== 'out' && b.y > 405 && !b.passed) {
+        b.passed = true;
+        if (!b.state) {
+          if (mode === 'tap' && b.risky) { raw -= 5; pop(s, 180, 470, 'Missed a deep risk! −5', C.red, 20); }
+          if (mode === 'swipe') { raw -= 5; pop(s, 180, 470, 'Too slow! −5', C.red, 20); }
+          b.state = 'passed'; ui.score(raw);
+        }
+      }
+      if (b.y > 540 || Math.abs(b.x - 30) > 320) { b.gone = true; b.g.remove(); done++; ui.status('Scanned ' + done + '/' + N, ''); }
+    }
+    ui.time(1 - t / (N * gap + 3.2));
+    if (done >= N) {
+      setTimeout(() => outro(0, raw, max,
+        'The bed sensor only sees the surface. A sharp bone with thin tissue concentrates the load, so the tissue inside deforms much more, even when the reading is lower. Damage can start deep, near the bone.',
+        '床面感測器只看得到表面。骨頭尖、組織薄的人，負荷會集中，裡面的組織變形大很多，即使讀數比較低也一樣。損傷可能從靠近骨頭的深層開始。',
+        `<div class="badge"><svg viewBox="0 0 110 80" width="88">${miniTissue(true)}<ellipse cx="55" cy="56" rx="26" ry="9" fill="#E0201B" opacity=".55"/></svg><div class="zh">Sharp bone + thin tissue = high risk<br>尖骨頭＋薄組織＝高風險</div></div>`, level2), 400);
+      return false;
+    }
+  }));
+}
+
+/* ---------- Level 2: Night Shift ---------- */
+const cross = P => P >= 32 ? 1 : P <= 9 ? Infinity : 1 + (32 - P) / 23; // same simplified rat line as slide 20
+function level2() {
+  const mode = plan.l2;
+  intro(1, mode,
+    'You are the night nurse for four patients with different loads. Turn each patient just before their muscle crosses the danger line from the rat study (slide 20). Turns are limited, so do not turn too early!',
+    '你是夜班護理師，要照顧四位負荷不同的病人。在每個人的肌肉越過大鼠研究的危險線（第 20 頁）之前幫他翻身。翻身次數有限，太早翻會浪費！',
+    mode === 'tap' ? '👆' : '✋',
+    mode === 'tap' ? 'Tap a patient to turn them.' : 'Press and hold a patient until the ring is full to turn them.',
+    mode === 'tap' ? '點一下病人就能翻身。' : '按住病人直到圓圈填滿，才能翻身。', play2);
+}
+function play2() {
+  const mode = plan.l2, ui = frame(1, mode);
+  const {st, s} = stage(360, 470);
+  s.innerHTML = `<rect width="360" height="470" fill="#E9EDF2"/>`;
+  const NIGHT = 5, SPEED = 5 / 26; // 5 game hours in 26 seconds
+  let running = false, raw = 0, night = 0, dmgTick = 0;
+  const pts = shuffle(plan.loads).map((P, i) => {
+    const x = 8 + (i % 2) * 176, y = 8 + Math.floor(i / 2) * 230, tc = cross(P), off = rnd(0, .4);
+    const g = sv('g', {transform: `translate(${x},${y})`, style: 'cursor:pointer'});
+    g.innerHTML = `<rect width="168" height="222" rx="14" fill="#fff" stroke="#C9D2DC" stroke-width="2"/>
+      <text x="84" y="34" text-anchor="middle" font-size="26" font-weight="bold" fill="${C.brown}" font-family="Arial">${P} kPa</text>
+      <rect x="34" y="48" width="100" height="128" rx="12" fill="${C.bed}"/>
+      <g class="body" transform="translate(84,112)"><circle cx="0" cy="-42" r="13" fill="${C.skin}" stroke="#B98A68"/><rect class="torso" x="-24" y="-26" width="48" height="74" rx="20" fill="${C.skin}" stroke="#B98A68"/><circle class="spot" cx="0" cy="34" r="9" fill="#E0201B" opacity="0"/></g>
+      <text class="lt" x="84" y="200" text-anchor="middle" font-size="17" font-weight="bold" fill="${C.navy}" font-family="Arial"></text>
+      <text x="84" y="216" text-anchor="middle" font-size="10.5" fill="${C.grey}" font-family="Arial">time on load 受壓時間</text>
+      <circle class="ring" cx="84" cy="112" r="56" fill="none" stroke="${C.brown}" stroke-width="7" stroke-dasharray="0 400" transform="rotate(-90 84 112)"/>`;
+    s.append(g);
+    return {P, tc, lt: off, g, x, y, side: 1, hold: 0, holding: false, need: Math.floor((NIGHT + off) / tc)};
+  });
+  const needAll = pts.reduce((a, p) => a + p.need, 0);
+  let tokens = needAll + 3;
+  const max = needAll * 20;
+  const clock = h => { const m = 22 * 60 + Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const ring = (p, f) => p.g.querySelector('.ring').setAttribute('stroke-dasharray', `${f * 352} 400`);
+  const turn = p => {
+    if (tokens <= 0) { p.g.classList.remove('shake'); void p.g.getBBox(); p.g.classList.add('shake'); pop(s, p.x + 84, p.y + 112, 'No turns left!', C.red, 18); return; }
+    tokens--;
+    if (p.lt > p.tc) pop(s, p.x + 84, p.y + 100, 'Too late! +0', C.red, 20);
+    else if (p.lt / p.tc >= .75) { raw += 20; pop(s, p.x + 84, p.y + 100, 'Perfect! +20', C.green, 22); }
+    else { raw += 5; pop(s, p.x + 84, p.y + 100, 'Too early +5', C.brown, 20); }
+    p.lt = 0; p.side = -p.side;
+    p.g.querySelector('.body').setAttribute('transform', `translate(84,112) scale(${p.side},1)`);
+    ui.score(raw);
+  };
+  pts.forEach(p => {
+    if (mode === 'tap') p.g.addEventListener('pointerdown', e => { e.preventDefault(); if (running) turn(p); });
+    else {
+      p.g.addEventListener('pointerdown', e => { e.preventDefault(); if (!running) return; p.g.setPointerCapture(e.pointerId); p.holding = true; p.hold = 0; });
+      const stop = () => { p.holding = false; p.hold = 0; ring(p, 0); };
+      p.g.addEventListener('pointerup', stop); p.g.addEventListener('pointercancel', stop);
+    }
+    p.g.addEventListener('contextmenu', e => e.preventDefault());
+  });
+  const draw = () => pts.forEach(p => {
+    p.g.querySelector('.lt').textContent = hm(p.lt);
+    const over = p.lt > p.tc;
+    p.g.querySelector('.spot').setAttribute('opacity', over ? .5 + .4 * Math.sin(night * 40) : 0);
+    p.g.querySelector('.torso').setAttribute('fill', over ? '#E9A08F' : C.skin);
+  });
+  draw(); ui.status('🌙 ' + clock(0), 'Turns left 剩餘翻身: ' + tokens);
+  countdown(st, () => { running = true; loop(dt => {
+    const dh = dt * SPEED; night += dh; dmgTick += dh;
+    pts.forEach(p => {
+      p.lt += dh;
+      if (p.holding) { p.hold += dt; ring(p, Math.min(1, p.hold / .6)); if (p.hold >= .6) { p.holding = false; p.hold = 0; ring(p, 0); turn(p); } }
+    });
+    if (dmgTick >= .1) { dmgTick = 0; pts.forEach(p => { if (p.lt > p.tc) { raw -= 3; pop(s, p.x + 84, p.y + 150, 'tissue damage −3', C.red, 14); } }); ui.score(raw); }
+    draw(); ui.time(1 - night / NIGHT); ui.status('🌙 ' + clock(night), 'Turns left 剩餘翻身: ' + tokens);
+    if (night >= NIGHT) {
+      running = false;
+      const X = h => 34 + h * 62, Y = k => 150 - k * 3.4;
+      const chart = `<svg viewBox="0 0 300 172" style="margin-top:10px;background:#F4F5F7;border-radius:10px">
+        ${[0, 1, 2, 3, 4].map(h => `<text x="${X(h)}" y="166" text-anchor="middle" font-size="10" fill="${C.grey}">${h} h</text>`).join('')}
+        ${[0, 10, 20, 30, 40].map(k => `<line x1="34" y1="${Y(k)}" x2="${X(4.2)}" y2="${Y(k)}" stroke="#DDE1E8"/><text x="28" y="${Y(k) + 3}" text-anchor="end" font-size="10" fill="${C.grey}">${k}</text>`).join('')}
+        ${pts.map(p => `<line x1="34" y1="${Y(p.P)}" x2="${X(p.tc)}" y2="${Y(p.P)}" stroke="${C.navy}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(p.tc)}" cy="${Y(p.P)}" r="4.5" fill="${C.red}"/>`).join('')}
+        <polyline points="${X(.25)},${Y(32)} ${X(1)},${Y(32)} ${X(2)},${Y(9)} ${X(4.2)},${Y(9)}" fill="none" stroke="${C.red}" stroke-width="3.5"/>
+        <text x="${X(2.2)}" y="${Y(9) - 6}" font-size="10" font-weight="bold" fill="${C.red}">danger line (rat muscle)</text><text x="6" y="12" font-size="10" fill="${C.grey}">kPa</text></svg>`;
+      const rows = pts.slice().sort((a, b) => b.P - a.P).map(p => `<tr><td style="padding:2px 10px 2px 0"><b>${p.P} kPa</b></td><td>crosses at ${hm(p.tc)}</td></tr>`).join('');
+      setTimeout(() => outro(1, raw, max,
+        'Bigger loads cross the line sooner. A smaller load gives more time, but not unlimited time: in rat muscle, about 9 kPa was enough after 2 hours. Rat data only, not a safety limit for people.',
+        '負荷越大，越快越過危險線。負荷小只是時間多一點，不是可以一直壓著：大鼠肌肉在 2 小時以上，大約 9 kPa 就夠了。這是大鼠資料，不是人的安全標準。',
+        chart + `<table style="font-size:14px;margin-top:6px">${rows}</table>`, level3), 300);
+      return false;
+    }
+  }); });
+}
+
+/* ---------- Level 3: Turn Table ---------- */
+const A = 95, B = 60, BEDY = 300;
+const SITE = {sacrum: {x: 0, y: 57, name: 'sacrum 薦骨'}, rhip: {x: -93, y: 4, name: 'right hip (R) 右髖'}, lhip: {x: 93, y: 4, name: 'left hip (L) 左髖'}};
+const contact = th => Math.abs(th) < 8 ? 'sacrum' : th >= 75 ? 'rhip' : th <= -75 ? 'lhip' : null;
+function bodySVG(sores = []) {
+  return `<ellipse cx="0" cy="0" rx="${A}" ry="${B}" fill="${C.skin}" stroke="#B98A68" stroke-width="3"/>
+    <ellipse cx="0" cy="0" rx="${A - 14}" ry="${B - 12}" fill="${C.muscle}" opacity=".55"/>
+    <path d="M-15 22 L15 22 L5 46 Q0 52 -5 46 Z" fill="${C.bone}" stroke="${C.boneLine}" stroke-width="2"/>
+    <circle cx="-70" cy="4" r="14" fill="${C.bone}" stroke="${C.boneLine}" stroke-width="2"/><circle cx="70" cy="4" r="14" fill="${C.bone}" stroke="${C.boneLine}" stroke-width="2"/>
+    <text x="-70" y="9" text-anchor="middle" font-size="14" font-weight="bold" fill="${C.navy}" font-family="Arial">R</text><text x="70" y="9" text-anchor="middle" font-size="14" font-weight="bold" fill="${C.navy}" font-family="Arial">L</text>
+    ${sores.map(k => `<circle class="pulse" cx="${SITE[k].x}" cy="${SITE[k].y}" r="15" fill="#E0201B"/>`).join('')}`;
+}
+const place = th => { const r = th * Math.PI / 180, h = Math.sqrt(A * A * Math.sin(r) ** 2 + B * B * Math.cos(r) ** 2); return `translate(180,${BEDY - h}) rotate(${-th})`; };
+function level3() {
+  const mode = plan.l3;
+  intro(2, mode,
+    'Each patient has a sore in a different place. Turn the patient so the sore gets a rest, and pick the position that is best for this person. You have 6 seconds per patient.',
+    '每位病人的傷口位置都不一樣。把病人轉到讓傷口休息的姿勢，並選出最適合這個人的角度。每位病人有 6 秒。',
+    mode === 'tap' ? '👆' : '🔄',
+    mode === 'tap' ? 'Tap one of the five positions below the patient.' : 'Drag left or right on the patient to roll them, then let go.',
+    mode === 'tap' ? '點選病人下方五個姿勢中的一個。' : '在病人身上左右拖曳來翻轉，放開就確定。', play3);
+}
+function play3() {
+  const mode = plan.l3, ui = frame(2, mode);
+  const {st, s} = stage(360, 360);
+  s.innerHTML = `<rect width="360" height="360" fill="#E9EDF2"/><rect x="20" y="${BEDY}" width="320" height="34" rx="8" fill="${C.bed}"/>
+    <text x="180" y="352" text-anchor="middle" font-size="11" fill="${C.grey}" font-family="Arial">View from the feet 從腳的方向看</text>
+    <text class="lab" x="180" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="${C.red}" font-family="Arial"></text>`;
+  const body = sv('g'); s.append(body);
+  const glow = sv('ellipse', {cx: 180, cy: BEDY + 2, rx: 34, ry: 8, fill: '#E0201B', opacity: 0}); s.append(glow);
+  const ANG = [90, 30, 0, -30, -90], NAMES = ['R 90°', 'R 30°', 'Back 0°', 'L 30°', 'L 90°'];
+  const ROUNDS = shuffle([['sacrum'], ['rhip'], ['lhip'], ['sacrum', 'rhip'], ['sacrum', 'lhip']]);
+  let r = -1, th = 0, startTh = 0, left = 6, raw = 0, locked = true, dragX = null;
+  const lab = s.querySelector('.lab');
+  const show = () => { body.setAttribute('transform', place(th)); glow.setAttribute('opacity', contact(Math.round(th)) ? .5 : 0); };
+  if (mode === 'tap') {
+    const btns = el('div', {class: 'pos'});
+    ANG.forEach((a, i) => { const b = el('button', {type: 'button', 'aria-label': NAMES[i]}, `<svg viewBox="-110 -80 220 160"><g transform="rotate(${-a})">${bodySVG()}</g></svg>${NAMES[i]}`); b.addEventListener('click', () => choose(a)); btns.append(b); });
+    app.append(btns);
+  }
+  function next() {
+    r++;
+    if (r >= ROUNDS.length) { finish(); return; }
+    const sores = ROUNDS[r];
+    th = startTh = sores.includes('rhip') ? 90 : sores.includes('lhip') ? -90 : 0;
+    body.innerHTML = bodySVG(sores); show();
+    lab.textContent = 'Sore: ' + sores.map(k => SITE[k].name).join(' + ');
+    left = 6; locked = false; ui.status('Patient ' + (r + 1) + '/' + ROUNDS.length, '');
+  }
+  function choose(a) {
+    if (locked) return; locked = true;
+    const sores = ROUNDS[r], c = contact(a);
+    animateTo(a, () => {
+      let gain, msg, col, size = 19;
+      if (c && sores.includes(c)) { gain = -10; msg = 'Still on the sore! −10'; col = C.red; }
+      else if (!c) { gain = 20 + Math.round(10 * left / 6); msg = 'Perfect! Both bones rest +' + gain; col = C.green; }
+      else { gain = 8; msg = 'Sore rests, but the ' + (c === 'sacrum' ? 'sacrum' : 'hip bone') + ' takes the load +8'; col = C.brown; size = 14; }
+      raw += gain; ui.score(raw); pop(s, 180, 80, msg, col, size);
+      setTimeout(next, 1000);
+    });
+  }
+  function animateTo(a, cb) { const from = th, t0 = performance.now(); loop(() => { const f = Math.min(1, (performance.now() - t0) / 280); th = from + (a - from) * (1 - (1 - f) ** 3); show(); if (f >= 1) { cb(); return false; } }); }
+  function finish() {
+    setTimeout(() => outro(2, raw, ROUNDS.length * 30,
+      'On the back, the sacrum takes the load. At 90°, the hip bone takes it. A 30° tilt tries to rest both. The best position depends on where this person is already hurt. The guideline suggests 30°, but the evidence is very uncertain, and no single schedule fits everyone.',
+      '仰躺時薦骨受力，側躺 90 度換成髖骨受力，側傾 30 度是想讓兩邊都休息。最好的姿勢要看這個人哪裡已經受傷。國際指引建議 30 度，但證據非常不確定，也沒有一套固定的時間表適合每個人。', '', end), 200);
+  }
+  if (mode === 'drag') {
+    s.addEventListener('pointerdown', e => { if (locked) return; e.preventDefault(); s.setPointerCapture(e.pointerId); dragX = toSvg(s, e.clientX, e.clientY).x; startTh = th; });
+    s.addEventListener('pointermove', e => { if (dragX == null || locked) return; th = clamp(startTh - (toSvg(s, e.clientX, e.clientY).x - dragX) * .7, -90, 90); show(); });
+    const up = () => {
+      if (dragX == null || locked) { dragX = null; return; }
+      dragX = null;
+      const a = ANG.reduce((b, x) => Math.abs(x - th) < Math.abs(b - th) ? x : b, 90);
+      if (a === startTh) { th = startTh; show(); return; }
+      choose(a);
+    };
+    s.addEventListener('pointerup', up); s.addEventListener('pointercancel', () => { dragX = null; th = startTh; show(); });
+  }
+  countdown(st, () => { next(); loop(dt => {
+    if (r >= ROUNDS.length) return false;
+    if (!locked) { left -= dt; if (left <= 0) { locked = true; dragX = null; pop(s, 180, 80, 'Too slow! +0', C.red, 20); setTimeout(next, 900); } }
+    ui.time(Math.max(0, left) / 6);
+  }); });
+}
+
+/* ---------- start and end ---------- */
+function start() {
+  app.innerHTML = '';
+  const c = el('div', {class: 'card fade'});
+  c.innerHTML = `<div class="k">PRESSURE INJURIES · FINAL CHALLENGE</div>
+    <h1>Keep Calm and Turn Over</h1><div class="zh">保持冷靜，記得翻身</div>
+    <svg viewBox="-120 -70 240 150" style="display:block;max-width:220px;margin:8px auto 0"><rect x="-115" y="40" width="230" height="22" rx="6" fill="${C.bed}"/><g transform="translate(0,-20)">${bodySVG()}</g></svg>
+    <p style="margin-top:8px">3 fast levels, about 90 seconds. Use what you learned in the talk to save your patients!</p>
+    <div class="zh">3 個快節奏關卡，大約 90 秒。用今天學到的觀念救你的病人！</div>
+    <div class="how"><div class="ic">🎲</div><div><b>Your controls are random.</b><div class="zh">每個人的操作方式都是隨機的，旁邊同學玩的可能和你不一樣！</div></div></div>`;
+  const b = el('button', {class: 'btn', type: 'button', style: 'margin-top:12px'}, 'Start 開始');
+  b.addEventListener('click', level1);
+  c.append(b); app.append(c);
+  app.append(el('div', {class: 'note', style: 'text-align:center'}, 'Works on phones and laptops. No login, no data collected. 手機、筆電都能玩，不需登入，不收集資料。'));
+}
+function end() {
+  app.innerHTML = '';
+  const avg = Math.round(result.reduce((a, b) => a + b, 0) / 3);
+  const c = el('div', {class: 'card fade'});
+  c.innerHTML = `<div class="k" style="text-align:center">YOUR RESULT 你的成績</div><div class="big" style="margin-top:6px">${avg}%</div>
+    <div class="zh" style="text-align:center">${avg >= 75 ? 'Excellent nurse! 超強護理師！' : avg >= 45 ? 'Good job! 表現不錯！' : 'Keep practising! 再接再厲！'}</div>
+    <h2 style="margin-top:12px">Take-home messages</h2><div class="zh">今天的三個重點</div>`;
+  LEVELS.forEach((L, i) => c.append(el('div', {class: 'badge'}, `<div class="medal">${i + 1}</div><div><b>${L.msg}</b><div class="zh">${L.msgZh}</div><div style="color:${C.brown};font-weight:bold">${result[i]}% ${result[i] >= 75 ? '★★★' : result[i] >= 45 ? '★★☆' : '★☆☆'}</div></div>`)));
+  c.append(el('div', {class: 'note', style: 'margin-top:10px'}, 'Your controls: ' + [plan.l1, plan.l2, plan.l3].map(m => LABEL[m]).join(' · ') + '. Game numbers are for teaching only. The danger line is the simplified rat muscle line from the talk, not a safety limit for people. 遊戲數值僅供教學示意；危險線是報告中簡化的大鼠肌肉資料，不是人的安全標準。'));
+  const b = el('button', {class: 'btn sec', type: 'button', style: 'margin-top:12px'}, 'Play again 再玩一次');
+  b.addEventListener('click', () => location.reload());
+  c.append(b); app.append(c);
+}
+start();
+</script>
+</body>
+</html>
