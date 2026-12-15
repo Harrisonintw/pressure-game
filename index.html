@@ -164,7 +164,7 @@ function play1() {
   if (mode === 'swipe') app.append(el('div', {class: 'lanes'}, '<span>← low risk 低風險</span><span>check inside 檢查 →</span>'));
   const {st, s} = stage(360, 520);
   s.innerHTML = `<rect width="360" height="520" fill="#E9EDF2"/><line x1="0" y1="505" x2="360" y2="505" stroke="${C.red}" stroke-width="3" stroke-dasharray="8 6"/>`;
-  const N = 12, gap = 1.2, speed = 175;
+  const N = 10, gap = 1.2, speed = 175;
   const kinds = shuffle(Array.from({length: N}, (_, i) => i % 2 === 0));
   const riskyN = kinds.filter(Boolean).length, max = mode === 'tap' ? riskyN * 10 : riskyN * 10 + (N - riskyN) * 5;
   let raw = 0, spawned = 0, t = 0, done = 0;
@@ -240,7 +240,7 @@ function play2() {
   const mode = plan.l2, ui = frame(1, mode);
   const {st, s} = stage(360, 470);
   s.innerHTML = `<rect width="360" height="470" fill="#E9EDF2"/>`;
-  const NIGHT = 5, SPEED = 5 / 26; // 5 game hours in 26 seconds
+  const NIGHT = 5, SPEED = 5 / 22; // 5 game hours in 22 seconds
   let running = false, raw = 0, night = 0, dmgTick = 0;
   const pts = shuffle(plan.loads).map((P, i) => {
     const x = 8 + (i % 2) * 176, y = 8 + Math.floor(i / 2) * 230, tc = cross(P), off = rnd(0, .4);
@@ -344,7 +344,7 @@ function play3() {
   const body = sv('g'); s.append(body);
   const glow = sv('ellipse', {cx: 180, cy: BEDY + 2, rx: 34, ry: 8, fill: '#E0201B', opacity: 0}); s.append(glow);
   const ANG = [90, 30, 0, -30, -90], NAMES = ['R 90°', 'R 30°', 'Back 0°', 'L 30°', 'L 90°'];
-  const ROUNDS = shuffle([['sacrum'], ['rhip'], ['lhip'], ['sacrum', 'rhip'], ['sacrum', 'lhip']]);
+  const ROUNDS = [...shuffle([['sacrum'], ['rhip'], ['lhip']]), pick([['sacrum', 'rhip'], ['sacrum', 'lhip']])];
   let r = -1, th = 0, startTh = 0, left = 6, raw = 0, locked = true, dragX = null;
   const lab = s.querySelector('.lab');
   const show = () => { body.setAttribute('transform', place(th)); glow.setAttribute('opacity', contact(Math.round(th)) ? .5 : 0); };
