@@ -1,191 +1,316 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2350">
 <title>Keep Calm and Turn Over</title>
 <style>
-:root{--navy:#005384;--brown:#6E4506;--pale:#DEE2EE;--tan:#EADCC3;--grey:#595959;--red:#B5473C;--ink:#1C1C1C;--light:#F4F5F7;--green:#2E7D4F}
-*{box-sizing:border-box}
-html,body{margin:0;background:#1F2A36;color:var(--ink);font-family:Arial,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
-body{min-height:100dvh;display:flex;justify-content:center}
-#app{width:100%;max-width:min(520px,calc((100dvh - 150px) * .72));min-width:300px;padding:10px 10px 18px;display:flex;flex-direction:column;gap:8px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.hud{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#fff}
-.dots{display:flex;gap:5px}
-.dot{width:24px;height:24px;border-radius:50%;background:#3A4756;color:#B8C4D0;font-weight:bold;font-size:13px;display:flex;align-items:center;justify-content:center}
-.dot.on{background:#fff;color:var(--navy)}.dot.done{background:var(--brown);color:#fff}
-.score{font-weight:bold;font-size:20px;color:#FFD94A;min-width:60px;text-align:center}
-.chip{background:var(--tan);color:var(--brown);font-weight:bold;font-size:12px;padding:5px 9px;border-radius:12px;white-space:nowrap}
-.bar{height:8px;border-radius:4px;background:#3A4756;overflow:hidden}
-.bar>div{height:100%;width:100%;background:#FFD94A;transition:width .1s linear}
-.status{display:flex;justify-content:space-between;color:#DDE5EE;font-size:13.5px;font-weight:bold;min-height:18px}
-.stage{position:relative;background:var(--light);border-radius:14px;overflow:hidden;touch-action:none}
-.stage svg{display:block;width:100%;height:auto;touch-action:none}
-.card{background:#fff;border-radius:14px;padding:14px}
-h1{font-size:28px;margin:4px 0 2px;color:var(--navy);line-height:1.15}
-h2{font-size:21px;margin:0 0 4px;color:var(--navy);line-height:1.25}
-.zh{color:var(--grey);font-size:14.5px;line-height:1.45;margin-top:3px}
-p{margin:0;line-height:1.4;font-size:16px}
-.k{font-weight:bold;color:var(--brown);font-size:12.5px;letter-spacing:.3px}
-.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:18px;font-weight:bold;background:#FFD94A;color:var(--ink);cursor:pointer;font-family:inherit}
-.btn.sec{background:var(--pale);color:var(--navy)}
-.btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-.how{display:flex;gap:10px;align-items:center;background:var(--light);border-radius:12px;padding:10px;margin-top:10px}
-.how .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--brown);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}
-.pos{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.pos button{border:2px solid #3A4756;background:#fff;border-radius:10px;padding:3px 2px 5px;cursor:pointer;font-family:inherit;font-weight:bold;font-size:12px;color:var(--navy)}
-.pos button:active{background:#FFF3C4}
+:root{--night:#1E2350;--night2:#2E3778;--cream:#FFF6E5;--sun:#FFC93C;--sun2:#E0A100;--mint:#5EE6B5;--coral:#FF6B6B;--ink:#232645;--sky:#9DB4FF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font-family:"Arial Rounded MT Bold","Varela Round","PingFang TC","Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none;overflow:hidden}
+body{background:radial-gradient(120% 80% at 50% 0%,#3A4590 0%,var(--night2) 35%,var(--night) 75%)}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:.9}}
+#wrap{position:relative;height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.top{display:flex;align-items:center;gap:8px;min-height:44px}
+.logo{display:flex;align-items:center;gap:6px;color:#fff;font-weight:bold;font-size:15px;flex:1}
+.logo svg{width:40px;height:30px}
+.pill{display:flex;background:rgba(255,255,255,.14);border-radius:22px;padding:3px}
+.pill button{border:0;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:bold;padding:7px 11px;border-radius:18px;cursor:pointer}
+.pill button.on{background:#fff;color:var(--night)}
+.round{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#scr{flex:1;display:flex;flex-direction:column;min-height:0;gap:10px;padding-top:6px}
+.btn3d{display:block;border:0;border-radius:22px;background:var(--sun);color:var(--ink);font:inherit;font-weight:bold;font-size:22px;padding:15px 28px;box-shadow:0 6px 0 var(--sun2),0 10px 18px rgba(0,0,0,.25);cursor:pointer;transition:transform .08s,box-shadow .08s;margin:0 auto}
+.btn3d:active{transform:translateY(5px);box-shadow:0 1px 0 var(--sun2),0 3px 8px rgba(0,0,0,.25)}
+.btn3d.mint{background:var(--mint);box-shadow:0 6px 0 #2FB386,0 10px 18px rgba(0,0,0,.25)}
+.btn3d:focus-visible{outline:4px solid #fff;outline-offset:3px}
+h1{color:#fff;font-size:34px;line-height:1.08;margin:6px 0 0;text-align:center;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.sub{color:#DCE3FF;text-align:center;font-size:16px;line-height:1.4}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.16);color:#fff;border-radius:16px;padding:6px 11px;font-size:13.5px;font-weight:bold}
+.chip.y{background:var(--sun);color:var(--ink)}
+.talk{display:flex;gap:8px;align-items:flex-start}
+.talk svg.m{flex:none;width:78px;height:62px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.bubble{position:relative;background:#fff;border-radius:18px;padding:12px 14px;font-size:16.5px;line-height:1.45;flex:1;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.bubble:before{content:"";position:absolute;left:-9px;top:20px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.bubble b{color:#C2410C}
+.bubble small{display:block;color:#6B6F8E;font-size:12.5px;margin-top:6px;line-height:1.4}
+.hud{display:flex;align-items:center;gap:8px;color:#fff}
+.lv{display:flex;gap:4px}
+.lv i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25);display:block}
+.lv i.on{background:#fff}.lv i.done{background:var(--sun)}
+.coin{display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.25);border-radius:16px;padding:4px 10px 4px 5px;font-weight:bold;font-size:18px;color:var(--sun);min-width:76px}
+.coin:before{content:"★";width:22px;height:22px;border-radius:50%;background:var(--sun);color:#8A5A00;display:flex;align-items:center;justify-content:center;font-size:14px}
+.hudx{margin-left:auto;font-weight:bold;font-size:14px;display:flex;align-items:center;gap:6px}
+.timer{height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
+.timer>div{height:100%;width:100%;background:linear-gradient(90deg,var(--mint),var(--sun));border-radius:5px}
+.scene{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.scene svg.play{display:block;max-width:100%;max-height:100%;width:auto;height:100%;touch-action:none;border-radius:22px}
+.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:bold;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.3);pointer-events:none;animation:cpop .5s ease-out}
+@keyframes cpop{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+.pos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pos button{border:0;background:var(--cream);border-radius:14px;padding:4px 2px 6px;cursor:pointer;font:inherit;font-weight:bold;font-size:12.5px;color:var(--ink);box-shadow:0 4px 0 #D9C7A5}
+.pos button:active{transform:translateY(3px);box-shadow:0 1px 0 #D9C7A5}
 .pos svg{display:block;width:100%;height:auto}
-.lanes{display:flex;justify-content:space-between;color:#fff;font-weight:bold;font-size:13px}
-.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;color:var(--navy);background:rgba(244,245,247,.78);pointer-events:none}
-.big{font-size:52px;font-weight:bold;color:var(--navy);text-align:center;line-height:1}
-.stars{color:var(--brown);font-size:22px;text-align:center;letter-spacing:2px}
-.badge{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--light);margin-top:8px}
-.medal{flex:none;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;font-size:19px;display:flex;align-items:center;justify-content:center}
-.note{font-size:12px;color:#AEBBC8;line-height:1.45}
-.card .note{color:var(--grey)}
-.pop{font-weight:bold;font-family:Arial;paint-order:stroke;stroke:#fff;stroke-width:4px;animation:pop .9s ease-out forwards;transform-box:fill-box}
-@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-34px) scale(1)}}
-.shake{animation:shake .3s}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.pulse{animation:pulse .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes pulse{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
-.fade{animation:fade .25s ease-out}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lvbig{color:var(--sun);font-weight:bold;font-size:20px;text-align:center;letter-spacing:2px}
+.ctrl{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:18px;padding:10px 12px;color:#fff;font-size:15px;line-height:1.35}
+.ctrl .hand{flex:none;font-size:30px;animation:tap 1s ease-in-out infinite}
+@keyframes tap{50%{transform:translateY(5px) scale(.92)}}
+.ctrl .hand.sw{animation:sw 1.2s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+.stars{display:flex;justify-content:center;gap:8px}
+.stars span{font-size:52px;color:rgba(255,255,255,.2);text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.stars span.on{color:var(--sun);animation:spop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes spop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+.pct{color:#fff;font-size:20px;text-align:center;font-weight:bold}
+.medal{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);border-radius:16px;padding:9px 12px;color:#fff}
+.medal .m{flex:none;width:42px;height:42px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:bold;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--sun2)}
+.medal small{display:block;color:var(--sun);font-size:13px}
+.fine{color:#AEB7E6;font-size:11.5px;line-height:1.45;text-align:center}
+.pop{font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;animation:pop .95s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{opacity:0;transform:translateY(8px) scale(.6)}18%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-38px) scale(1)}}
+.pt{animation:pt .7s ease-out forwards;transform-box:fill-box}
+@keyframes pt{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
+.throb{animation:throb .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes throb{from{transform:scale(.85);opacity:.7}to{transform:scale(1.15);opacity:1}}
+.zz{animation:zz 2.2s ease-in-out infinite;transform-box:fill-box}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
+.in{animation:in .35s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<main id="app"></main>
+<div id="sky"></div>
+<div id="wrap">
+  <div class="top">
+    <div class="logo" id="logo"></div>
+    <div class="pill" id="lang"><button type="button" data-l="zh">中文</button><button type="button" data-l="en">EN</button></div>
+    <button class="round" id="snd" type="button" aria-label="Sound">🔊</button>
+  </div>
+  <div id="scr"></div>
+</div>
 <script>
 "use strict";
-const app = document.getElementById('app');
+/* ============ basics ============ */
 const NS = 'http://www.w3.org/2000/svg';
-const C = {bone:'#ECE7D8',boneLine:'#B9B09A',muscle:'#CF8E84',fat:'#F4DF9E',skin:'#EDBE98',bed:'#C5D3E0',navy:'#005384',brown:'#6E4506',red:'#B5473C',grey:'#595959',green:'#2E7D4F',ink:'#1C1C1C'};
+const scr = document.getElementById('scr');
+const K = {skin:'#F6C9A0',skinLine:'#C98F63',bone:'#F2EBDA',boneLine:'#BDAF91',muscle:'#E8907F',fat:'#FFE08A',bed:'#DCE6FF',bedLine:'#9AACE0',ink:'#232645',red:'#FF4D4D',mint:'#22C38E',sun:'#FFC93C',coral:'#FF6B6B',night:'#1E2350'};
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.innerHTML = html; return e; };
 const sv = (tag, attrs = {}, html = '') => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
-const hm = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; };
+const toSvg = (svg, x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+let lang = 'zh', soundOn = true, playing = false, current = null;
+const T = (en, zh) => lang === 'zh' ? zh : en;
+const hm = h => { const m = Math.round(h * 60); return lang === 'zh' ? `${Math.floor(m / 60)} 小時 ${m % 60} 分` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`; };
+const clk = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
 
-/* Random controls and cases for each player, so neighbours play differently. */
+/* stars in the sky */
+(() => { const s = document.getElementById('sky'); for (let i = 0; i < 46; i++) { const d = el('i', {class: 'star'}); d.style.left = rnd(0, 100) + '%'; d.style.top = rnd(0, 100) + '%'; d.style.animationDelay = rnd(0, 2.4) + 's'; const z = rnd(1.5, 3.5); d.style.width = d.style.height = z + 'px'; s.append(d); } })();
+
+/* sound: tiny synth, no files */
+let AC = null;
+function beep(freqs, dur = .09, type = 'sine', vol = .14) {
+  if (!soundOn) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    freqs.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * dur; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur * 1.6); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur * 1.7); });
+  } catch (e) {}
+}
+const SFX = {
+  good: () => beep([660, 990]), bad: () => { beep([200, 150], .13, 'square', .07); if (navigator.vibrate) navigator.vibrate(70); },
+  turn: () => beep([330, 494, 660], .05, 'triangle'), alarm: () => beep([880, 700], .07, 'square', .04),
+  clear: () => beep([523, 659, 784, 1047], .11, 'triangle', .12), tick: () => beep([600], .05, 'sine', .08), go: () => beep([784, 1175], .12, 'triangle')
+};
+document.getElementById('snd').addEventListener('click', e => { soundOn = !soundOn; e.currentTarget.textContent = soundOn ? '🔊' : '🔇'; if (soundOn) SFX.tick(); });
+document.querySelectorAll('#lang button').forEach(b => b.addEventListener('click', () => { if (playing) return; lang = b.dataset.l; document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en'; paintLang(); if (current) current(); }));
+function paintLang() { document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang)); document.getElementById('logo').innerHTML = `<svg viewBox="-56 -40 112 80">${pillo('happy')}</svg>Turn Over!`; }
+
+/* ============ characters ============ */
+function eyes(mood, x, y, s = 1) {
+  const L = x - 9 * s, R = x + 9 * s;
+  if (mood === 'sleep') return `<path d="M${L - 4 * s} ${y} q${4 * s} ${4 * s} ${8 * s} 0 M${R - 4 * s} ${y} q${4 * s} ${4 * s} ${8 * s} 0" stroke="${K.ink}" stroke-width="${2.4 * s}" fill="none" stroke-linecap="round"/>`;
+  if (mood === 'pain') return `<path d="M${L - 4 * s} ${y - 3 * s} l${7 * s} ${3 * s} l${-7 * s} ${3 * s} M${R + 4 * s} ${y - 3 * s} l${-7 * s} ${3 * s} l${7 * s} ${3 * s}" stroke="${K.ink}" stroke-width="${2.4 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (mood === 'happy') return `<path d="M${L - 4 * s} ${y + 2 * s} q${4 * s} ${-6 * s} ${8 * s} 0 M${R - 4 * s} ${y + 2 * s} q${4 * s} ${-6 * s} ${8 * s} 0" stroke="${K.ink}" stroke-width="${2.6 * s}" fill="none" stroke-linecap="round"/>`;
+  return `<circle cx="${L}" cy="${y}" r="${3.6 * s}" fill="${K.ink}"/><circle cx="${R}" cy="${y}" r="${3.6 * s}" fill="${K.ink}"/><circle cx="${L + 1.2 * s}" cy="${y - 1.3 * s}" r="${1.1 * s}" fill="#fff"/><circle cx="${R + 1.2 * s}" cy="${y - 1.3 * s}" r="${1.1 * s}" fill="#fff"/>`;
+}
+function mouth(mood, x, y, s = 1) {
+  if (mood === 'pain') return `<path d="M${x - 6 * s} ${y + 4 * s} q${6 * s} ${-7 * s} ${12 * s} 0" stroke="${K.ink}" stroke-width="${2.4 * s}" fill="none" stroke-linecap="round"/><path d="M${x + 15 * s} ${y - 14 * s} q${4 * s} ${6 * s} 0 ${9 * s} q${-4 * s} ${-3 * s} 0 ${-9 * s}" fill="#7FD4FF"/>`;
+  if (mood === 'happy') return `<path d="M${x - 7 * s} ${y} q${7 * s} ${10 * s} ${14 * s} 0 z" fill="#B23A48"/>`;
+  if (mood === 'wow') return `<ellipse cx="${x}" cy="${y + 2 * s}" rx="${4 * s}" ry="${5 * s}" fill="#B23A48"/>`;
+  if (mood === 'sleep') return `<path d="M${x - 4 * s} ${y + 2 * s} q${4 * s} ${3 * s} ${8 * s} 0" stroke="${K.ink}" stroke-width="${2 * s}" fill="none" stroke-linecap="round"/>`;
+  return `<path d="M${x - 6 * s} ${y} q${6 * s} ${6 * s} ${12 * s} 0" stroke="${K.ink}" stroke-width="${2.4 * s}" fill="none" stroke-linecap="round"/>`;
+}
+function pillo(mood = 'happy') {
+  return `<path d="M-44 -30 Q-52 -36 -48 -24 Q-52 0 -48 24 Q-52 36 -40 30 Q0 36 40 30 Q52 36 48 24 Q52 0 48 -24 Q52 -36 40 -30 Q0 -36 -44 -30 Z" fill="${'#FFF6E5'}" stroke="#E2C99C" stroke-width="3"/>
+    <path d="M-38 -22 Q0 -27 38 -22 Q42 0 38 22 Q0 27 -38 22 Q-42 0 -38 -22 Z" fill="none" stroke="#EBD7B2" stroke-width="2" stroke-dasharray="4 4"/>
+    <circle cx="-24" cy="8" r="6" fill="#FFB3B3" opacity=".7"/><circle cx="24" cy="8" r="6" fill="#FFB3B3" opacity=".7"/>
+    ${eyes(mood === 'wow' ? 'ok' : mood, 0, -4, 1.1)}${mouth(mood, 0, 7, 1.1)}`;
+}
+function head(mood, x, y, r = 15) {
+  const s = r / 15;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${K.skin}" stroke="${K.skinLine}" stroke-width="2"/><path d="M${x - r} ${y - 2 * s} Q${x - r * .6} ${y - r * 1.25} ${x} ${y - r * 1.05} Q${x + r * .7} ${y - r * 1.2} ${x + r} ${y - 3 * s} Q${x + r * .4} ${y - r * .6} ${x} ${y - r * .7} Q${x - r * .5} ${y - r * .55} ${x - r} ${y - 2 * s}Z" fill="#5B3A29"/>${eyes(mood, x, y + 1 * s, s * .8)}${mouth(mood, x, y + 7 * s, s * .7)}`;
+}
+function burst(svg, x, y, color, n = 12) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * 2 * i / n + rnd(-.2, .2), d = rnd(28, 60);
+    const c = sv(i % 3 ? 'circle' : 'rect', i % 3 ? {cx: x, cy: y, r: rnd(3, 6), fill: pick([color, K.sun, '#fff'])} : {x: x - 4, y: y - 4, width: 8, height: 8, rx: 2, fill: pick([color, K.sun]), class: 'pt'});
+    c.setAttribute('class', 'pt'); c.style.setProperty('--dx', Math.cos(a) * d + 'px'); c.style.setProperty('--dy', Math.sin(a) * d + 'px');
+    svg.append(c); setTimeout(() => c.remove(), 750);
+  }
+}
+function pop(svg, x, y, text, color, size = 22) { const t = sv('text', {x, y, 'text-anchor': 'middle', class: 'pop', fill: color, 'font-size': size}); t.textContent = text; svg.append(t); setTimeout(() => t.remove(), 1000); }
+function loop(update) { let last = performance.now(), on = true; const f = now => { if (!on) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (update(dt) === false) on = false; else requestAnimationFrame(f); }; requestAnimationFrame(f); return () => { on = false; }; }
+
+/* ============ game state ============ */
 const plan = {l1: pick(['tap', 'swipe']), l2: pick(['tap', 'hold']), l3: pick(['tap', 'drag']), loads: pick([[28, 22, 15, 11], [30, 20, 14, 12], [26, 24, 16, 10]])};
-const LABEL = {tap: 'TAP 點擊', swipe: 'SWIPE 滑動', hold: 'HOLD 按住', drag: 'DRAG 拖曳'};
-const LEVELS = [
-  {name: 'Deep Scan', zh: '深層掃描', msg: 'Look at deformation, not only pressure', msgZh: '要看變形，不只是看壓力'},
-  {name: 'Night Shift', zh: '夜班', msg: 'Both size and time matter', msgZh: '大小和時間都重要'},
-  {name: 'Turn Table', zh: '翻身轉盤', msg: 'Prevention should fit the person', msgZh: '預防應該配合每個人的情況'}
+const CTRL = {tap: ['TAP', '點擊', '👆'], swipe: ['SWIPE', '滑動', '👉'], hold: ['HOLD', '按住', '✊'], drag: ['DRAG', '拖曳', '🔄']};
+const LV = [
+  {en: 'Deep Scan', zh: '深層掃描', msgEn: 'Look at deformation, not only pressure', msgZh: '要看變形，不只是看壓力'},
+  {en: 'Night Shift', zh: '夜班', msgEn: 'Both size and time matter', msgZh: '大小和時間都重要'},
+  {en: 'Turn Table', zh: '翻身轉盤', msgEn: 'Prevention should fit the person', msgZh: '預防應該配合每個人的情況'}
 ];
 const result = [0, 0, 0];
-let total = 0;
+let score = 0;
 
-/* ---------- shared UI ---------- */
-function frame(level, mode) {
-  app.innerHTML = '';
-  const hud = el('div', {class: 'hud'});
-  const dots = el('div', {class: 'dots'});
-  for (let i = 0; i < 3; i++) dots.append(el('div', {class: 'dot' + (i < level ? ' done' : i === level ? ' on' : '')}, String(i + 1)));
-  const sc = el('div', {class: 'score'}, String(total));
-  hud.append(dots, sc, el('div', {class: 'chip'}, LABEL[mode]));
-  const bar = el('div', {class: 'bar'}, '<div></div>');
-  const status = el('div', {class: 'status'}, '<span></span><span></span>');
-  app.append(hud, bar, status);
-  return {
-    score: v => { sc.textContent = String(Math.max(0, Math.round(total + v))); },
-    time: f => { bar.firstChild.style.width = (clamp(f, 0, 1) * 100) + '%'; },
-    status: (a, b) => { status.children[0].innerHTML = a; status.children[1].innerHTML = b; }
+function hud(level, right) {
+  const h = el('div', {class: 'hud'});
+  h.innerHTML = `<div class="lv">${[0, 1, 2].map(i => `<i class="${i < level ? 'done' : i === level ? 'on' : ''}"></i>`).join('')}</div><div class="coin" id="coin">${score}</div><div class="hudx" id="hudx">${right || ''}</div>`;
+  const t = el('div', {class: 'timer'}, '<div id="tbar"></div>');
+  scr.append(h, t);
+  return {coin: v => { document.getElementById('coin').textContent = Math.max(0, Math.round(score + v)); }, time: f => { document.getElementById('tbar').style.width = clamp(f, 0, 1) * 100 + '%'; }, right: html => { document.getElementById('hudx').innerHTML = html; }};
+}
+function countdown(box, go) {
+  let n = 3; const c = el('div', {class: 'count'}, '3'); box.append(c); SFX.tick();
+  const t = setInterval(() => { n--; c.remove(); if (n < 0) { clearInterval(t); go(); return; } const d = el('div', {class: 'count'}, n ? String(n) : 'GO!'); box.append(d); n ? SFX.tick() : SFX.go(); setTimeout(() => d.remove(), n ? 520 : 480); }, 540);
+}
+
+/* ============ screens ============ */
+function startScreen() {
+  current = startScreen; playing = false; scr.innerHTML = '';
+  const art = `<svg viewBox="0 0 360 230" style="width:100%;max-height:34dvh">
+    <circle cx="300" cy="46" r="26" fill="#FFF3C4"/><circle cx="312" cy="38" r="24" fill="${K.night}" opacity=".0"/>
+    <rect x="40" y="128" width="280" height="62" rx="18" fill="${K.bed}" stroke="${K.bedLine}" stroke-width="4"/>
+    <rect x="48" y="104" width="64" height="40" rx="14" fill="#fff" stroke="#E2E8F7" stroke-width="3"/>
+    <path d="M100 120 Q200 92 312 124 L312 168 Q200 178 100 168 Z" fill="#7C9BF5" stroke="#5B7BE0" stroke-width="3"/>
+    ${head('sleep', 82, 112, 20)}
+    <text x="110" y="78" font-size="20" font-weight="bold" fill="#fff" class="zz">z</text><text x="124" y="64" font-size="26" font-weight="bold" fill="#fff" class="zz" style="animation-delay:.7s">Z</text>
+    <rect x="52" y="190" width="12" height="26" rx="4" fill="${K.bedLine}"/><rect x="296" y="190" width="12" height="26" rx="4" fill="${K.bedLine}"/>
+    <g transform="translate(250,108) scale(.62)"><g style="animation:bob 1.6s ease-in-out infinite">${pillo('happy')}</g></g></svg>`;
+  scr.append(el('div', {class: 'in', style: 'text-align:center'}, art));
+  scr.append(el('h1', {class: 'in'}, 'Keep Calm<br>and Turn Over'));
+  scr.append(el('div', {class: 'sub in'}, T('Tonight you are the night-shift hero. Use what you learned in the talk to keep your patients safe!', '今晚你是夜班英雄！用報告學到的觀念，保護病人的組織！')));
+  scr.append(el('div', {class: 'chips in'}, `<span class="chip">${T('3 levels', '3 個關卡')}</span><span class="chip">${T('about 90 s', '約 90 秒')}</span><span class="chip y">🎲 ${T('random controls', '操作隨機')}</span>`));
+  const b = el('button', {class: 'btn3d in', type: 'button', style: 'margin-top:6px'}, T('PLAY ▶', '開始玩 ▶'));
+  b.addEventListener('click', () => { SFX.go(); splash(0); });
+  scr.append(b);
+  scr.append(el('div', {class: 'fine', style: 'margin-top:auto'}, T('Phones and laptops · no login · no data collected', '手機、筆電都能玩 · 不需登入 · 不收集資料')));
+}
+const MISSION = [
+  () => [T('Patients roll in. The sensor only reads the <b>surface</b>. Look at the X-ray: find who is <b>deforming most inside</b>!', '病人一個個推進來。感測器只量得到<b>表面</b>。看 X 光：找出<b>裡面變形最大</b>的人！'),
+    plan.l1 === 'tap' ? T('Tap the high-risk patients only.', '只點高風險的病人。') : T('Swipe right = high risk. Swipe left = low risk.', '往右滑＝高風險，往左滑＝低風險。')],
+  () => [T('Four patients, four loads. Turn each one <b>just before</b> the danger line from the rat study (slide 20). Pillows are limited, so <b>do not turn too early</b>!', '四位病人、四種負荷。在大鼠研究的危險線（第 20 頁）<b>之前一點點</b>幫他們翻身。枕頭有限，<b>太早翻會浪費</b>！'),
+    plan.l2 === 'tap' ? T('Tap a patient to turn them.', '點一下病人就能翻身。') : T('Hold a patient until the ring fills.', '按住病人直到圓圈填滿。')],
+  () => [T('Each patient is hurt in a different place. Roll them so the sore can rest. Find the <b>best</b> angle for this person!', '每位病人受傷的地方都不一樣。幫他翻身讓傷口休息，找出最適合<b>這個人</b>的角度！'),
+    plan.l3 === 'tap' ? T('Tap one of the five positions.', '點選五個姿勢中的一個。') : T('Drag left or right on the patient, then let go.', '在病人身上左右拖曳，放開就確定。')]
+];
+function splash(level) {
+  current = () => splash(level); playing = false; scr.innerHTML = '';
+  const mode = [plan.l1, plan.l2, plan.l3][level], c = CTRL[mode], m = MISSION[level]();
+  scr.append(el('div', {class: 'lvbig in', style: 'margin-top:4dvh'}, `LEVEL ${level + 1}`));
+  scr.append(el('h1', {class: 'in'}, T(LV[level].en, LV[level].zh)));
+  const talk = el('div', {class: 'talk in', style: 'margin-top:10px'}, `<svg class="m" viewBox="-56 -40 112 80">${pillo('wow')}</svg><div class="bubble">${m[0]}</div>`);
+  scr.append(talk);
+  scr.append(el('div', {class: 'ctrl in'}, `<span class="hand${mode === 'swipe' || mode === 'drag' ? ' sw' : ''}">${c[2]}</span><div><b style="color:var(--sun)">${T('Your control', '你的操作')}: ${T(c[0], c[1])}</b><br>${m[1]}</div>`));
+  const b = el('button', {class: 'btn3d in', type: 'button', style: 'margin-top:auto;margin-bottom:4dvh'}, 'GO!');
+  b.addEventListener('click', () => [play1, play2, play3][level]());
+  scr.append(b);
+}
+function clear(level, raw, max, lineEn, lineZh, smallEn, smallZh, extra) {
+  const pct = clamp(Math.round(100 * raw / max), 0, 100);
+  result[level] = pct; score += Math.max(0, Math.round(raw));
+  const show = () => {
+    current = show; playing = false; scr.innerHTML = '';
+    const st = pct >= 75 ? 3 : pct >= 45 ? 2 : 1;
+    scr.append(el('div', {class: 'lvbig in', style: 'margin-top:2dvh'}, `LEVEL ${level + 1} ${T('CLEAR!', '過關！')}`));
+    scr.append(el('div', {class: 'stars'}, [0, 1, 2].map(i => `<span class="${i < st ? 'on' : ''}" style="animation-delay:${.15 + i * .18}s">★</span>`).join('')));
+    scr.append(el('div', {class: 'pct in'}, `${pct}%`));
+    scr.append(el('div', {class: 'talk in'}, `<svg class="m" viewBox="-56 -40 112 80">${pillo('happy')}</svg><div class="bubble"><b>${T(LV[level].msgEn, LV[level].msgZh)}</b><br>${T(lineEn, lineZh)}${extra ? extra() : ''}<small>${T(smallEn, smallZh)}</small></div>`));
+    const b = el('button', {class: 'btn3d in', type: 'button', style: 'margin-top:auto;margin-bottom:2dvh'}, level < 2 ? T('NEXT LEVEL ▶', '下一關 ▶') : T('MY RESULT ▶', '看結果 ▶'));
+    b.addEventListener('click', () => level < 2 ? splash(level + 1) : finalScreen());
+    scr.append(b);
   };
+  SFX.clear(); show();
 }
-function stage(vbW, vbH) {
-  const st = el('div', {class: 'stage'});
-  const s = sv('svg', {viewBox: `0 0 ${vbW} ${vbH}`});
-  st.append(s); app.append(st);
-  return {st, s};
-}
-function toSvg(svg, x, y) { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(svg.getScreenCTM().inverse()); }
-function pop(svg, x, y, text, color, size = 20) {
-  const t = sv('text', {x, y, 'text-anchor': 'middle', class: 'pop', fill: color, 'font-size': size}); t.textContent = text;
-  svg.append(t); setTimeout(() => t.remove(), 950);
-}
-function loop(update) {
-  let last = performance.now(), on = true;
-  const f = now => { if (!on) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (update(dt) === false) on = false; else requestAnimationFrame(f); };
-  requestAnimationFrame(f);
-  return () => { on = false; };
-}
-function countdown(st, go) {
-  const c = el('div', {class: 'count'}, '3'); st.append(c);
-  let n = 3;
-  const t = setInterval(() => { n--; if (n > 0) c.textContent = String(n); else if (n === 0) c.textContent = 'GO!'; else { clearInterval(t); c.remove(); go(); } }, 550);
-}
-function intro(level, mode, mission, missionZh, howIcon, how, howZh, startFn) {
-  app.innerHTML = '';
-  const c = el('div', {class: 'card fade'});
-  c.innerHTML = `<div class="k">LEVEL ${level + 1} / 3</div><h1>${LEVELS[level].name}</h1><div class="zh">${LEVELS[level].zh}</div>
-    <p style="margin-top:10px">${mission}</p><div class="zh">${missionZh}</div>
-    <div class="how"><div class="ic">${howIcon}</div><div><b>Your control: ${LABEL[mode]}</b><p style="font-size:14.5px">${how}</p><div class="zh" style="font-size:13.5px">${howZh}</div></div></div>`;
-  const b = el('button', {class: 'btn', type: 'button', style: 'margin-top:12px'}, 'Play 開始');
-  b.addEventListener('click', startFn);
-  c.append(b); app.append(c); b.focus();
-}
-function outro(level, raw, max, en, zh, extraHTML, next) {
-  const s = clamp(Math.round(100 * raw / max), 0, 100);
-  result[level] = s; total += Math.max(0, Math.round(raw));
-  app.innerHTML = '';
-  const c = el('div', {class: 'card fade'});
-  const st = s >= 75 ? '★★★' : s >= 45 ? '★★☆' : '★☆☆';
-  c.innerHTML = `<div class="k">LEVEL ${level + 1} CLEAR · ${LEVELS[level].name}</div><div class="big" style="margin-top:6px">${s}%</div><div class="stars">${st}</div>
-    <div class="badge"><div class="medal">${level + 1}</div><div><b>${LEVELS[level].msg}</b><div class="zh">${LEVELS[level].msgZh}</div></div></div>
-    <p style="margin-top:10px">${en}</p><div class="zh">${zh}</div>${extraHTML || ''}`;
-  const b = el('button', {class: 'btn', type: 'button', style: 'margin-top:12px'}, level < 2 ? 'Next level 下一關 →' : 'See my result 看結果 →');
-  b.addEventListener('click', next);
-  c.append(b); app.append(c); b.focus();
+function finalScreen() {
+  current = finalScreen; playing = false; scr.innerHTML = '';
+  const avg = Math.round(result.reduce((a, b) => a + b, 0) / 3);
+  const trophy = `<svg viewBox="0 0 120 110" style="width:110px;display:block;margin:0 auto"><path d="M30 10 H90 V40 Q90 70 60 74 Q30 70 30 40 Z" fill="${K.sun}" stroke="#E0A100" stroke-width="4"/><path d="M30 18 H14 Q12 44 34 50 M90 18 H106 Q108 44 86 50" fill="none" stroke="#E0A100" stroke-width="6" stroke-linecap="round"/><rect x="52" y="74" width="16" height="16" fill="#E0A100"/><rect x="36" y="90" width="48" height="12" rx="4" fill="#E0A100"/>${eyes('happy', 60, 36, 1)}${mouth('happy', 60, 46, 1)}</svg>`;
+  scr.append(el('div', {class: 'in', style: 'margin-top:1dvh'}, trophy));
+  scr.append(el('h1', {class: 'in', style: 'font-size:30px'}, `${avg}%`));
+  scr.append(el('div', {class: 'sub in'}, avg >= 75 ? T('Night-shift hero! Your patients slept safely.', '夜班英雄！病人一夜好眠。') : avg >= 45 ? T('Nice work, nurse!', '表現不錯，護理師！') : T('Your patients need you to practise more!', '病人還需要你多練習！')));
+  LV.forEach((L, i) => scr.append(el('div', {class: 'medal in', style: `animation-delay:${.1 + i * .1}s`}, `<div class="m">${i + 1}</div><div><b>${T(L.msgEn, L.msgZh)}</b><small>${T(L.en, L.zh)} · ${result[i]}% ${'★'.repeat(result[i] >= 75 ? 3 : result[i] >= 45 ? 2 : 1)}</small></div>`)));
+  const b = el('button', {class: 'btn3d mint in', type: 'button', style: 'margin-top:auto'}, T('PLAY AGAIN ↻', '再玩一次 ↻'));
+  b.addEventListener('click', () => location.reload());
+  scr.append(b);
+  scr.append(el('div', {class: 'fine'}, T('Game numbers are for teaching only. The danger line is the simplified rat muscle line from the talk, not a safety limit for people.', '遊戲數值僅供教學示意。危險線是報告中簡化的大鼠肌肉資料，不是人的安全標準。')));
+  SFX.clear();
 }
 
-/* ---------- Level 1: Deep Scan ---------- */
-function miniTissue(risky) {
-  const g = risky ? {fat: 57, skin: 66, bed: 72} : {fat: 42, skin: 64, bed: 72};
-  const bone = risky ? `<path d="M32 0 L78 0 L60 46 Q55 54 50 46 Z" fill="${C.bone}" stroke="${C.boneLine}" stroke-width="1.5"/>`
-    : `<ellipse cx="55" cy="0" rx="34" ry="25" fill="${C.bone}" stroke="${C.boneLine}" stroke-width="1.5"/>`;
-  return `<rect width="110" height="${g.fat}" fill="${C.muscle}"/><rect y="${g.fat}" width="110" height="${g.skin - g.fat}" fill="${C.fat}"/><rect y="${g.skin}" width="110" height="${g.bed - g.skin}" fill="${C.skin}"/><rect y="${g.bed}" width="110" height="8" fill="${C.bed}"/>${bone}`;
+/* ============ Level 1: Deep Scan ============ */
+function tissue(risky) {
+  const g = risky ? {fat: 57, skin: 66} : {fat: 42, skin: 64};
+  const bone = risky ? `<path d="M32 0 L78 0 L60 46 Q55 54 50 46 Z" fill="${K.bone}" stroke="${K.boneLine}" stroke-width="2"/>` : `<ellipse cx="55" cy="0" rx="34" ry="25" fill="${K.bone}" stroke="${K.boneLine}" stroke-width="2"/>`;
+  return `<rect width="110" height="${g.fat}" fill="${K.muscle}"/><rect y="${g.fat}" width="110" height="${g.skin - g.fat}" fill="${K.fat}"/><rect y="${g.skin}" width="110" height="${72 - g.skin}" fill="${K.skin}"/><rect y="72" width="110" height="10" fill="${K.bed}"/>${bone}`;
 }
-function level1() {
-  const mode = plan.l1;
-  intro(0, mode,
-    'Beds keep coming. Each shows the bed sensor reading and an X-ray of the body. Find the people whose tissue deforms the most inside.',
-    '病床會一直出現，每張都有床面感測器的讀數和身體的 X 光剖面。找出裡面組織變形最大的人。',
-    mode === 'tap' ? '👆' : '↔️',
-    mode === 'tap' ? 'Tap the high-risk beds. Leave the others.' : 'Swipe right: high risk, check inside. Swipe left: low risk.',
-    mode === 'tap' ? '點擊高風險的病床，其他的不要點。' : '往右滑：高風險，要檢查；往左滑：低風險。', play1);
+let cid = 0;
+function bedCard(risky, kpa) {
+  const id = 'c' + (++cid);
+  return `<rect x="0" y="0" width="300" height="112" rx="22" fill="${K.bed}" stroke="${K.bedLine}" stroke-width="4"/>
+    <rect x="10" y="12" width="52" height="40" rx="12" fill="#fff"/>${head('sleep', 36, 36, 16)}
+    <path d="M58 20 Q120 8 170 22 L170 98 Q120 106 58 98 Z" fill="#7C9BF5" stroke="#5B7BE0" stroke-width="3"/>
+    <clipPath id="${id}"><circle cx="112" cy="58" r="40"/></clipPath>
+    <circle cx="112" cy="58" r="43" fill="#fff"/>
+    <g clip-path="url(#${id})"><svg x="72" y="18" width="80" height="80" viewBox="15 0 80 80">${tissue(risky)}</svg></g>
+    <text x="112" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#5B7BE0">X-RAY</text>
+    <rect x="182" y="22" width="106" height="68" rx="12" fill="#14213A" stroke="#4A5B86" stroke-width="3"/>
+    <text x="235" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#7CF7C8" letter-spacing="1">SENSOR</text>
+    <text x="235" y="76" text-anchor="middle" font-size="30" font-weight="bold" fill="#7CF7C8" font-family="Courier New,monospace">${kpa}<tspan font-size="14"> kPa</tspan></text>`;
 }
 function play1() {
-  const mode = plan.l1, ui = frame(0, mode);
-  if (mode === 'swipe') app.append(el('div', {class: 'lanes'}, '<span>← low risk 低風險</span><span>check inside 檢查 →</span>'));
-  const {st, s} = stage(360, 520);
-  s.innerHTML = `<rect width="360" height="520" fill="#E9EDF2"/><line x1="0" y1="505" x2="360" y2="505" stroke="${C.red}" stroke-width="3" stroke-dasharray="8 6"/>`;
-  const N = 10, gap = 1.2, speed = 175;
+  playing = true; current = null; scr.innerHTML = '';
+  const mode = plan.l1, N = 10, gap = 1.25, speed = 165;
+  const ui = hud(0, `${T('Scanned', '已掃描')} <span id="n1">0</span>/${N}`);
+  const box = el('div', {class: 'scene'}); scr.append(box);
+  const s = sv('svg', {class: 'play', viewBox: '0 0 360 540'}); box.append(s);
+  s.innerHTML = `<rect width="360" height="540" fill="#2A3270"/>
+    ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="0" y="${i * 96}" width="360" height="48" fill="#2F3878"/>`).join('')}
+    <rect x="0" y="470" width="360" height="70" fill="#FF6B6B" opacity=".18"/><line x1="0" y1="470" x2="360" y2="470" stroke="#FF6B6B" stroke-width="4" stroke-dasharray="12 8"/>
+    ${mode === 'swipe' ? `<g font-size="15" font-weight="bold"><text x="12" y="505" fill="#7CF7C8">⬅ ${T('LOW', '低風險')}</text><text x="348" y="505" text-anchor="end" fill="#FFC93C">${T('HIGH', '高風險')} ➡</text></g>` : `<text x="180" y="508" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFB3B3">${T('Do not let high-risk patients pass!', '別讓高風險病人溜走！')}</text>`}`;
   const kinds = shuffle(Array.from({length: N}, (_, i) => i % 2 === 0));
   const riskyN = kinds.filter(Boolean).length, max = mode === 'tap' ? riskyN * 10 : riskyN * 10 + (N - riskyN) * 5;
-  let raw = 0, spawned = 0, t = 0, done = 0;
+  let raw = 0, spawned = 0, t = 0, done = 0, running = false;
   const beds = [];
-  ui.status('Scanned 0/' + N, '');
   const resolve = (b, dir) => {
-    if (b.state) return;
+    if (b.state || !running) return;
     const right = mode === 'tap' ? b.risky : (dir > 0) === b.risky;
-    if (right) { raw += b.risky ? 10 : 5; b.state = 'out'; b.vx = (dir || 1) * 900; pop(s, 180, b.y + 50, b.risky ? 'Deep strain! +10' : 'Low risk +5', C.green, 22); }
-    else { raw -= 5; b.state = 'wrong'; b.g.style.opacity = .45; b.g.classList.add('shake'); pop(s, 180, b.y + 50, b.risky ? 'That one was high risk! −5' : 'Not this one −5', C.red, 21); }
-    ui.score(raw);
+    const cx = b.x + 150 + b.drag, cy = b.y + 56;
+    if (right) { raw += b.risky ? 10 : 5; b.state = 'out'; b.vx = (dir || 1) * 900; SFX.good(); burst(s, cx, cy, b.risky ? K.sun : K.mint); pop(s, 180, cy, b.risky ? T('Deep strain found! +10', '找到深層變形！+10') : T('Low risk, OK! +5', '低風險，沒問題！+5'), b.risky ? '#C2410C' : K.mint, 21); }
+    else { raw -= 5; b.state = 'wrong'; b.g.style.opacity = .45; b.g.classList.add('shake'); SFX.bad(); pop(s, 180, cy, b.risky ? T('That was high risk! −5', '那是高風險！−5') : T('Not this one! −5', '不是這個！−5'), K.red, 21); }
+    ui.coin(raw);
   };
   const spawn = () => {
-    const risky = kinds[spawned++];
-    const kpa = risky ? Math.round(rnd(4, 6.4)) : Math.round(rnd(7, 9.4));
-    const g = sv('g', {style: 'cursor:pointer'});
-    g.innerHTML = `<rect x="0" y="0" width="300" height="100" rx="14" fill="#fff" stroke="#C9D2DC" stroke-width="2"/>
-      <svg x="12" y="10" width="110" height="80" viewBox="0 0 110 80">${miniTissue(risky)}</svg>
-      <text x="140" y="38" font-size="13" fill="${C.grey}" font-family="Arial">Bed sensor 床面讀數</text>
-      <text x="140" y="80" font-size="36" font-weight="bold" fill="${C.navy}" font-family="Arial">${kpa} kPa</text>`;
-    const b = {g, risky, y: -110, x: 30, vx: 0, state: null, drag: 0};
+    const risky = kinds[spawned++], kpa = risky ? Math.round(rnd(4, 6.4)) : Math.round(rnd(7, 9.4));
+    const g = sv('g', {style: 'cursor:pointer'}); g.innerHTML = bedCard(risky, kpa);
+    const b = {g, risky, y: -120, x: 30, vx: 0, state: null, drag: 0};
     s.append(g); beds.push(b);
     if (mode === 'tap') g.addEventListener('pointerdown', e => { e.preventDefault(); resolve(b, 1); });
     else {
@@ -196,79 +321,80 @@ function play1() {
       g.addEventListener('pointerup', up); g.addEventListener('pointercancel', () => { sx = null; b.drag = 0; });
     }
   };
-  countdown(st, () => loop(dt => {
+  countdown(box, () => { running = true; loop(dt => {
     t += dt;
     if (spawned < N && t >= spawned * gap) spawn();
     for (const b of beds) {
       if (b.gone) continue;
-      if (b.state === 'out') { b.x += b.vx * dt; b.g.style.opacity = Math.max(0, 1 - Math.abs(b.x - 30) / 300); }
-      else b.y += speed * dt;
-      b.g.setAttribute('transform', `translate(${b.x + b.drag},${b.y})`);
-      if (b.state !== 'out' && b.y > 405 && !b.passed) {
+      if (b.state === 'out') { b.x += b.vx * dt; b.g.style.opacity = Math.max(0, 1 - Math.abs(b.x - 30) / 300); } else b.y += speed * dt;
+      b.g.setAttribute('transform', `translate(${b.x + b.drag},${b.y}) rotate(${b.drag / 12},150,56)`);
+      if (b.state !== 'out' && b.y > 360 && !b.passed) {
         b.passed = true;
         if (!b.state) {
-          if (mode === 'tap' && b.risky) { raw -= 5; pop(s, 180, 470, 'Missed a deep risk! −5', C.red, 20); }
-          if (mode === 'swipe') { raw -= 5; pop(s, 180, 470, 'Too slow! −5', C.red, 20); }
-          b.state = 'passed'; ui.score(raw);
+          if (mode === 'tap' && b.risky) { raw -= 5; SFX.bad(); pop(s, 180, 450, T('A deep risk got away! −5', '高風險病人溜走了！−5'), K.red, 19); }
+          if (mode === 'swipe') { raw -= 5; SFX.bad(); pop(s, 180, 450, T('Too slow! −5', '太慢了！−5'), K.red, 19); }
+          b.state = 'passed'; ui.coin(raw);
         }
       }
-      if (b.y > 540 || Math.abs(b.x - 30) > 320) { b.gone = true; b.g.remove(); done++; ui.status('Scanned ' + done + '/' + N, ''); }
+      if (b.y > 560 || Math.abs(b.x - 30) > 330) { b.gone = true; b.g.remove(); done++; document.getElementById('n1').textContent = done; }
     }
-    ui.time(1 - t / (N * gap + 3.2));
+    ui.time(1 - t / (N * gap + 3.4));
     if (done >= N) {
-      setTimeout(() => outro(0, raw, max,
-        'The bed sensor only sees the surface. A sharp bone with thin tissue concentrates the load, so the tissue inside deforms much more, even when the reading is lower. Damage can start deep, near the bone.',
-        '床面感測器只看得到表面。骨頭尖、組織薄的人，負荷會集中，裡面的組織變形大很多，即使讀數比較低也一樣。損傷可能從靠近骨頭的深層開始。',
-        `<div class="badge"><svg viewBox="0 0 110 80" width="88">${miniTissue(true)}<ellipse cx="55" cy="56" rx="26" ry="9" fill="#E0201B" opacity=".55"/></svg><div class="zh">Sharp bone + thin tissue = high risk<br>尖骨頭＋薄組織＝高風險</div></div>`, level2), 400);
+      running = false;
+      setTimeout(() => clear(0, raw, max,
+        'The sensor only sees the surface. A sharp bone with thin tissue concentrates the load, so the tissue inside deforms much more, even when the reading is lower. Damage can start deep, near the bone.',
+        '感測器只看得到表面。骨頭尖、組織薄的人負荷會集中，裡面的組織變形大很多，即使讀數比較低也一樣。損傷可能從靠近骨頭的深層開始。',
+        'Sharp bone + thin tissue = high risk.', '尖骨頭＋薄組織＝高風險。'), 450);
       return false;
     }
-  }));
+  }); });
 }
 
-/* ---------- Level 2: Night Shift ---------- */
+/* ============ Level 2: Night Shift ============ */
 const cross = P => P >= 32 ? 1 : P <= 9 ? Infinity : 1 + (32 - P) / 23; // same simplified rat line as slide 20
-function level2() {
-  const mode = plan.l2;
-  intro(1, mode,
-    'You are the night nurse for four patients with different loads. Turn each patient just before their muscle crosses the danger line from the rat study (slide 20). Turns are limited, so do not turn too early!',
-    '你是夜班護理師，要照顧四位負荷不同的病人。在每個人的肌肉越過大鼠研究的危險線（第 20 頁）之前幫他翻身。翻身次數有限，太早翻會浪費！',
-    mode === 'tap' ? '👆' : '✋',
-    mode === 'tap' ? 'Tap a patient to turn them.' : 'Press and hold a patient until the ring is full to turn them.',
-    mode === 'tap' ? '點一下病人就能翻身。' : '按住病人直到圓圈填滿，才能翻身。', play2);
-}
+const BLANKET = ['#7C9BF5', '#F59AC0', '#7EDCB5', '#FFB86B'];
 function play2() {
-  const mode = plan.l2, ui = frame(1, mode);
-  const {st, s} = stage(360, 470);
-  s.innerHTML = `<rect width="360" height="470" fill="#E9EDF2"/>`;
-  const NIGHT = 5, SPEED = 5 / 22; // 5 game hours in 22 seconds
+  playing = true; current = null; scr.innerHTML = '';
+  const mode = plan.l2, NIGHT = 5, SPEED = 5 / 22;
+  const ui = hud(1, '');
+  const box = el('div', {class: 'scene'}); scr.append(box);
+  const s = sv('svg', {class: 'play', viewBox: '0 0 360 500'}); box.append(s);
+  s.innerHTML = `<rect width="360" height="500" fill="#2A3270"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<line x1="${i * 52}" y1="0" x2="${i * 52}" y2="500" stroke="#323C80" stroke-width="2"/>`).join('')}`;
   let running = false, raw = 0, night = 0, dmgTick = 0;
   const pts = shuffle(plan.loads).map((P, i) => {
-    const x = 8 + (i % 2) * 176, y = 8 + Math.floor(i / 2) * 230, tc = cross(P), off = rnd(0, .4);
+    const x = 10 + (i % 2) * 176, y = 12 + Math.floor(i / 2) * 242, tc = cross(P), off = rnd(0, .4);
     const g = sv('g', {transform: `translate(${x},${y})`, style: 'cursor:pointer'});
-    g.innerHTML = `<rect width="168" height="222" rx="14" fill="#fff" stroke="#C9D2DC" stroke-width="2"/>
-      <text x="84" y="34" text-anchor="middle" font-size="26" font-weight="bold" fill="${C.brown}" font-family="Arial">${P} kPa</text>
-      <rect x="34" y="48" width="100" height="128" rx="12" fill="${C.bed}"/>
-      <g class="body" transform="translate(84,112)"><circle cx="0" cy="-42" r="13" fill="${C.skin}" stroke="#B98A68"/><rect class="torso" x="-24" y="-26" width="48" height="74" rx="20" fill="${C.skin}" stroke="#B98A68"/><circle class="spot" cx="0" cy="34" r="9" fill="#E0201B" opacity="0"/></g>
-      <text class="lt" x="84" y="200" text-anchor="middle" font-size="17" font-weight="bold" fill="${C.navy}" font-family="Arial"></text>
-      <text x="84" y="216" text-anchor="middle" font-size="10.5" fill="${C.grey}" font-family="Arial">time on load 受壓時間</text>
-      <circle class="ring" cx="84" cy="112" r="56" fill="none" stroke="${C.brown}" stroke-width="7" stroke-dasharray="0 400" transform="rotate(-90 84 112)"/>`;
+    g.innerHTML = `<rect class="glow" x="-6" y="-6" width="176" height="236" rx="26" fill="${K.red}" opacity="0"/>
+      <rect x="0" y="0" width="164" height="224" rx="22" fill="${K.bed}" stroke="${K.bedLine}" stroke-width="4"/>
+      <rect x="44" y="10" width="76" height="34" rx="12" fill="#fff"/>
+      <g class="face">${head('sleep', 82, 30, 17)}</g>
+      <path class="blk" d="M18 50 Q82 40 146 50 L146 178 Q82 188 18 178 Z" fill="${BLANKET[i]}" stroke="rgba(0,0,0,.15)" stroke-width="3"/>
+      <ellipse class="bump" cx="82" cy="120" rx="40" ry="52" fill="rgba(255,255,255,.18)"/>
+      <rect x="40" y="84" width="84" height="40" rx="10" fill="#14213A"/><text x="82" y="112" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFC93C" font-family="Courier New,monospace">${P}<tspan font-size="11">kPa</tspan></text>
+      <text class="lt" x="82" y="208" text-anchor="middle" font-size="22" font-weight="bold" fill="${K.ink}">0:00</text>
+      <text x="82" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="rgba(0,0,0,.45)">${T('time on load ↓', '受壓時間 ↓')}</text>
+      <circle class="ring" cx="82" cy="112" r="70" fill="none" stroke="${K.sun}" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 500" transform="rotate(-90 82 112)"/>`;
     s.append(g);
-    return {P, tc, lt: off, g, x, y, side: 1, hold: 0, holding: false, need: Math.floor((NIGHT + off) / tc)};
+    return {P, tc, lt: off, g, x, y, side: 1, hold: 0, holding: false, alarmed: false, happy: 0, need: Math.floor((NIGHT + off) / tc)};
   });
   const needAll = pts.reduce((a, p) => a + p.need, 0);
-  let tokens = needAll + 3;
-  const max = needAll * 20;
+  let tokens = needAll + 3; const max = needAll * 20;
+  const pillowIcon = `<svg viewBox="-56 -40 112 80" width="30" height="22">${pillo('happy')}</svg>`;
   const clock = h => { const m = 22 * 60 + Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
-  const ring = (p, f) => p.g.querySelector('.ring').setAttribute('stroke-dasharray', `${f * 352} 400`);
+  const hudR = () => ui.right(`🌙 ${clock(night)} &nbsp; ${pillowIcon}×${tokens}`);
+  const ring = (p, f) => p.g.querySelector('.ring').setAttribute('stroke-dasharray', `${f * 440} 500`);
   const turn = p => {
-    if (tokens <= 0) { p.g.classList.remove('shake'); void p.g.getBBox(); p.g.classList.add('shake'); pop(s, p.x + 84, p.y + 112, 'No turns left!', C.red, 18); return; }
+    if (tokens <= 0) { p.g.classList.remove('shake'); void p.g.getBBox(); p.g.classList.add('shake'); SFX.bad(); pop(s, p.x + 82, p.y + 112, T('No pillows left!', '枕頭用完了！'), K.red, 18); return; }
     tokens--;
-    if (p.lt > p.tc) pop(s, p.x + 84, p.y + 100, 'Too late! +0', C.red, 20);
-    else if (p.lt / p.tc >= .75) { raw += 20; pop(s, p.x + 84, p.y + 100, 'Perfect! +20', C.green, 22); }
-    else { raw += 5; pop(s, p.x + 84, p.y + 100, 'Too early +5', C.brown, 20); }
-    p.lt = 0; p.side = -p.side;
-    p.g.querySelector('.body').setAttribute('transform', `translate(84,112) scale(${p.side},1)`);
-    ui.score(raw);
+    const cx = p.x + 82, cy = p.y + 96;
+    if (p.lt > p.tc) { SFX.turn(); pop(s, cx, cy, T('Too late! +0', '太晚了！+0'), K.red, 21); }
+    else if (p.lt / p.tc >= .75) { raw += 20; SFX.good(); burst(s, cx, cy, K.sun, 14); pop(s, cx, cy, T('PERFECT! +20', '完美！+20'), '#C2410C', 24); }
+    else { raw += 5; SFX.turn(); pop(s, cx, cy, T('Too early +5', '太早了 +5'), '#5B7BE0', 20); }
+    p.lt = 0; p.side = -p.side; p.alarmed = false; p.happy = .8;
+    p.g.querySelector('.bump').setAttribute('cx', p.side > 0 ? 82 : 82);
+    p.g.querySelector('.bump').setAttribute('rx', p.side > 0 ? 40 : 30);
+    p.g.querySelector('.blk').setAttribute('transform', p.side > 0 ? '' : 'translate(164,0) scale(-1,1)');
+    ui.coin(raw); hudR();
   };
   pts.forEach(p => {
     if (mode === 'tap') p.g.addEventListener('pointerdown', e => { e.preventDefault(); if (running) turn(p); });
@@ -279,155 +405,129 @@ function play2() {
     }
     p.g.addEventListener('contextmenu', e => e.preventDefault());
   });
-  const draw = () => pts.forEach(p => {
-    p.g.querySelector('.lt').textContent = hm(p.lt);
-    const over = p.lt > p.tc;
-    p.g.querySelector('.spot').setAttribute('opacity', over ? .5 + .4 * Math.sin(night * 40) : 0);
-    p.g.querySelector('.torso').setAttribute('fill', over ? '#E9A08F' : C.skin);
+  let lastMood = [];
+  const draw = () => pts.forEach((p, i) => {
+    p.g.querySelector('.lt').textContent = clk(p.lt);
+    const over = p.lt > p.tc, mood = p.happy > 0 ? 'happy' : over ? 'pain' : 'sleep';
+    if (lastMood[i] !== mood) { p.g.querySelector('.face').innerHTML = head(mood, 82, 30, 17); lastMood[i] = mood; }
+    p.g.querySelector('.glow').setAttribute('opacity', over ? .45 + .35 * Math.sin(night * 45) : 0);
   });
-  draw(); ui.status('🌙 ' + clock(0), 'Turns left 剩餘翻身: ' + tokens);
-  countdown(st, () => { running = true; loop(dt => {
+  draw(); hudR();
+  countdown(box, () => { running = true; loop(dt => {
     const dh = dt * SPEED; night += dh; dmgTick += dh;
     pts.forEach(p => {
-      p.lt += dh;
+      p.lt += dh; if (p.happy > 0) p.happy -= dt;
+      if (p.lt > p.tc && !p.alarmed) { p.alarmed = true; SFX.alarm(); }
       if (p.holding) { p.hold += dt; ring(p, Math.min(1, p.hold / .6)); if (p.hold >= .6) { p.holding = false; p.hold = 0; ring(p, 0); turn(p); } }
     });
-    if (dmgTick >= .1) { dmgTick = 0; pts.forEach(p => { if (p.lt > p.tc) { raw -= 3; pop(s, p.x + 84, p.y + 150, 'tissue damage −3', C.red, 14); } }); ui.score(raw); }
-    draw(); ui.time(1 - night / NIGHT); ui.status('🌙 ' + clock(night), 'Turns left 剩餘翻身: ' + tokens);
+    if (dmgTick >= .1) { dmgTick = 0; pts.forEach(p => { if (p.lt > p.tc) { raw -= 3; pop(s, p.x + 82, p.y + 170, T('ouch −3', '好痛 −3'), K.red, 15); } }); ui.coin(raw); }
+    draw(); ui.time(1 - night / NIGHT); hudR();
     if (night >= NIGHT) {
       running = false;
-      const X = h => 34 + h * 62, Y = k => 150 - k * 3.4;
-      const chart = `<svg viewBox="0 0 300 172" style="margin-top:10px;background:#F4F5F7;border-radius:10px">
-        ${[0, 1, 2, 3, 4].map(h => `<text x="${X(h)}" y="166" text-anchor="middle" font-size="10" fill="${C.grey}">${h} h</text>`).join('')}
-        ${[0, 10, 20, 30, 40].map(k => `<line x1="34" y1="${Y(k)}" x2="${X(4.2)}" y2="${Y(k)}" stroke="#DDE1E8"/><text x="28" y="${Y(k) + 3}" text-anchor="end" font-size="10" fill="${C.grey}">${k}</text>`).join('')}
-        ${pts.map(p => `<line x1="34" y1="${Y(p.P)}" x2="${X(p.tc)}" y2="${Y(p.P)}" stroke="${C.navy}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(p.tc)}" cy="${Y(p.P)}" r="4.5" fill="${C.red}"/>`).join('')}
-        <polyline points="${X(.25)},${Y(32)} ${X(1)},${Y(32)} ${X(2)},${Y(9)} ${X(4.2)},${Y(9)}" fill="none" stroke="${C.red}" stroke-width="3.5"/>
-        <text x="${X(2.2)}" y="${Y(9) - 6}" font-size="10" font-weight="bold" fill="${C.red}">danger line (rat muscle)</text><text x="6" y="12" font-size="10" fill="${C.grey}">kPa</text></svg>`;
-      const rows = pts.slice().sort((a, b) => b.P - a.P).map(p => `<tr><td style="padding:2px 10px 2px 0"><b>${p.P} kPa</b></td><td>crosses at ${hm(p.tc)}</td></tr>`).join('');
-      setTimeout(() => outro(1, raw, max,
-        'Bigger loads cross the line sooner. A smaller load gives more time, but not unlimited time: in rat muscle, about 9 kPa was enough after 2 hours. Rat data only, not a safety limit for people.',
-        '負荷越大，越快越過危險線。負荷小只是時間多一點，不是可以一直壓著：大鼠肌肉在 2 小時以上，大約 9 kPa 就夠了。這是大鼠資料，不是人的安全標準。',
-        chart + `<table style="font-size:14px;margin-top:6px">${rows}</table>`, level3), 300);
+      const chart = () => {
+        const X = h => 30 + h * 60, Y = k => 128 - k * 2.9;
+        return `<svg viewBox="0 0 290 150" style="display:block;width:100%;margin-top:8px;background:#F3F5FF;border-radius:12px">
+          ${[0, 1, 2, 3, 4].map(h => `<text x="${X(h)}" y="144" text-anchor="middle" font-size="10" fill="#6B6F8E">${h}h</text>`).join('')}
+          ${[0, 10, 20, 30, 40].map(k => `<line x1="30" y1="${Y(k)}" x2="${X(4.3)}" y2="${Y(k)}" stroke="#E0E4F2"/><text x="24" y="${Y(k) + 3}" text-anchor="end" font-size="10" fill="#6B6F8E">${k}</text>`).join('')}
+          ${pts.map(p => `<line x1="30" y1="${Y(p.P)}" x2="${X(p.tc)}" y2="${Y(p.P)}" stroke="#5B7BE0" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(p.tc)}" cy="${Y(p.P)}" r="4.5" fill="${K.red}"/>`).join('')}
+          <polyline points="${X(.25)},${Y(32)} ${X(1)},${Y(32)} ${X(2)},${Y(9)} ${X(4.3)},${Y(9)}" fill="none" stroke="${K.red}" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="${X(2.15)}" y="${Y(9) + 13}" font-size="9.5" font-weight="bold" fill="${K.red}">${T('danger line (rat muscle)', '危險線（大鼠肌肉）')}</text><text x="4" y="10" font-size="9.5" fill="#6B6F8E">kPa</text></svg><div style="font-size:13px;margin-top:6px;color:#232645">${pts.slice().sort((a, b) => b.P - a.P).map(p => `<b>${p.P} kPa</b> → ${clk(p.tc)}`).join(' · ')}</div>`;
+      };
+      setTimeout(() => clear(1, raw, max,
+        'Bigger loads cross the line sooner. A smaller load gives more time, but not unlimited time: in rat muscle, about 9 kPa was enough after 2 hours.',
+        '負荷越大，越快越過危險線。負荷小只是時間多一點，不是可以一直壓著：大鼠肌肉在 2 小時以上，大約 9 kPa 就夠了。',
+        'Rat data only, not a safety limit for people.', '這是大鼠資料，不是人的安全標準。', chart), 350);
       return false;
     }
   }); });
 }
 
-/* ---------- Level 3: Turn Table ---------- */
-const A = 95, B = 60, BEDY = 300;
-const SITE = {sacrum: {x: 0, y: 57, name: 'sacrum 薦骨'}, rhip: {x: -93, y: 4, name: 'right hip (R) 右髖'}, lhip: {x: 93, y: 4, name: 'left hip (L) 左髖'}};
+/* ============ Level 3: Turn Table ============ */
+const A = 92, B = 60, BEDY = 300;
+const SITE = {sacrum: {x: 0, y: 56, en: 'sacrum', zh: '薦骨'}, rhip: {x: -90, y: 6, en: 'right hip', zh: '右髖'}, lhip: {x: 90, y: 6, en: 'left hip', zh: '左髖'}};
 const contact = th => Math.abs(th) < 8 ? 'sacrum' : th >= 75 ? 'rhip' : th <= -75 ? 'lhip' : null;
-function bodySVG(sores = []) {
-  return `<ellipse cx="0" cy="0" rx="${A}" ry="${B}" fill="${C.skin}" stroke="#B98A68" stroke-width="3"/>
-    <ellipse cx="0" cy="0" rx="${A - 14}" ry="${B - 12}" fill="${C.muscle}" opacity=".55"/>
-    <path d="M-15 22 L15 22 L5 46 Q0 52 -5 46 Z" fill="${C.bone}" stroke="${C.boneLine}" stroke-width="2"/>
-    <circle cx="-70" cy="4" r="14" fill="${C.bone}" stroke="${C.boneLine}" stroke-width="2"/><circle cx="70" cy="4" r="14" fill="${C.bone}" stroke="${C.boneLine}" stroke-width="2"/>
-    <text x="-70" y="9" text-anchor="middle" font-size="14" font-weight="bold" fill="${C.navy}" font-family="Arial">R</text><text x="70" y="9" text-anchor="middle" font-size="14" font-weight="bold" fill="${C.navy}" font-family="Arial">L</text>
-    ${sores.map(k => `<circle class="pulse" cx="${SITE[k].x}" cy="${SITE[k].y}" r="15" fill="#E0201B"/>`).join('')}`;
+function patientRoll(sores = [], mood = 'ok') {
+  return `<ellipse cx="0" cy="0" rx="${A}" ry="${B}" fill="${K.skin}" stroke="${K.skinLine}" stroke-width="4"/>
+    <ellipse cx="0" cy="6" rx="${A - 16}" ry="${B - 16}" fill="${K.muscle}" opacity=".35"/>
+    <path d="M-14 26 L14 26 L5 46 Q0 52 -5 46 Z" fill="${K.bone}" stroke="${K.boneLine}" stroke-width="2.5"/>
+    <circle cx="-66" cy="8" r="14" fill="${K.bone}" stroke="${K.boneLine}" stroke-width="2.5"/><circle cx="66" cy="8" r="14" fill="${K.bone}" stroke="${K.boneLine}" stroke-width="2.5"/>
+    <text x="-66" y="13" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B7BE0">R</text><text x="66" y="13" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B7BE0">L</text>
+    <circle cx="-30" cy="-22" r="7" fill="#FFB3B3" opacity=".7"/><circle cx="30" cy="-22" r="7" fill="#FFB3B3" opacity=".7"/>
+    ${eyes(mood, 0, -32, 1.3)}${mouth(mood, 0, -20, 1.2)}
+    ${sores.map(k => `<g class="throb"><path d="M${SITE[k].x} ${SITE[k].y - 16} l5 10 l11 1 l-8 7 l3 11 l-11 -6 l-11 6 l3 -11 l-8 -7 l11 -1 z" fill="${K.red}" stroke="#fff" stroke-width="2"/></g>`).join('')}`;
 }
 const place = th => { const r = th * Math.PI / 180, h = Math.sqrt(A * A * Math.sin(r) ** 2 + B * B * Math.cos(r) ** 2); return `translate(180,${BEDY - h}) rotate(${-th})`; };
-function level3() {
-  const mode = plan.l3;
-  intro(2, mode,
-    'Each patient has a sore in a different place. Turn the patient so the sore gets a rest, and pick the position that is best for this person. You have 6 seconds per patient.',
-    '每位病人的傷口位置都不一樣。把病人轉到讓傷口休息的姿勢，並選出最適合這個人的角度。每位病人有 6 秒。',
-    mode === 'tap' ? '👆' : '🔄',
-    mode === 'tap' ? 'Tap one of the five positions below the patient.' : 'Drag left or right on the patient to roll them, then let go.',
-    mode === 'tap' ? '點選病人下方五個姿勢中的一個。' : '在病人身上左右拖曳來翻轉，放開就確定。', play3);
-}
 function play3() {
-  const mode = plan.l3, ui = frame(2, mode);
-  const {st, s} = stage(360, 360);
-  s.innerHTML = `<rect width="360" height="360" fill="#E9EDF2"/><rect x="20" y="${BEDY}" width="320" height="34" rx="8" fill="${C.bed}"/>
-    <text x="180" y="352" text-anchor="middle" font-size="11" fill="${C.grey}" font-family="Arial">View from the feet 從腳的方向看</text>
-    <text class="lab" x="180" y="34" text-anchor="middle" font-size="19" font-weight="bold" fill="${C.red}" font-family="Arial"></text>`;
+  playing = true; current = null; scr.innerHTML = '';
+  const mode = plan.l3, ui = hud(2, '');
+  const box = el('div', {class: 'scene'}); scr.append(box);
+  const s = sv('svg', {class: 'play', viewBox: '0 0 360 380'}); box.append(s);
+  s.innerHTML = `<rect width="360" height="380" fill="#2A3270"/><circle cx="326" cy="96" r="16" fill="#FFF3C4" opacity=".85"/>
+    <rect x="16" y="${BEDY}" width="328" height="40" rx="14" fill="${K.bed}" stroke="${K.bedLine}" stroke-width="4"/>
+    <text x="180" y="366" text-anchor="middle" font-size="12" fill="#AEB7E6">${T('View from the feet', '從腳的方向看')}</text>
+    <g class="tag"><rect x="40" y="16" width="280" height="38" rx="19" fill="#fff"/><text class="lab" x="180" y="41" text-anchor="middle" font-size="17" font-weight="bold" fill="${K.red}"></text></g>
+    ${mode === 'drag' ? `<text x="34" y="200" font-size="34" fill="#fff" opacity=".5">⟲</text><text x="326" y="200" text-anchor="end" font-size="34" fill="#fff" opacity=".5">⟳</text>` : ''}`;
+  const glow = sv('ellipse', {cx: 180, cy: BEDY + 3, rx: 36, ry: 9, fill: K.red, opacity: 0}); s.append(glow);
   const body = sv('g'); s.append(body);
-  const glow = sv('ellipse', {cx: 180, cy: BEDY + 2, rx: 34, ry: 8, fill: '#E0201B', opacity: 0}); s.append(glow);
-  const ANG = [90, 30, 0, -30, -90], NAMES = ['R 90°', 'R 30°', 'Back 0°', 'L 30°', 'L 90°'];
+  const ANG = [90, 30, 0, -30, -90], NAMES = () => ['R 90°', 'R 30°', T('Back', '仰躺'), 'L 30°', 'L 90°'];
   const ROUNDS = [...shuffle([['sacrum'], ['rhip'], ['lhip']]), pick([['sacrum', 'rhip'], ['sacrum', 'lhip']])];
-  let r = -1, th = 0, startTh = 0, left = 6, raw = 0, locked = true, dragX = null;
+  let r = -1, th = 0, startTh = 0, left = 6, raw = 0, locked = true, dragX = null, mood = 'pain';
   const lab = s.querySelector('.lab');
-  const show = () => { body.setAttribute('transform', place(th)); glow.setAttribute('opacity', contact(Math.round(th)) ? .5 : 0); };
+  const show = () => { body.setAttribute('transform', place(th)); glow.setAttribute('opacity', contact(Math.round(th)) ? .55 : 0); };
+  const paint = () => { body.innerHTML = patientRoll(ROUNDS[r] || [], mood); };
   if (mode === 'tap') {
     const btns = el('div', {class: 'pos'});
-    ANG.forEach((a, i) => { const b = el('button', {type: 'button', 'aria-label': NAMES[i]}, `<svg viewBox="-110 -80 220 160"><g transform="rotate(${-a})">${bodySVG()}</g></svg>${NAMES[i]}`); b.addEventListener('click', () => choose(a)); btns.append(b); });
-    app.append(btns);
+    ANG.forEach((a, i) => { const b = el('button', {type: 'button', 'aria-label': NAMES()[i]}, `<svg viewBox="-104 -74 208 148"><g transform="rotate(${-a})">${patientRoll([], 'ok')}</g></svg>${NAMES()[i]}`); b.addEventListener('click', () => choose(a)); btns.append(b); });
+    scr.append(btns);
   }
   function next() {
     r++;
     if (r >= ROUNDS.length) { finish(); return; }
     const sores = ROUNDS[r];
     th = startTh = sores.includes('rhip') ? 90 : sores.includes('lhip') ? -90 : 0;
-    body.innerHTML = bodySVG(sores); show();
-    lab.textContent = 'Sore: ' + sores.map(k => SITE[k].name).join(' + ');
-    left = 6; locked = false; ui.status('Patient ' + (r + 1) + '/' + ROUNDS.length, '');
+    mood = 'pain'; paint(); show();
+    lab.textContent = T('Sore: ', '傷口：') + sores.map(k => T(SITE[k].en, SITE[k].zh)).join(' + ');
+    left = 6; locked = false; ui.right(`${T('Patient', '病人')} ${r + 1}/${ROUNDS.length}`);
   }
   function choose(a) {
     if (locked) return; locked = true;
     const sores = ROUNDS[r], c = contact(a);
     animateTo(a, () => {
-      let gain, msg, col, size = 19;
-      if (c && sores.includes(c)) { gain = -10; msg = 'Still on the sore! −10'; col = C.red; }
-      else if (!c) { gain = 20 + Math.round(10 * left / 6); msg = 'Perfect! Both bones rest +' + gain; col = C.green; }
-      else { gain = 8; msg = 'Sore rests, but the ' + (c === 'sacrum' ? 'sacrum' : 'hip bone') + ' takes the load +8'; col = C.brown; size = 14; }
-      raw += gain; ui.score(raw); pop(s, 180, 80, msg, col, size);
-      setTimeout(next, 1000);
+      if (c && sores.includes(c)) { raw -= 10; mood = 'pain'; SFX.bad(); s.classList.remove('shake'); void s.getBBox(); s.classList.add('shake'); pop(s, 180, 90, T('OUCH! Still on the sore −10', '好痛！還壓在傷口上 −10'), K.red, 18); }
+      else if (!c) { const g = 20 + Math.round(10 * left / 6); raw += g; mood = 'happy'; SFX.good(); burst(s, 180, 170, K.sun, 16); pop(s, 180, 90, T(`PERFECT! Both bones rest +${g}`, `完美！兩塊骨頭都休息 +${g}`), '#C2410C', 19); }
+      else { raw += 8; mood = 'ok'; SFX.turn(); pop(s, 180, 90, c === 'sacrum' ? T('Sore rests, but the sacrum takes it +8', '傷口休息了，但薦骨受壓 +8') : T('Sore rests, but a hip bone takes it +8', '傷口休息了，但髖骨受壓 +8'), '#5B7BE0', 15); }
+      paint(); show(); ui.coin(raw);
+      setTimeout(next, 1050);
     });
   }
-  function animateTo(a, cb) { const from = th, t0 = performance.now(); loop(() => { const f = Math.min(1, (performance.now() - t0) / 280); th = from + (a - from) * (1 - (1 - f) ** 3); show(); if (f >= 1) { cb(); return false; } }); }
+  function animateTo(a, cb) { const from = th, t0 = performance.now(); SFX.turn(); loop(() => { const f = Math.min(1, (performance.now() - t0) / 300); th = from + (a - from) * (1 - (1 - f) ** 3); show(); if (f >= 1) { cb(); return false; } }); }
   function finish() {
-    setTimeout(() => outro(2, raw, ROUNDS.length * 30,
-      'On the back, the sacrum takes the load. At 90°, the hip bone takes it. A 30° tilt tries to rest both. The best position depends on where this person is already hurt. The guideline suggests 30°, but the evidence is very uncertain, and no single schedule fits everyone.',
-      '仰躺時薦骨受力，側躺 90 度換成髖骨受力，側傾 30 度是想讓兩邊都休息。最好的姿勢要看這個人哪裡已經受傷。國際指引建議 30 度，但證據非常不確定，也沒有一套固定的時間表適合每個人。', '', end), 200);
+    setTimeout(() => clear(2, raw, ROUNDS.length * 30,
+      'On the back, the sacrum takes the load. At 90°, a hip bone takes it. A 30° tilt tries to rest both. The best position depends on where this person is already hurt.',
+      '仰躺時薦骨受力，側躺 90 度換成髖骨受力，側傾 30 度是想讓兩邊都休息。最好的姿勢要看這個人哪裡已經受傷。',
+      'The guideline suggests 30°, but the evidence is very uncertain, and no single schedule fits everyone.', '國際指引建議 30 度，但證據非常不確定，也沒有一套時間表適合每個人。'), 250);
   }
   if (mode === 'drag') {
     s.addEventListener('pointerdown', e => { if (locked) return; e.preventDefault(); s.setPointerCapture(e.pointerId); dragX = toSvg(s, e.clientX, e.clientY).x; startTh = th; });
     s.addEventListener('pointermove', e => { if (dragX == null || locked) return; th = clamp(startTh - (toSvg(s, e.clientX, e.clientY).x - dragX) * .7, -90, 90); show(); });
-    const up = () => {
+    s.addEventListener('pointerup', () => {
       if (dragX == null || locked) { dragX = null; return; }
       dragX = null;
       const a = ANG.reduce((b, x) => Math.abs(x - th) < Math.abs(b - th) ? x : b, 90);
       if (a === startTh) { th = startTh; show(); return; }
       choose(a);
-    };
-    s.addEventListener('pointerup', up); s.addEventListener('pointercancel', () => { dragX = null; th = startTh; show(); });
+    });
+    s.addEventListener('pointercancel', () => { dragX = null; th = startTh; show(); });
   }
-  countdown(st, () => { next(); loop(dt => {
+  countdown(box, () => { next(); loop(dt => {
     if (r >= ROUNDS.length) return false;
-    if (!locked) { left -= dt; if (left <= 0) { locked = true; dragX = null; pop(s, 180, 80, 'Too slow! +0', C.red, 20); setTimeout(next, 900); } }
+    if (!locked) { left -= dt; if (left <= 0) { locked = true; dragX = null; SFX.bad(); pop(s, 180, 90, T('Too slow! +0', '太慢了！+0'), K.red, 20); setTimeout(next, 900); } }
     ui.time(Math.max(0, left) / 6);
   }); });
 }
 
-/* ---------- start and end ---------- */
-function start() {
-  app.innerHTML = '';
-  const c = el('div', {class: 'card fade'});
-  c.innerHTML = `<div class="k">PRESSURE INJURIES · FINAL CHALLENGE</div>
-    <h1>Keep Calm and Turn Over</h1><div class="zh">保持冷靜，記得翻身</div>
-    <svg viewBox="-120 -70 240 150" style="display:block;max-width:220px;margin:8px auto 0"><rect x="-115" y="40" width="230" height="22" rx="6" fill="${C.bed}"/><g transform="translate(0,-20)">${bodySVG()}</g></svg>
-    <p style="margin-top:8px">3 fast levels, about 90 seconds. Use what you learned in the talk to save your patients!</p>
-    <div class="zh">3 個快節奏關卡，大約 90 秒。用今天學到的觀念救你的病人！</div>
-    <div class="how"><div class="ic">🎲</div><div><b>Your controls are random.</b><div class="zh">每個人的操作方式都是隨機的，旁邊同學玩的可能和你不一樣！</div></div></div>`;
-  const b = el('button', {class: 'btn', type: 'button', style: 'margin-top:12px'}, 'Start 開始');
-  b.addEventListener('click', level1);
-  c.append(b); app.append(c);
-  app.append(el('div', {class: 'note', style: 'text-align:center'}, 'Works on phones and laptops. No login, no data collected. 手機、筆電都能玩，不需登入，不收集資料。'));
-}
-function end() {
-  app.innerHTML = '';
-  const avg = Math.round(result.reduce((a, b) => a + b, 0) / 3);
-  const c = el('div', {class: 'card fade'});
-  c.innerHTML = `<div class="k" style="text-align:center">YOUR RESULT 你的成績</div><div class="big" style="margin-top:6px">${avg}%</div>
-    <div class="zh" style="text-align:center">${avg >= 75 ? 'Excellent nurse! 超強護理師！' : avg >= 45 ? 'Good job! 表現不錯！' : 'Keep practising! 再接再厲！'}</div>
-    <h2 style="margin-top:12px">Take-home messages</h2><div class="zh">今天的三個重點</div>`;
-  LEVELS.forEach((L, i) => c.append(el('div', {class: 'badge'}, `<div class="medal">${i + 1}</div><div><b>${L.msg}</b><div class="zh">${L.msgZh}</div><div style="color:${C.brown};font-weight:bold">${result[i]}% ${result[i] >= 75 ? '★★★' : result[i] >= 45 ? '★★☆' : '★☆☆'}</div></div>`)));
-  c.append(el('div', {class: 'note', style: 'margin-top:10px'}, 'Your controls: ' + [plan.l1, plan.l2, plan.l3].map(m => LABEL[m]).join(' · ') + '. Game numbers are for teaching only. The danger line is the simplified rat muscle line from the talk, not a safety limit for people. 遊戲數值僅供教學示意；危險線是報告中簡化的大鼠肌肉資料，不是人的安全標準。'));
-  const b = el('button', {class: 'btn sec', type: 'button', style: 'margin-top:12px'}, 'Play again 再玩一次');
-  b.addEventListener('click', () => location.reload());
-  c.append(b); app.append(c);
-}
-start();
+paintLang();
+startScreen();
 </script>
 </body>
 </html>
