@@ -1,406 +1,305 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#5b8cff">
-<title>Turn Over Puzzle 翻身解謎</title>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>Mochi's Night 麻糬的一夜</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" id="tc" content="#ffc9d9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d2550;--sub:#5d6690;--sky:#5b8cff;--sky2:#7fa6ff;--board:#eef3ff;--g:#2ec27e;--o:#ffa630;--r:#ff5a5f;--foam:#ffd84d;--foamD:#e0b520}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;font-family:"Arial Rounded MT Bold","SF Pro Rounded","PingFang TC","Noto Sans TC",-apple-system,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation}
-body{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.5px);background-size:26px 26px}
-#app{position:relative;max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:0 12px}
-.top{display:flex;align-items:center;gap:8px;padding:10px 0 8px;flex:none}
-.chip{background:#fff;border-radius:16px;padding:8px 12px;font-weight:900;font-size:15px;box-shadow:0 4px 0 rgba(29,37,80,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp{flex:1}
-.ib{width:40px;height:40px;flex:none;border-radius:14px;border:0;background:#fff;box-shadow:0 4px 0 rgba(29,37,80,.18);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
-.ib:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(29,37,80,.18)}
-.ib svg{width:22px;height:22px}
-.ib.y{background:var(--foam);box-shadow:0 4px 0 var(--foamD)}
-.seg{display:flex;background:#fff;border-radius:14px;padding:3px;box-shadow:0 4px 0 rgba(29,37,80,.18)}
-.seg button{border:0;background:none;font:inherit;font-weight:900;font-size:12px;color:var(--sub);padding:7px 9px;border-radius:11px;cursor:pointer}
-.seg button.on{background:var(--ink);color:#fff}
-main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
-.btn{border:0;border-radius:18px;font:inherit;font-weight:900;font-size:20px;padding:15px 20px;background:var(--foam);color:var(--ink);box-shadow:0 6px 0 var(--foamD);cursor:pointer;width:100%}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--foamD)}
-.btn.w{background:#fff;box-shadow:0 6px 0 rgba(29,37,80,.2)}
-.title{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;color:#fff;padding-bottom:30px}
-.title h1{font-size:44px;line-height:1.05;text-shadow:0 5px 0 rgba(29,37,80,.25)}
-.title p{font-size:16px;opacity:.95;line-height:1.5}
-.logoTiles{display:grid;grid-template-columns:repeat(4,46px);gap:6px;margin-bottom:6px}
-.logoTiles i{height:46px;border-radius:12px;box-shadow:0 5px 0 rgba(29,37,80,.25);animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.title .btn{max-width:320px;margin-top:10px}
-.title small{opacity:.85;font-size:12px}
-.map{flex:1;position:relative}
-.map svg.path{position:absolute;inset:0;width:100%;height:100%}
-.node{position:absolute;transform:translate(-50%,-50%);text-align:center;cursor:pointer}
-.node .disc{width:78px;height:78px;margin:0 auto;border-radius:26px;background:#fff;box-shadow:0 7px 0 rgba(29,37,80,.25);display:grid;place-items:center;font-size:32px;font-weight:900}
-.node.cur .disc{background:var(--foam);box-shadow:0 7px 0 var(--foamD);animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.08)}}
-.node.lock{cursor:default}.node.lock .disc{background:#c9d6ff;color:#8b98c9}
-.node .nm{margin-top:10px;color:#fff;font-weight:900;font-size:15px;text-shadow:0 2px 0 rgba(29,37,80,.3);white-space:nowrap}
-.node .st{display:flex;justify-content:center;gap:2px;margin-top:4px}
-.st svg{width:20px;height:20px}
-.goal{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:9px 12px;font-weight:900;font-size:15px;box-shadow:0 4px 0 rgba(29,37,80,.15);flex:none}
-.goal .dot{width:14px;height:14px;border-radius:5px;background:var(--g);flex:none}
-.goal .cnt{margin-left:auto;color:var(--sub);font-size:13px;white-space:nowrap}
-.boardWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 0}
-.board{position:relative;background:var(--board);border-radius:26px;padding:12px;box-shadow:0 8px 0 rgba(29,37,80,.22)}
-.grid{position:relative;display:grid;gap:5px}
-.cell{position:relative;border-radius:12px}
-.cell.body{background:#ffe1cc;box-shadow:inset 0 -4px 0 rgba(29,37,80,.08)}
-.cell.gap{background:repeating-linear-gradient(45deg,#ffe9da 0 6px,#fff6ef 6px 12px);box-shadow:inset 0 0 0 2px #f2cdb5}
-.cell .pr{position:absolute;inset:18%;border-radius:50%;transition:background .25s,transform .25s}
-.cell .bone{position:absolute;right:2px;top:2px;width:15px;height:15px}
-.cell .bone svg{width:100%;height:100%}
-.cell .foam{position:absolute;inset:-1px;border-radius:12px;background-color:var(--foam);background-image:radial-gradient(circle,rgba(255,255,255,.55) 0 2.5px,transparent 3px);background-size:12px 12px;box-shadow:inset 0 -4px 0 var(--foamD);opacity:.95;animation:place .25s}
-@keyframes place{from{transform:scale(1.25);opacity:0}}
-.cell .foam.lock{background-color:#cfd8f7;box-shadow:inset 0 -4px 0 #a9b6e6;animation:none}
-.cell.face{background:#ffd3b5}
-.cell.face svg{position:absolute;inset:6%;width:88%;height:88%}
-@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-.cell.drop{outline:3px dashed var(--ink);outline-offset:-2px}
-.cell.bad{outline:3px solid var(--r);outline-offset:-2px}
-.tray{flex:none;display:flex;justify-content:center;gap:16px;background:rgba(255,255,255,.28);border-radius:22px;padding:12px;min-height:88px;align-items:center}
-.piece{display:grid;gap:4px;cursor:grab;touch-action:none;transition:opacity .2s}
-.piece i{border-radius:10px;background-color:var(--foam);background-image:radial-gradient(circle,rgba(255,255,255,.55) 0 2.5px,transparent 3px);background-size:12px 12px;box-shadow:inset 0 -4px 0 var(--foamD)}
-.piece.used{opacity:.22;pointer-events:none}
-.ghost{position:fixed;z-index:20;pointer-events:none;display:grid;gap:5px;opacity:.92}
-.ghost i{border-radius:12px;background:var(--foam);box-shadow:inset 0 -4px 0 var(--foamD),0 8px 14px rgba(29,37,80,.3)}
-.legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;color:#fff;font-size:12px;font-weight:800;padding:8px 0 10px;flex:none}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-.sched{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:10px 0 12px}
-.night{background:#fff;border-radius:24px;padding:12px;box-shadow:0 8px 0 rgba(29,37,80,.22)}
-.slots{display:grid;gap:6px}
-.slot{aspect-ratio:1/1.1;border-radius:14px;background:var(--board);box-shadow:inset 0 0 0 2px #d5def7;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
-.slot.fill{background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}
-.slot.drop{box-shadow:inset 0 0 0 3px var(--sky);background:#e3ecff}
-.slot svg{width:88%;height:70%}
-.slot b{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:11px;color:var(--sub)}
-.meter{display:grid;gap:6px;margin-top:12px;align-items:center}
-.mlab{font-size:12.5px;font-weight:900;display:flex;align-items:center;gap:4px;white-space:nowrap;padding-right:4px}
-.mlab .w{font-size:10.5px;color:#fff;background:var(--r);border-radius:6px;padding:1px 5px}
-.mc{height:24px;border-radius:8px;background:#f0f3fb;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;transition:background .2s}
-.mc.lo{background:#ffd27a}.mc.hi{background:#ff8f5a}.mc.vh{background:#d94a7a}.mc.x{background:var(--r);animation:shake .4s}
-.cards{display:flex;justify-content:space-between;gap:6px;flex:none}
-.card{flex:1;background:#fff;border-radius:16px;padding:6px 2px 7px;box-shadow:0 5px 0 rgba(29,37,80,.2);text-align:center;cursor:grab;touch-action:none;transition:transform .12s}
-.card svg{width:100%;height:50px}
-.card b{display:block;font-size:12px}
-.card.sel{background:var(--foam);box-shadow:0 5px 0 var(--foamD);transform:translateY(-5px)}
-.rule{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;flex:none}
-.rule span{background:rgba(255,255,255,.92);border-radius:10px;padding:5px 8px;font-size:12px;font-weight:900}
-.rule i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.ov{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(29,37,80,.35);animation:fi .25s}
-@keyframes fi{from{opacity:0}}
-.panel{background:#fff;border-radius:28px;padding:22px 20px;width:90%;max-width:360px;text-align:center;box-shadow:0 10px 0 rgba(29,37,80,.25);animation:popin .35s cubic-bezier(.3,1.5,.5,1)}
-@keyframes popin{from{transform:scale(.6);opacity:0}}
-.panel .lv{font-size:13px;font-weight:900;color:var(--sky);letter-spacing:.06em}
-.panel h2{font-size:28px;margin:4px 0 8px}
-.panel p{font-size:15px;line-height:1.5;color:var(--sub);margin-bottom:16px}
-.panel p b{color:var(--ink)}
-.panel .bigst{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
-.panel .bigst svg{width:46px;height:46px;opacity:0;animation:sin .4s cubic-bezier(.3,1.6,.5,1) forwards}
-@keyframes sin{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
-.panel .row{display:flex;gap:10px}
-.panel .row .btn{font-size:17px;padding:13px}
-.panel .ico{display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0 12px}
-.toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:10px 16px;font-weight:900;font-size:18px;box-shadow:0 6px 0 rgba(29,37,80,.2);z-index:9;white-space:nowrap;animation:tst 1.5s forwards;pointer-events:none}
-@keyframes tst{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%)}}
-.final{flex:1;overflow-y:auto;padding:6px 0 16px;display:flex;flex-direction:column;gap:10px}
-.final .hd{text-align:center;color:#fff;padding:8px 0}
-.final .hd h2{font-size:32px;text-shadow:0 4px 0 rgba(29,37,80,.25)}
-.final .hd .tot{font-size:22px;font-weight:900;margin-top:4px}
-.badge{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 5px 0 rgba(29,37,80,.18);animation:popin .4s both}
-.badge .bi{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;flex:none}
-.badge .bi svg{width:30px;height:30px}
-.badge b{display:block;font-size:16px}
-.badge small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px;line-height:1.35}
-.fine{color:#fff;opacity:.85;font-size:11.5px;line-height:1.5;text-align:center}
-#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-</style>
-</head>
-<body>
+:root{--w:540px;--ink:#2b1a3d;--mut:#66557a;--gold:#ffb01f;--gd:#c97a00;--pink:#ff7aa2;--mint:#39c38b;--red:#ff4f64;--tint:#f6eefb;--bg:#ffc9d9;--fg:#2b1a3d;--sp:cubic-bezier(.34,1.56,.64,1);--drop:0 8px 0 #2b1a3d1f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{overflow:hidden;height:100dvh;margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Huninn,"Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto;transition:background-color .6s,color .6s;-webkit-user-select:none;user-select:none}
+body[data-s=bed]{--bg:#bfe8d4}body[data-s=night]{--bg:#2d2b63;--fg:#fff}body[data-s=finish]{--bg:#d9ccf6}
+header,nav,main{padding-left:max(16px,env(safe-area-inset-left),calc(50% - var(--w)));padding-right:max(16px,env(safe-area-inset-right),calc(50% - var(--w)))}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:6px;position:relative;z-index:3}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;white-space:nowrap;-webkit-text-stroke:.028em}.logo svg{width:42px;flex:none;overflow:visible}
+main{overflow:hidden auto;display:flex;flex-direction:column;padding-top:8px;padding-bottom:16px;position:relative;z-index:2}#w{margin:auto 0;width:100%}
+nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding-top:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom));position:relative;z-index:3}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.1;margin:0 0 12px;font-weight:400;-webkit-text-stroke:.034em;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 8px;font-weight:400;-webkit-text-stroke:.03em}
+p{margin:0 0 12px;text-wrap:pretty}b{font-weight:400;-webkit-text-stroke:.028em}small{font-size:14px}
+button{font:inherit;font-size:17px;min-height:48px;border:0;border-radius:16px;background:#fff;color:var(--ink);padding:9px 20px;cursor:pointer;touch-action:manipulation;--e:#2b1a3d33;box-shadow:0 5px 0 var(--e);transition:transform .16s var(--sp),box-shadow .16s var(--sp),background-color .25s,opacity .25s}
+button:active{transform:translateY(5px);box-shadow:0 0 0 var(--e)}
+@media(hover:hover){button:not([disabled]):hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--e)}button:not([disabled]):hover:active{transform:translateY(5px);box-shadow:0 0 0 var(--e)}}
+button[disabled]{opacity:.35;cursor:default}
+.go{background:var(--ink);color:#fff;--e:#12061c;-webkit-text-stroke:.028em}body[data-s=night] .go{background:var(--gold);color:var(--ink);--e:var(--gd)}
+.gold{background:var(--gold);--e:var(--gd);-webkit-text-stroke:.028em;font-size:21px;min-height:60px;padding:10px 30px;border-radius:20px}
+.hr{display:flex;gap:8px;align-items:center}.ic{width:46px;min-height:46px;padding:0;border-radius:50%;display:grid;place-items:center}.ic svg{width:22px}
+.lg{display:flex;background:#fff;border-radius:23px;padding:4px;box-shadow:0 5px 0 #2b1a3d33}.lg button,.lg button:hover,.lg button:active{min-height:38px;padding:0 12px;border-radius:19px;box-shadow:none;transform:none;background:none;font-size:15px}.lg .on{background:var(--ink);color:#fff}
+/* progress: a little moon travels along the dots */
+.st{position:relative;display:flex;justify-content:center;gap:22px;align-items:center}.st::before{content:"";position:absolute;left:50%;width:calc(var(--n)*34px - 34px);transform:translateX(-50%);height:6px;border-radius:3px;background:#2b1a3d22}body[data-s=night] .st::before{background:#ffffff33}
+.st i{position:relative;width:12px;height:12px;border-radius:50%;background:#2b1a3d33;transition:background .3s}.st i.d{background:var(--ink)}body[data-s=night] .st i{background:#ffffff44}body[data-s=night] .st i.d{background:#fff}
+.st i.c,body[data-s=night] .st i.c{width:30px;height:30px;margin:-9px;background:var(--gold);box-shadow:0 3px 0 var(--gd);animation:pop .45s var(--sp)}
+#bk{width:54px;min-height:54px;padding:0;border-radius:50%;display:grid;place-items:center}#bk svg{width:22px}
+#nx{white-space:nowrap}
+.pop{animation:pop .45s var(--sp) both}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}}
+/* drifting background */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.bg i{position:absolute;border-radius:50%;background:#ffffff40;animation:fl 9s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-18px) scale(1.05)}}
+body[data-s=night] .bg i{background:#fff;width:4px!important;height:4px!important;animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(16px,4vw,56px);align-items:center}.hero p{font-size:18px;max-width:30ch}
+.scene{width:100%;max-width:min(480px,60vh);justify-self:center}.scene svg{width:100%;display:block;overflow:visible}
+.wob{transform-origin:200px 210px;animation:wob 3.2s ease-in-out infinite}@keyframes wob{0%,100%{transform:scale(1,.97)}50%{transform:scale(1,1.03) translateY(-3px)}}
+.z{animation:z 2.6s ease-in-out infinite;opacity:0}.z2{animation-delay:.9s}.z3{animation-delay:1.8s}@keyframes z{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(26px,-46px)}}
+/* host + speech bubble */
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3.6vw,48px);align-items:center}
+.talk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.host{width:96px;display:block;overflow:visible}.host .bd{transform-origin:50% 80%;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
+.tlk .host .bd{animation:nod .3s ease-in-out infinite alternate}@keyframes nod{to{transform:rotate(4deg) translateY(-2px)}}
+.host .m{display:none}.host .m0{display:block}.happy .host .m0,.sad .host .m0{display:none}.happy .host .m1{display:block}.sad .host .m2{display:block}
+.bub{position:relative;background:#fff;color:var(--ink);border-radius:26px;padding:16px 20px;box-shadow:var(--drop);animation:bub .45s var(--sp)}@keyframes bub{from{transform:scale(.6);opacity:0;transform-origin:0 40%}}
+.bub::before{content:"";position:absolute;left:-12px;top:30px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.bub p:last-child{margin:0}.bub .h{font-size:21px;line-height:1.3;display:block;margin-bottom:6px;-webkit-text-stroke:.03em}
+.stage{background:#fff;color:var(--ink);border-radius:28px;box-shadow:var(--drop);padding:16px}
+/* bed step */
+.beds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button.card{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:12px 12px 14px;border-radius:24px;background:var(--tint);--e:#2b1a3d26;box-shadow:0 7px 0 var(--e);gap:4px;min-height:0}
+button.card.sel{background:#fff3cf;outline:4px solid var(--gold);outline-offset:-4px}
+.card .nm{font-size:19px;-webkit-text-stroke:.03em;display:block;white-space:nowrap;position:relative}
+.card .nm em{position:absolute;right:-4px;top:-22px;font-style:normal;font-size:12.5px;white-space:nowrap;box-shadow:0 3px 0 var(--gd);background:var(--gold);border-radius:10px;padding:1px 8px;-webkit-text-stroke:0;visibility:hidden}.card.sel .nm em{visibility:visible;animation:pop .4s var(--sp)}
+.card svg{width:100%;display:block;overflow:visible}
+.mb{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;font-size:13.5px;margin-top:4px;opacity:.25;transition:opacity .4s}.card.dn .mb{opacity:1}
+.mt{height:14px;border-radius:7px;background:#2b1a3d14;overflow:hidden}.mt i{display:block;height:100%;width:100%;border-radius:7px;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s}
+.tap{font-size:14px;color:var(--mut);text-align:center;margin-top:2px}.card.dn .tap{visibility:hidden}
+.mochi{transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+/* night step */
+.nt{background:#3d3a7a;color:#fff;padding:12px 14px 14px}
+.hud{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:8px}
+.clk{font-size:24px;-webkit-text-stroke:.03em;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.clk svg{width:24px}
+.prog{height:10px;border-radius:5px;background:#ffffff2a;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd36b,#ffb3c7);border-radius:5px}
+.slp{display:flex;align-items:center;gap:6px;font-size:14px}.slp .bar{width:70px;height:12px;border-radius:6px;background:#ffffff2a;overflow:hidden}.slp .bar i{display:block;height:100%;background:#9fe3ff;border-radius:6px;transition:width .3s}
+.room{position:relative;border-radius:22px;background:#4a4790;overflow:hidden}.room svg{display:block;width:100%;max-height:max(300px,calc(100dvh - 330px));margin:0 auto}
+#mo{transition:transform .55s var(--sp)}
+.ring{transition:stroke .3s}.hot .ring{animation:hw .45s ease-in-out infinite alternate}@keyframes hw{to{stroke-width:12}}.hot>circle:first-child{fill:#ffe1e5}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.ctl button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px 8px;font-size:15px;line-height:1.2;border-radius:18px}
+.ctl button svg{width:52px;height:30px}.ctl button.on{background:var(--gold);--e:var(--gd)}
+.spl{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:#2d2b63cc;z-index:3;border-radius:22px}
+.spl b{display:grid;place-items:center;width:150px;aspect-ratio:1;border-radius:50%;background:var(--gold);color:var(--ink);box-shadow:0 10px 0 var(--gd);font-size:84px;line-height:1;animation:pop .4s var(--sp)}
+.spl .gold{font-size:22px}.spl small{color:#fff;opacity:.85;margin-top:14px;max-width:26ch}
+.fx{position:absolute;pointer-events:none;font-size:22px;-webkit-text-stroke:.03em;color:#fff;animation:up 1.1s ease-out forwards;white-space:nowrap;text-shadow:0 2px 0 #0004}@keyframes up{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-44px)}}
+.shake{animation:sh .45s}@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+/* finish */
+.fin{text-align:center}.stars{display:flex;gap:12px;justify-content:center;margin:2px 0 8px}.stars svg{width:clamp(58px,13vw,86px);overflow:visible}
+.stars .on{animation:star .7s both var(--sp)}@keyframes star{from{transform:scale(0) rotate(-40deg)}}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}.cnt>div{background:#fff;border-radius:20px;padding:10px 6px;box-shadow:var(--drop)}.cnt b{display:block;font-size:30px;line-height:1.1}.cnt small{color:var(--mut)}
+.les{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-bottom:14px}.les>div{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:var(--drop);display:flex;gap:12px;align-items:center}.les svg{width:46px;flex:none}.les b{display:block;font-size:19px;line-height:1.25}.les small{display:block;color:var(--mut);line-height:1.35;margin-top:2px}
+.cue{display:inline-block;background:var(--ink);color:#fff;border-radius:16px;padding:8px 16px;margin-bottom:12px}
+.fine{font-size:12.5px;color:var(--mut);margin-top:12px}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+/* upright screens: one column */
+@media(orientation:portrait),(max-width:760px){.hero,.lay{grid-template-columns:minmax(0,1fr);gap:12px}.hero{text-align:center}.hero p{margin-left:auto;margin-right:auto}.scene{max-width:min(330px,40vh)}
+.talk{grid-template-columns:64px minmax(0,1fr);gap:10px}.host{width:64px}.bub{padding:12px 16px;font-size:15.5px}.bub .h{font-size:18px}.bub::before{top:18px}.logo span{display:none}h1{font-size:34px}}
+@media(max-width:560px){.les{grid-template-columns:1fr;gap:10px}.les>div{padding:10px 14px}.cnt b{font-size:26px}.stars svg{width:62px}}
+@media(max-width:380px){body{font-size:16px}.card .nm{font-size:16px}.ctl button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head><body data-s="start">
+<div class="bg" id="bg" aria-hidden="true"></div>
 <canvas id="cf"></canvas>
-<div id="app">
-  <div class="top" id="top"></div>
-  <main id="main"></main>
-</div>
+<header><span class="logo"><svg viewBox="0 0 60 60" aria-hidden="true" id="lo"></svg><span id="nm"></span></span>
+<span class="hr"><span class="lg" role="group" aria-label="Language 語言"><button id="lz" lang="zh-Hant">中文</button><button id="le" lang="en">EN</button></span><button class="ic" id="snd"></button></span></header>
+<main id="m"><div id="w"></div></main>
+<nav><button id="bk" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#2b1a3d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="st" id="st"></div><button id="nx" class="go"></button></nav>
 <script>
 'use strict';
-const $ = s => document.querySelector(s);
-let LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh', SOUND = true;
-const L = (zh, en) => LANG === 'zh' ? zh : en;
-const INK = '#1d2550';
+const $=s=>document.querySelector(s),W=$('#w');
+const Q=new URLSearchParams(location.search);
+let LANG=Q.get('lang')==='en'?'en':'zh',SOUND=true;
+const L=(zh,en)=>LANG==='zh'?zh:en,INK='#2b1a3d';
+const STEPS=['start','bed','night','finish'];
+const X=()=>({s:0,bed:null,dropped:{board:0,foam:0},night:null,res:null,mood:'',say:null});let x=X();
 
-/* ===== sound ===== */
-let AC = null;
-function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
-function tone(f, d = .12, type = 'triangle', v = .06, f2 = null, dl = 0) { if (!SOUND) return; const a = ac(); if (!a) return; const t = a.currentTime + dl, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05); }
-const SFX = { pick: () => tone(600, .06), drop: () => { tone(330, .08, 'sine', .08); tone(500, .1, 'triangle', .05, null, .05); }, no: () => tone(200, .18, 'square', .04, 150), clear: () => tone(800, .06, 'sine', .04, 500),
-  win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .22, 'triangle', .06, null, i * .1)), star: i => tone(700 + i * 200, .15, 'triangle', .06), bad: () => tone(260, .15, 'square', .04, 180) };
-const buzz = ms => { if (navigator.vibrate) navigator.vibrate(ms); };
+/* ---------- sound ---------- */
+let AC=null;const ac=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+function tone(f,d=.12,type='triangle',v=.07,f2=null,dl=0){if(!SOUND)return;const a=ac();if(!a)return;const t=a.currentTime+dl,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const play=k=>({tap:()=>tone(620,.07),drop:()=>tone(700,.35,'sine',.07,160),land:()=>{tone(150,.18,'sine',.12,90);tone(420,.12,'triangle',.04,null,.05)},boing:()=>tone(220,.35,'sine',.09,520),
+roll:()=>tone(300,.22,'sine',.06,600),ouch:()=>{tone(520,.12,'square',.04,300);tone(300,.2,'square',.04,180,.1)},tick:()=>tone(1200,.03,'sine',.03),go:()=>tone(880,.25,'triangle',.07),cnt:()=>tone(520,.12,'triangle',.07),
+win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.07,null,i*.11)),star:()=>tone(990,.18,'triangle',.06),warn:()=>tone(760,.08,'sine',.04)}[k]||(()=>{}))();
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
-/* ===== icons ===== */
-const STAR = f => `<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" fill="${f ? '#ffd84d' : '#dfe6fb'}" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
-const I = {
-  map: `<svg viewBox="0 0 24 24"><path d="M4 7l5-2 6 2 5-2v12l-5 2-6-2-5 2z" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 5v12M15 7v12" stroke="${INK}" stroke-width="2.2"/></svg>`,
-  undo: `<svg viewBox="0 0 24 24"><path d="M8 7H4V3" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 7.5A8 8 0 1 1 4 13" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/></svg>`,
-  bulb: `<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M9.8 19h4.4M10.5 21.5h3" stroke="${INK}" stroke-width="2" stroke-linecap="round"/></svg>`,
-  snd: on => `<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="${INK}"/>${on ? `<path d="M16 8.5q2.5 3.5 0 7M18.5 6q4.5 6 0 12" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>` : `<path d="M16 9l5 6M21 9l-5 6" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`}</svg>`,
-  bone: `<svg viewBox="0 0 20 20"><path d="M5 4a2.2 2.2 0 0 0-1.6 3.7L4.6 9 9 13.4l1.3 1.2A2.2 2.2 0 1 0 14 16a2.2 2.2 0 1 0 2-3.7L14.7 11 10.3 6.6 9 5.4A2.2 2.2 0 1 0 5 4z" fill="#fff" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
-  lock: `<svg viewBox="0 0 24 24" width="30" height="30"><rect x="5" y="10" width="14" height="10" rx="3" fill="#8b98c9"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#8b98c9" stroke-width="2.6"/></svg>`
-};
-const face = (m = 'sleep') => `<svg viewBox="0 0 40 40"><path d="M4 18a16 16 0 0 1 32 0q-6-9-16-8-10 1-16 8z" fill="#6b4a3a"/>${m === 'sleep' ? '<path d="M11 22q3 3 6 0M23 22q3 3 6 0" stroke="#1d2550" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="30" rx="2" ry="1.6" fill="#1d2550"/>' : '<path d="M11 23q3-4 6 0M23 23q3-4 6 0" stroke="#1d2550" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M15 28q5 5 10 0" stroke="#1d2550" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}<ellipse cx="9" cy="27" rx="3" ry="1.8" fill="#ff8f8f" opacity=".55"/><ellipse cx="31" cy="27" rx="3" ry="1.8" fill="#ff8f8f" opacity=".55"/></svg>`;
-// pose card art: body cross-section seen from the feet
-const POSES = { B: 0, R30: 30, L30: -30, R90: 90, L90: -90 };
-function poseSvg(k, wound, size) {
-  const th = POSES[k], rx = 26, ry = 16, ph = th * Math.PI / 180, h = Math.sqrt((rx * Math.sin(ph)) ** 2 + (ry * Math.cos(ph)) ** 2), yM = 50;
-  const up = th > 0 ? 1 : -1, wedge = th && Math.abs(th) < 60 ? `<path d="M${up * 20} ${yM} L${up * 44} ${yM} L${up * 26} ${yM - 18} Z" fill="#ffd84d" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` : '';
-  const wm = wound === 'sac' ? `<rect x="-5" y="${ry - 4}" width="10" height="6" rx="2" fill="#fff" stroke="#ff5a5f" stroke-width="2"/>` : wound === 'R' ? `<rect x="${-rx - 2}" y="-3" width="6" height="10" rx="2" fill="#fff" stroke="#ff5a5f" stroke-width="2"/>` : wound === 'L' ? `<rect x="${rx - 4}" y="-3" width="6" height="10" rx="2" fill="#fff" stroke="#ff5a5f" stroke-width="2"/>` : '';
-  const sz = size ? `width="${size[0]}" height="${size[1]}"` : '';
-  return `<svg ${sz} viewBox="-50 4 100 56"><rect x="-48" y="${yM}" width="96" height="7" rx="3.5" fill="#bcd0ff" stroke="${INK}" stroke-width="2"/>${wedge}
-  <g transform="translate(0,${yM - h}) rotate(${-th})"><circle cx="0" cy="${-ry - 3}" r="10" fill="#ffd3b5" stroke="${INK}" stroke-width="2"/><ellipse rx="${rx}" ry="${ry}" fill="#9ec5ff" stroke="${INK}" stroke-width="2.4"/>
-  <circle cx="${-rx * .62}" cy="2" r="4.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="${rx * .62}" cy="2" r="4.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M-4 ${ry * .4}h8l-4 ${ry * .45}z" fill="#fff" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="${-rx * .62}" y="-6" text-anchor="middle" font-size="8" font-weight="900" fill="${INK}" font-family="Arial Rounded MT Bold,sans-serif">R</text><text x="${rx * .62}" y="-6" text-anchor="middle" font-size="8" font-weight="900" fill="${INK}" font-family="Arial Rounded MT Bold,sans-serif">L</text>${wm}</g></svg>`;
+/* ---------- art ---------- */
+// host: a sleepy moon in a nightcap
+const HOST=`<svg class="host" viewBox="0 0 96 96" aria-hidden="true"><g class="bd"><path d="M22 34Q30 4 66 12q10 3 14 12-28-6-58 10z" fill="#7c6cf0"/><circle cx="83" cy="25" r="7" fill="#fff"/><circle cx="48" cy="56" r="34" fill="#ffd95c"/><circle cx="48" cy="56" r="34" fill="none" stroke="#f0b72f" stroke-width="3"/><circle cx="31" cy="73" r="5" fill="#f0b72f" opacity=".5"/><circle cx="66" cy="40" r="3.5" fill="#f0b72f" opacity=".5"/><path d="M18 40Q48 22 78 40" fill="none" stroke="#5b4bd6" stroke-width="7" stroke-linecap="round"/>
+<g fill="${INK}"><ellipse cx="37" cy="56" rx="3.6" ry="4.4"/><ellipse cx="59" cy="56" rx="3.6" ry="4.4"/></g><g fill="#ff8fa8" opacity=".7"><ellipse cx="28" cy="64" rx="5" ry="3"/><ellipse cx="68" cy="64" rx="5" ry="3"/></g>
+<g fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"><path class="m m0" d="M43 66q5 4 10 0"/><path class="m m1" d="M40 64q8 10 16 0"/><path class="m m2" d="M42 70q6-5 12 0"/></g></g></svg>`;
+// Mochi seen from the side (bed step and title)
+const mochiSide=(face='sleep')=>`<ellipse cx="0" cy="0" rx="46" ry="34" fill="#fffaf5" stroke="${INK}" stroke-width="3.5"/><path d="M-30-26q22-16 52-4 8-16 22-12-10 4-9 14" fill="#ff9ab5" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="46" cy="-22" r="6" fill="#fff" stroke="${INK}" stroke-width="2.5"/>
+${face==='sleep'?`<path d="M-18-2q5 4 10 0M8-2q5 4 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="10" rx="3" ry="2.4" fill="${INK}"/>`:face==='ouch'?`<path d="M-18-6l8 4-8 4M18-6l-8 4 8 4" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6 12q6-6 12 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<path d="M-18 0q5-6 10 0M8 0q5-6 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-6 8q6 7 12 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`}
+<g fill="#ff8fa8" opacity=".65"><ellipse cx="-26" cy="8" rx="6" ry="3.5"/><ellipse cx="26" cy="8" rx="6" ry="3.5"/></g>`;
+const LOGO=`<circle cx="30" cy="34" r="22" fill="#fffaf5" stroke="${INK}" stroke-width="3"/><path d="M12 22q16-14 34-4 6-10 14-6-7 3-6 9" fill="#ff9ab5" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 36q3.5 3 7 0M33 36q3.5 3 7 0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/><g fill="#ff8fa8" opacity=".7"><ellipse cx="17" cy="42" rx="4" ry="2.4"/><ellipse cx="43" cy="42" rx="4" ry="2.4"/></g>`;
+const STAR=on=>`<svg viewBox="0 0 24 24" class="${on?'on':''}"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="${on?'#ffb01f':'#ffffff80'}" stroke="${on?'#c97a00':'#2b1a3d33'}" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+const SND=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="${INK}"/>${on?`<path d="M16 8.5q2.5 3.5 0 7M18.5 6q4.5 6 0 12" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<path d="M16 9l5 6M21 9l-5 6" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`}</svg>`;
+
+/* ---------- shell ---------- */
+function bg(){const b=$('#bg');b.innerHTML=Array.from({length:16},(_,i)=>{const s=30+(i*37)%90;return`<i style="left:${(i*61)%100}%;top:${(i*43+7)%100}%;width:${s}px;height:${s}px;animation-delay:${-(i*.7)}s"></i>`}).join('')}
+function shell(){
+  const s=STEPS[x.s];document.body.dataset.s=s;$('#tc').content=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#ffc9d9';
+  $('#nm').textContent=L('麻糬的一夜','Mochi’s Night');$('#lo').innerHTML=LOGO;
+  $('#lz').className=LANG==='zh'?'on':'';$('#le').className=LANG==='en'?'on':'';$('#snd').innerHTML=SND(SOUND);$('#snd').setAttribute('aria-label',L('音效','Sound'));
+  $('#st').style.setProperty('--n',STEPS.length);$('#st').innerHTML=STEPS.map((_,i)=>`<i class="${i<x.s?'d':i===x.s?'c':''}"></i>`).join('');
+  $('#bk').style.visibility=x.s===0||x.s===3?'hidden':'visible';
+  const nx=$('#nx');nx.style.visibility=x.s===3?'hidden':'visible';
+  nx.textContent=x.s===0?L('開始玩','Play'):x.s===2&&x.night&&x.night.done?L('看結果','See result'):L('下一步','Next');
+  nx.disabled=(x.s===1&&!x.bed)||(x.s===2&&!(x.night&&x.night.done));
 }
+function talk(head,body,mood=''){return`<div class="talk ${mood}" id="tk">${HOST}<div class="bub" id="bb"><b class="h">${head}</b>${body?`<p>${body}</p>`:''}</div></div>`}
+function say(head,body,mood=''){const tk=$('#tk');if(!tk)return;tk.className='talk '+mood+' tlk';const bb=$('#bb');bb.innerHTML=`<b class="h">${head}</b>${body?`<p>${body}</p>`:''}`;bb.style.animation='none';void bb.offsetWidth;bb.style.animation='';clearTimeout(say.t);say.t=setTimeout(()=>tk.classList.remove('tlk'),1400)}
+function go(n){if(x.night&&x.night.raf)cancelAnimationFrame(x.night.raf);if(n===2&&x.night&&!x.night.done)x.night=null;x.s=n;render();$('#m').scrollTop=0}
+function render(){shell();[start,bed,night,finish][x.s]()}
 
-/* ===== progress ===== */
-let SAVE;
-function resetRun() { SAVE = { stars: [0, 0, 0, 0], wound: ['sac', 'R', 'L'][Math.floor(Math.random() * 3)], seen: {} }; }
-resetRun();
-const LEVELS = [{ kind: 'foam', zh: '鋪海綿', en: 'Fill the Gap' }, { kind: 'foam', zh: '腳跟懸空', en: 'Float the Heels' }, { kind: 'plan', zh: '排夜班', en: 'Plan the Night' }, { kind: 'plan', zh: '避開傷口', en: 'Mind the Wound' }];
-const lvName = i => L(LEVELS[i].zh, LEVELS[i].en);
-let screen = 'title', curLv = 0, render = () => { };
-
-/* ===== top bar ===== */
-function topBar(mode) {
-  const lang = `<div class="seg"><button data-l="zh" class="${LANG === 'zh' ? 'on' : ''}">中文</button><button data-l="en" class="${LANG === 'en' ? 'on' : ''}">EN</button></div>`;
-  const snd = `<button class="ib" id="sndB" aria-label="sound">${I.snd(SOUND)}</button>`;
-  $('#top').innerHTML = mode === 'level'
-    ? `<button class="ib" id="mapB" aria-label="map">${I.map}</button><div class="chip">${curLv + 1} · ${lvName(curLv)}</div><div class="sp"></div><button class="ib" id="undoB" aria-label="reset">${I.undo}</button><button class="ib y" id="hintB" aria-label="hint">${I.bulb}</button>${snd}`
-    : `<div class="chip">Turn Over Puzzle</div><div class="sp"></div>${lang}${snd}`;
-  $('#top').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { LANG = b.dataset.l; document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : 'en'; render(); });
-  $('#sndB').onclick = () => { SOUND = !SOUND; $('#sndB').innerHTML = I.snd(SOUND); if (SOUND) SFX.pick(); };
-  if (mode === 'level') $('#mapB').onclick = () => { SFX.pick(); showMap(); };
-}
-function toast(t, col = INK) { const e = document.createElement('div'); e.className = 'toast'; e.style.color = col; e.textContent = t; $('#main').appendChild(e); setTimeout(() => e.remove(), 1500); }
-function panel(html) { const ov = document.createElement('div'); ov.className = 'ov'; ov.innerHTML = `<div class="panel">${html}</div>`; $('#main').appendChild(ov); return ov; }
-
-/* ===== title ===== */
-function showTitle() {
-  screen = 'title'; render = showTitle; topBar('title');
-  const cols = ['#ffd84d', '#2ec27e', '#ff5a5f', '#fff', '#fff', '#ffd84d', '#ffa630', '#2ec27e'];
-  $('#main').innerHTML = `<div class="title"><div class="logoTiles">${cols.map((c, i) => `<i style="background:${c};animation-delay:${i * .12}s"></i>`).join('')}</div>
-  <h1>${L('翻身解謎', 'Turn Over<br>Puzzle')}</h1><p>${L('4 個小關卡<br>用今天學到的觀念過關', '4 quick levels<br>Use today’s ideas to solve them')}</p>
-  <button class="btn" id="play">${L('開始', 'Play')}</button><small>${L('約 90 秒 · 教學示意 · 不收集資料', 'About 90 s · teaching only · no data collected')}</small></div>`;
-  $('#play').onclick = () => { ac(); SFX.win(); showMap(); };
+/* ---------- 0 start ---------- */
+function start(){
+  W.innerHTML=`<div class="hero pop"><div><h1>${L('麻糬的一夜','Mochi’s Night')}</h1><p>${L('麻糬今晚生病了，睡著後不會自己翻身。<br>你能陪他平安睡到天亮嗎？','Mochi is ill tonight and cannot turn over in sleep.<br>Can you help Mochi sleep safely until morning?')}</p><p><small>${L('約 90 秒 · 只玩一次 · 不收集任何資料','About 90 seconds · one round · no data collected')}</small></p></div>
+  <div class="scene"><svg viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="268" rx="170" ry="18" fill="#2b1a3d18"/><rect x="40" y="200" width="320" height="58" rx="22" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M40 222h320" stroke="#ffd0dc" stroke-width="10"/><rect x="52" y="152" width="96" height="52" rx="24" fill="#cfe9ff" stroke="${INK}" stroke-width="4"/>
+  <g class="wob"><g transform="translate(200 150) scale(1.9)">${mochiSide('sleep')}</g></g><path d="M100 214q100-34 230-8v40H100z" fill="#9fd0ff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><g fill="#fff" opacity=".8"><circle cx="150" cy="226" r="6"/><circle cx="210" cy="218" r="6"/><circle cx="270" cy="226" r="6"/><circle cx="310" cy="216" r="5"/></g>
+  <g fill="${INK}" font-size="30" font-family="Huninn,Arial Rounded MT Bold,sans-serif"><text class="z" x="290" y="80">z</text><text class="z z2" x="300" y="70" font-size="24">z</text><text class="z z3" x="310" y="62" font-size="18">z</text></g></svg></div></div>`;
 }
 
-/* ===== map ===== */
-function showMap() {
-  screen = 'map'; render = showMap; topBar('title');
-  const u = SAVE.stars.findIndex(s => s === 0), cur = u < 0 ? 4 : u;
-  const P = [[27, 80], [72, 60], [28, 38], [72, 16]];
-  const path = P.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
-  $('#main').innerHTML = `<div class="map"><svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${path}" stroke="rgba(255,255,255,.6)" fill="none" vector-effect="non-scaling-stroke" style="stroke-width:10px;stroke-dasharray:2 20;stroke-linecap:round"/></svg>
-  ${LEVELS.map((lv, i) => { const st = i < cur ? 'done' : i === cur ? 'cur' : 'lock'; return `<div class="node ${st}" data-i="${i}" style="left:${P[i][0]}%;top:${P[i][1]}%"><div class="disc">${st === 'lock' ? I.lock : i + 1}</div><div class="nm">${lvName(i)}</div><div class="st">${[0, 1, 2].map(k => STAR(k < SAVE.stars[i])).join('')}</div></div>`; }).join('')}</div>
-  ${cur >= 4 ? `<div style="padding:0 0 16px"><button class="btn" id="fin">${L('看總結', 'See summary')}</button></div>` : ''}`;
-  $('#main').querySelectorAll('.node').forEach(n => n.onclick = () => { const i = +n.dataset.i; if (i > cur) { SFX.no(); return; } ac(); SFX.pick(); startLevel(i); });
-  if ($('#fin')) $('#fin').onclick = showFinal;
+/* ---------- 1 pick a bed ---------- */
+const BEDS={board:{zh:'硬板床',en:'Hard board',area:.22,pres:.92,col:'#ff4f64'},foam:{zh:'泡棉床',en:'Foam bed',area:.82,pres:.34,col:'#39c38b'}};
+function bedSvg(k){
+  const foam=k==='foam';
+  return`<svg viewBox="0 -36 200 186" aria-hidden="true"><ellipse cx="100" cy="140" rx="86" ry="7" fill="#2b1a3d14"/>
+  ${foam?`<path id="fs-${k}" d="${foamPath(0)}" fill="#ffe08a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><g fill="#f5c84a" id="fd-${k}">${[34,62,138,166].map(c=>`<circle cx="${c}" cy="116" r="4"/>`).join('')}</g>`
+  :`<rect x="14" y="96" width="172" height="36" rx="8" fill="#c99a6b" stroke="${INK}" stroke-width="3"/><path d="M26 108h40M80 118h50M140 106h32" stroke="#a87a4d" stroke-width="3" stroke-linecap="round"/>`}
+  <g class="mochi" id="mc-${k}" style="transform:translateY(-36px)"><g id="mq-${k}" transform="translate(100 ${foam?70:62})">${mochiSide('sleep')}</g></g>
+  <path id="ct-${k}" d="" fill="none" stroke="${BEDS[k].col}" stroke-width="6" stroke-linecap="round" opacity="0"/></svg>`;
 }
-function startLevel(i) { curLv = i; LEVELS[i].kind === 'foam' ? foamLevel(i) : planLevel(i); }
-
-function introPanel(i, body, icons) {
-  if (SAVE.seen[i]) return; SAVE.seen[i] = 1;
-  const ov = panel(`<div class="lv">${L('第 ' + (i + 1) + ' 關', 'LEVEL ' + (i + 1))}</div><h2>${lvName(i)}</h2><div class="ico">${icons || ''}</div><p>${body}</p><button class="btn">${L('開始！', 'Go!')}</button>`);
-  ov.querySelector('.btn').onclick = () => { SFX.pick(); ov.remove(); };
+const foamPath=d=>{let s='M14 132 L14 96 ';for(let i=0;i<=40;i++){const X0=14+172*i/40,y=96+d*Math.exp(-Math.pow((X0-100)/44,2));s+=`L${X0.toFixed(1)} ${y.toFixed(1)} `}return s+'L186 132 Z'};
+function bed(){
+  W.innerHTML=`<div class="lay"><div>${talk(L('先幫麻糬挑一張床！','First, pick a bed for Mochi!'),L('點一下床，讓麻糬躺上去。兩張都可以試試看。','Tap a bed to drop Mochi on it. Try both!'))}</div>
+  <div class="stage pop"><div class="beds">${['board','foam'].map(k=>`<button class="card ${x.bed===k?'sel':''} ${x.dropped[k]?'dn':''}" id="bd-${k}"><span class="nm">${L(BEDS[k].zh,BEDS[k].en)}<em>${L('今晚睡這張','Tonight')}</em></span>${bedSvg(k)}
+  <span class="mb"><span>${L('接觸面積','Contact area')}</span><span class="mt"><i style="background:#7fb8ff"></i></span><span>${L('壓力','Pressure')}</span><span class="mt"><i style="background:${BEDS[k].col}"></i></span></span><span class="tap">${L('👆 點我放下麻糬','👆 Tap to drop Mochi')}</span></button>`).join('')}</div></div></div>`;
+  ['board','foam'].forEach(k=>{$('#bd-'+k).onclick=()=>drop(k);if(x.dropped[k])land(k,true)});
 }
-function hintPanel(t) { const ov = panel(`<div class="lv">${L('提示', 'HINT')}</div><p style="color:${INK};font-weight:900;font-size:17px;margin:10px 0 16px">${t}</p><button class="btn">OK</button>`); ov.querySelector('.btn').onclick = () => ov.remove(); }
-function winPanel(stars, line) {
-  SAVE.stars[curLv] = Math.max(SAVE.stars[curLv], stars); const last = curLv === 3;
-  setTimeout(() => { SFX.win(); confetti(stars === 3 ? 120 : 60); }, 150);
-  const ov = panel(`<div class="lv">${L('過關！', 'CLEAR!')}</div><div class="bigst">${[0, 1, 2].map(k => STAR(k < stars)).join('')}</div><p style="color:${INK};font-weight:900;font-size:16px">${line}</p>
-  <div class="row"><button class="btn w" id="again">${L('重玩', 'Retry')}</button><button class="btn" id="next">${last ? L('看總結', 'Summary') : L('下一關', 'Next')}</button></div>`);
-  ov.querySelectorAll('.bigst svg').forEach((s, k) => { s.style.animationDelay = (.2 + k * .2) + 's'; if (k < stars) setTimeout(() => SFX.star(k), 200 + k * 200); });
-  $('#again').onclick = () => { SFX.pick(); startLevel(curLv); };
-  $('#next').onclick = () => { SFX.pick(); last ? showFinal() : startLevel(curLv + 1); };
+function land(k,instant){
+  const foam=k==='foam',mc=$('#mc-'+k),mq=$('#mq-'+k),ct=$('#ct-'+k),card=$('#bd-'+k);
+  mc.style.transition=instant?'none':'';mc.style.transform='translateY(0)';card.classList.add('dn');
+  const bars=card.querySelectorAll('.mt i');bars[0].style.transform=`scaleX(${BEDS[k].area})`;bars[1].style.transform=`scaleX(${BEDS[k].pres})`;
+  const finish=()=>{if(foam){mq.setAttribute('transform','translate(100 84)');ct.setAttribute('d','M60 104 Q100 128 140 104')}else{mq.setAttribute('transform','translate(100 64) scale(1.06 .94)');ct.setAttribute('d','M84 96 L116 96')}ct.style.opacity=1;ct.style.transition='opacity .4s'};
+  if(instant){if(foam)$('#fs-'+k).setAttribute('d',foamPath(20));finish();return}
+  setTimeout(()=>{play(foam?'land':'boing');buzz(foam?20:40);let t0=null;
+    const step=ts=>{t0=t0||ts;const u=Math.min(1,(ts-t0)/500),e=1-Math.pow(1-u,3);
+      if(foam){$('#fs-'+k).setAttribute('d',foamPath(20*e));mq.setAttribute('transform',`translate(100 ${70+14*e})`)}
+      else{const sq=Math.sin(u*Math.PI)*.12;mq.setAttribute('transform',`translate(100 ${62+2*u}) scale(${1+sq} ${1-sq})`)}
+      if(u<1)requestAnimationFrame(step);else finish()};requestAnimationFrame(step)},380);
 }
-
-/* ===== foam puzzle =====
- 5 x 12 grid, patient seen from above. Each body part shares its weight over the tiles that touch the bed.
- Tile value = part weight / touching tiles x bone factor (teaching numbers). Green when <= 2.5. */
-const COLS = 5, ROWS = 12, LIMIT = 2.5;
-function bodyMap() {
-  const C = {}; const add = (c, r, reg, o = {}) => C[c + ',' + r] = Object.assign({ c, r, reg, touch: false, bony: 1 }, o);
-  add(2, 0, 'head', { touch: true, bony: 1.5, face: true });
-  for (let c = 1; c <= 3; c++) for (let r = 1; r <= 2; r++) add(c, r, 'back', { touch: r === 1 || c === 2 });
-  C['1,1'].bony = C['3,1'].bony = 1.5;
-  for (let c = 1; c <= 3; c++) { add(c, 3, 'pelvis'); add(c, 4, 'pelvis'); add(c, 5, 'pelvis', { touch: true }); }
-  C['2,5'].bony = 1.5;
-  for (const c of [1, 3]) { const leg = c === 1 ? 'legR' : 'legL'; add(c, 6, leg, { touch: true }); add(c, 7, leg); add(c, 8, leg); add(c, 9, leg, { calf: true }); add(c, 10, leg, { calf: true }); add(c, 11, leg, { touch: true, bony: 5, heel: true }); }
-  return C;
-}
-const WEIGHT = { head: 1.6, back: 6, pelvis: 8, legR: 2.4, legL: 2.4 };
-function computeFoam(C) {
-  const contact = k => { const x = C[k]; if (x.heel && Object.values(C).some(y => y.reg === x.reg && y.calf && y.foam)) return false; return x.touch || !!x.foam; };
-  const regs = {}, out = {}; for (const k in C) if (contact(k)) (regs[C[k].reg] = regs[C[k].reg] || []).push(k);
-  for (const k in C) out[k] = contact(k) ? WEIGHT[C[k].reg] / regs[C[k].reg].length * C[k].bony : null;
-  return out;
-}
-function foamLevel(i) {
-  screen = 'level';
-  const C = bodyMap();
-  if (i === 0) for (const c of [1, 3]) for (const r of [9, 10]) C[c + ',' + r].foam = 'lock';
-  if (i === 1) { C['1,3'].foam = 'lock'; C['2,3'].foam = 'lock'; }
-  const pieces = i === 0 ? [[[0, 0], [1, 0]], [[0, 0]]] : [[[0, 0], [0, 1]], [[0, 0], [0, 1]], [[0, 0], [1, 0]]];
-  const par = i === 0 ? 1 : 2, used = pieces.map(() => null); let solved = false;
-  const hint = () => i === 0 ? L('腰下面沒有碰到床。把海綿塞進空隙，讓更多面積一起分擔重量。', 'The waist is not touching the bed. Fill the gap so more area shares the weight.') : L('腳跟面積小又貼著骨頭，怎麼墊都很難變綠。把海綿放在小腿下面，腳跟就會懸空。', 'Heels are tiny and bony, so padding them rarely helps. Put foam under the calves so the heels float.');
-  render = draw;
-  function draw() {
-    topBar('level');
-    $('#undoB').onclick = () => { SFX.clear(); foamLevel(i); };
-    $('#hintB').onclick = () => { SFX.pick(); hintPanel(hint()); };
-    const P = computeFoam(C), reds = Object.values(P).filter(v => v != null && v > LIMIT).length, usedN = used.filter(Boolean).length;
-    const vw = Math.min(innerWidth, 480) - 24, vh = innerHeight;
-    const cs = Math.max(26, Math.floor(Math.min((vw - 24 - 20) / COLS, (vh - 330) / ROWS - 5, 54)));
-    $('#main').innerHTML = `<div class="goal"><span class="dot"></span>${L('讓每一格都變綠', 'Make every tile green')}<span class="cnt">${L('紅色 ', 'red ')}${reds}</span></div>
-      <div class="boardWrap"><div class="board"><div class="grid" id="grid" style="grid-template-columns:repeat(${COLS},${cs}px);grid-auto-rows:${cs}px"></div></div></div>
-      <div class="tray" id="tray"></div>
-      <div class="legend"><span><i style="background:var(--g)"></i>${L('沒問題', 'OK')}</span><span><i style="background:var(--o)"></i>${L('有點多', 'a bit much')}</span><span><i style="background:var(--r)"></i>${L('變形太大', 'too much')}</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #e9bfa6"></i>${L('沒碰到床', 'not touching')}</span></div>`;
-    const g = $('#grid');
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      const k = c + ',' + r, x = C[k], d = document.createElement('div'); d.className = 'cell'; d.dataset.k = k;
-      if (x) {
-        const v = P[k]; d.classList.add(x.face ? 'face' : v == null ? 'gap' : 'body');
-        if (x.face) { d.innerHTML = face(reds ? 'sleep' : 'happy'); d.style.boxShadow = `inset 0 0 0 4px ${v <= LIMIT ? '#2ec27e' : '#ff5a5f'}`; }
-        if (x.foam) d.innerHTML += `<div class="foam ${x.foam === 'lock' ? 'lock' : ''}"></div>`;
-        if (v != null && !x.face) { const col = v <= LIMIT ? 'var(--g)' : v <= 3.3 ? 'var(--o)' : 'var(--r)'; d.innerHTML += `<div class="pr" style="background:${col};transform:scale(${.55 + Math.min(.45, v / 8)})"></div>`; }
-        if (x.bony > 1 && !x.face) d.innerHTML += `<span class="bone">${I.bone}</span>`;
-        if (x.foam && x.foam !== 'lock') d.onclick = () => { if (solved) return; const pi = x.foam; for (const kk in C) if (C[kk].foam === pi) delete C[kk].foam; used[pi - 1] = null; SFX.clear(); draw(); };
-      }
-      g.appendChild(d);
-    }
-    const tray = $('#tray');
-    pieces.forEach((pc, pi) => {
-      const w = Math.max(...pc.map(p => p[0])) + 1, h = Math.max(...pc.map(p => p[1])) + 1, ts = Math.round(cs * .8);
-      const el = document.createElement('div'); el.className = 'piece' + (used[pi] ? ' used' : ''); el.style.gridTemplateColumns = `repeat(${w},${ts}px)`; el.style.gridAutoRows = ts + 'px';
-      for (let y = 0; y < h; y++) for (let x2 = 0; x2 < w; x2++) { const s = document.createElement('i'); if (!pc.some(p => p[0] === x2 && p[1] === y)) s.style.visibility = 'hidden'; el.appendChild(s); }
-      tray.appendChild(el); dragPiece(el, pc, pi, cs);
-    });
-    if (!reds && !solved) { solved = true; const n = usedN <= par ? 3 : usedN === par + 1 ? 2 : 1; setTimeout(() => winPanel(n, i === 0 ? L('面積越大，每一格的變形越小。骨頭的地方最容易出事。', 'More area, less deformation per tile. Bony spots are the first to fail.') : L('腳跟懸空，負荷直接歸零！', 'Float the heels and their load drops to zero!')), 450); }
-  }
-  function dragPiece(el, pc, pi, cs) {
-    el.addEventListener('pointerdown', e => {
-      if (solved) return; e.preventDefault(); ac(); SFX.pick();
-      const w = Math.max(...pc.map(p => p[0])) + 1, h = Math.max(...pc.map(p => p[1])) + 1, gh = document.createElement('div'); gh.className = 'ghost';
-      gh.style.gridTemplateColumns = `repeat(${w},${cs}px)`; gh.style.gridAutoRows = cs + 'px';
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const s = document.createElement('i'); if (!pc.some(p => p[0] === x && p[1] === y)) s.style.visibility = 'hidden'; gh.appendChild(s); }
-      document.body.appendChild(gh); el.style.opacity = .3; let target = null;
-      const clear = () => document.querySelectorAll('.cell.drop,.cell.bad').forEach(c => c.classList.remove('drop', 'bad'));
-      const move = ev => {
-        const gx = ev.clientX - (w * cs) / 2, gy = ev.clientY - h * cs - 24; gh.style.left = gx + 'px'; gh.style.top = gy + 'px'; clear();
-        const el2 = document.elementFromPoint(gx + cs / 2, gy + cs / 2), anchor = el2 && el2.closest('.cell'); target = null; if (!anchor) return;
-        const [a0, b0] = anchor.dataset.k.split(',').map(Number), ks = pc.map(p => (a0 + p[0]) + ',' + (b0 + p[1])), ok = ks.every(k => C[k] && !C[k].foam && !C[k].face);
-        ks.forEach(k => { const c = document.querySelector(`.cell[data-k="${k}"]`); if (c) c.classList.add(ok ? 'drop' : 'bad'); }); if (ok) target = ks;
-      };
-      const up = () => {
-        removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); gh.remove(); el.style.opacity = ''; clear();
-        if (target) { target.forEach(k => C[k].foam = pi + 1); used[pi] = target; SFX.drop(); buzz(20); draw(); } else SFX.no();
-      };
-      move(e); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
-    });
-  }
-  draw();
-  introPanel(i, i === 0 ? L('把海綿拖到病人身體下面，<b>讓每一格都變綠</b>。有骨頭圖示的地方最容易變紅。', 'Drag foam under the patient to <b>turn every tile green</b>. Tiles with a bone turn red first.') : L('這次腳跟紅了！<b>用最少的海綿</b>解決，星星最多。', 'This time the heels are red! <b>Use the fewest pieces</b> for the most stars.'),
-    `<span style="width:40px;height:40px;border-radius:10px;background:var(--foam);box-shadow:inset 0 -4px 0 var(--foamD)"></span><span style="font-size:26px;font-weight:900">→</span><span style="width:40px;height:40px;border-radius:10px;background:var(--g)"></span>`);
+function drop(k){
+  ac();x.bed=k;const first=!x.dropped[k];x.dropped[k]=1;
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.id==='bd-'+k));shell();
+  if(first){play('drop');land(k)}else play('tap');
+  const both=x.dropped.board&&x.dropped.foam;
+  setTimeout(()=>{
+    if(k==='board')say(L('硬板床：只有一小塊碰到床！','Hard board: only a small patch touches!'),L('重量全擠在那一小塊，壓力很大。','All the weight squeezes into that patch, so the pressure is high.')+(both?' '+L('今晚要睡哪張？選好就按「下一步」。','Which bed tonight? Pick one, then tap Next.'):' '+L('試試另一張？','Try the other one?')),'sad');
+    else say(L('泡棉床：麻糬陷下去了！','Foam: Mochi sinks in!'),L('碰到床的面積變大，同樣的重量分散開來，壓力就變小。','A bigger area touches the bed, so the same weight spreads out and the pressure drops.')+(both?' '+L('今晚要睡哪張？選好就按「下一步」。','Which bed tonight? Pick one, then tap Next.'):' '+L('也試試硬板床？','Try the board too?')),'happy');
+  },first?950:50);
 }
 
-/* ===== night plan puzzle =====
- Each pose loads some bones. Light load: up to 2 hours in a row; heavy: 1 hour; too heavy (90 deg): not even 1 hour.
- One hour of rest resets a bone. A wound may never be loaded. Fewer turns = better sleep = more stars. */
-const LOADS = { B: { sac: 'hi' }, R30: { R: 'lo' }, L30: { L: 'lo' }, R90: { R: 'vh' }, L90: { L: 'vh' } };
-const CAP = { lo: 2, hi: 1, vh: 0 };
-function evalPlan(plan, wound) {
-  const grid = {}, bad = [];
-  for (const s of ['R', 'sac', 'L']) { let run = 0; grid[s] = plan.map((p, t) => { const lv = p && LOADS[p][s]; if (!lv) { run = 0; return null; } run++; const x = s === wound || run > CAP[lv]; if (x) bad.push([s, t]); return { lv, x }; }); }
-  const turns = plan.reduce((n, p, t) => n + (t && p && plan[t - 1] && p !== plan[t - 1] ? 1 : 0), 0);
-  return { grid, bad, turns, full: plan.every(Boolean) };
+/* ---------- 2 the night ---------- */
+// teaching numbers: seconds of play for a spot to fill up, by bed
+const NIGHT=34,FILL={board:{S:3.6,H:4.6},foam:{S:8.5,H:10.5}},REST=7,TURN_COST=8,SORE_COST=12;
+const SPOTS={R:{x:120,y:200,zh:'右髖',en:'R hip'},S:{x:160,y:236,zh:'薦骨',en:'Sacrum'},L:{x:200,y:200,zh:'左髖',en:'L hip'}};
+const LOADS={R:'R',B:'S',L:'L'};
+function poseIcon(p){const r=p==='R'?-28:p==='L'?28:0;return`<svg viewBox="-30 -18 60 36" aria-hidden="true"><rect x="-28" y="9" width="56" height="6" rx="3" fill="#cfe9ff" stroke="${INK}" stroke-width="2"/>${p!=='B'?`<path d="M${p==='R'?6:-6} 9 L${p==='R'?24:-24} 9 L${p==='R'?14:-14} -4Z" fill="#ffd95c" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`:''}<g transform="translate(0 ${p==='B'?-1:-3}) rotate(${r})"><ellipse rx="17" ry="10" fill="#fffaf5" stroke="${INK}" stroke-width="2.4"/><circle cx="${p==='R'?-9:p==='L'?9:0}" cy="${p==='B'?6:5}" r="3.2" fill="#ff4f64"/></g></svg>`}
+function room(){
+  const gauges=Object.entries(SPOTS).map(([k,s])=>`<g class="gz" id="g${k}" transform="translate(${s.x} ${s.y})"><circle r="19" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle class="ring" id="r${k}" r="13" fill="none" stroke="#39c38b" stroke-width="8" stroke-dasharray="0 82" transform="rotate(-90)"/><text y="36" text-anchor="middle" font-size="13" fill="${INK}" font-family="Huninn,Arial Rounded MT Bold,sans-serif" stroke="#fff" stroke-width="4" paint-order="stroke">${L(s.zh,s.en)}</text><g id="sr${k}" opacity="0"><rect x="-13" y="-5" width="26" height="10" rx="5" fill="#ffc0cf" stroke="${INK}" stroke-width="2" transform="rotate(-35)"/><rect x="-13" y="-5" width="26" height="10" rx="5" fill="#ffc0cf" stroke="${INK}" stroke-width="2" transform="rotate(35)"/></g></g>`).join('');
+  return`<svg viewBox="0 0 320 330" aria-hidden="true"><defs><clipPath id="win"><rect x="214" y="16" width="84" height="64" rx="12"/></clipPath></defs>
+  <rect x="214" y="16" width="84" height="64" rx="12" fill="#1f1d4a" stroke="#ffffff55" stroke-width="3"/><g clip-path="url(#win)"><circle id="sky" cx="256" cy="48" r="13" fill="#ffd95c"/></g><path d="M256 16v64M214 48h84" stroke="#ffffff55" stroke-width="3"/>
+  <rect x="58" y="30" width="204" height="290" rx="26" fill="#d99c6a" stroke="${INK}" stroke-width="4"/><rect x="70" y="44" width="180" height="264" rx="18" fill="${x.bed==='foam'?'#ffe08a':'#e8d2b8'}" stroke="${INK}" stroke-width="3"/>
+  ${x.bed==='foam'?`<g fill="#f5c84a" opacity=".8">${Array.from({length:24},(_,i)=>`<circle cx="${84+(i%6)*30}" cy="${60+Math.floor(i/6)*68+(i%2)*20}" r="5"/>`).join('')}</g>`:`<path d="M80 110h160M80 180h160M80 250h160" stroke="#cdb08f" stroke-width="3"/>`}
+  <rect x="112" y="56" width="96" height="40" rx="18" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  <g id="mo"><path id="wdg" d="" fill="#ffd95c" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+   <g id="hd" transform="translate(160 86)"><circle r="30" fill="#fffaf5" stroke="${INK}" stroke-width="3.5"/><path d="M-26-12q20-24 50-6 8-12 18-8-9 4-8 12" fill="#ff9ab5" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><g id="fc"></g><g fill="#ff8fa8" opacity=".65"><ellipse cx="-17" cy="12" rx="5" ry="3"/><ellipse cx="17" cy="12" rx="5" ry="3"/></g></g>
+   <path d="M96 128q64-20 128 0v150q0 22-22 22h-84q-22 0-22-22z" fill="#9fd0ff" stroke="${INK}" stroke-width="3.5"/><path d="M96 150q64-18 128 0" stroke="#fff" stroke-width="8" fill="none" opacity=".7"/><g fill="#fff" opacity=".75"><circle cx="120" cy="180" r="5"/><circle cx="200" cy="176" r="5"/><circle cx="160" cy="270" r="5"/><circle cx="118" cy="272" r="4"/><circle cx="204" cy="280" r="4"/></g>
+   ${gauges}</g>
+  <g id="zz" fill="#fff" font-size="22" font-family="Huninn,Arial Rounded MT Bold,sans-serif"><text class="z" x="196" y="64">z</text><text class="z z2" x="206" y="54" font-size="17">z</text></g></svg>`;
 }
-function planLevel(i) {
-  screen = 'level';
-  const N = i === 2 ? 4 : 6, wound = i === 3 ? SAVE.wound : null, par = i === 2 ? 1 : wound === 'sac' ? 2 : 3;
-  const plan = Array(N).fill(null); let sel = null, solved = false;
-  const hours = ['22', '23', '00', '01', '02', '03'];
-  const sname = s => ({ R: L('右髖', 'R hip'), sac: L('薦骨', 'Sacrum'), L: L('左髖', 'L hip') })[s];
-  const pname = k => ({ B: L('平躺', 'Back'), R30: L('右 30°', 'R 30°'), L30: L('左 30°', 'L 30°'), R90: L('右 90°', 'R 90°'), L90: L('左 90°', 'L 90°') })[k];
-  const hint = () => wound ? L(`傷口在${sname(wound)}，一小時都不能壓。其他骨頭：輕壓最多 2 小時、重壓 1 小時，休息 1 小時就恢復。`, `The wound is on the ${sname(wound)}: never load it. Other bones: light up to 2 h, heavy 1 h, and 1 h of rest resets.`) : L('30° 側躺只輕壓一邊的髖骨，可以撐 2 小時。90° 太重，一小時都不行。', 'A 30° tilt lightly loads one hip, fine for 2 hours. 90° is too heavy for even 1 hour.');
-  render = draw;
-  function draw() {
-    topBar('level');
-    $('#undoB').onclick = () => { SFX.clear(); plan.fill(null); sel = null; draw(); };
-    $('#hintB').onclick = () => { SFX.pick(); hintPanel(hint()); };
-    const ev = evalPlan(plan, wound);
-    $('#main').innerHTML = `<div class="goal"><span class="dot"></span>${L(`排滿 ${N} 小時，不能有 ✕`, `Fill ${N} hours with no ✕`)}<span class="cnt">${L('翻身 ', 'turns ')}${ev.turns}</span></div>
-    <div class="sched"><div class="night"><div class="slots" style="grid-template-columns:repeat(${N},1fr);margin-top:20px">${plan.map((p, t) => `<div class="slot ${p ? 'fill' : ''}" data-t="${t}"><b>${hours[t]}:00</b>${p ? poseSvg(p, wound) : `<span style="font-size:24px;font-weight:900;color:#b7c3e8">+</span>`}</div>`).join('')}</div>
-      <div class="meter" style="grid-template-columns:auto repeat(${N},1fr)">${['R', 'sac', 'L'].map(s => `<div class="mlab">${sname(s)}${s === wound ? `<span class="w">${L('傷口', 'wound')}</span>` : ''}</div>${ev.grid[s].map(c => `<div class="mc ${c ? (c.x ? 'x' : c.lv) : ''}">${c && c.x ? '✕' : ''}</div>`).join('')}`).join('')}</div></div>
-      <div class="rule"><span><i style="background:#ffd27a"></i>${L('輕壓 ≤ 2 小時', 'light ≤ 2 h')}</span><span><i style="background:#ff8f5a"></i>${L('重壓 ≤ 1 小時', 'heavy ≤ 1 h')}</span><span><i style="background:#d94a7a"></i>${L('太重，不行', 'too heavy')}</span></div>
-      <div class="cards">${Object.keys(POSES).map(k => `<div class="card ${sel === k ? 'sel' : ''}" data-p="${k}">${poseSvg(k, wound)}<b>${pname(k)}</b></div>`).join('')}</div></div>`;
-    document.querySelectorAll('.slot').forEach(s => s.onclick = () => { if (solved) return; const t = +s.dataset.t; if (sel) { plan[t] = sel; SFX.drop(); afterPlace(t); } else if (plan[t]) { plan[t] = null; SFX.clear(); draw(); } else { SFX.no(); toast(L('先選一張姿勢卡', 'Pick a pose card first')); } });
-    document.querySelectorAll('.card').forEach(dragCard);
-  }
-  function afterPlace(t) {
-    draw(); const ev = evalPlan(plan, wound), b = ev.bad.find(b => b[1] === t);
-    if (b) { SFX.bad(); buzz(60); toast(b[0] === wound ? L('壓到傷口了！', 'That presses the wound!') : L(`${sname(b[0])}撐不住！`, `The ${sname(b[0])} can’t take it!`), '#ff5a5f'); }
-    if (ev.full && !ev.bad.length && !solved) { solved = true; const n = ev.turns <= par ? 3 : ev.turns <= par + 2 ? 2 : 1; setTimeout(() => winPanel(n, wound ? L('傷口位置不同，最好的排法也不同。預防要配合每個人。', 'A different wound means a different best plan. Prevention should fit the person.') : L('負荷越大，能撐的時間越短。大小和時間都重要。', 'The bigger the load, the shorter the safe time. Both size and time matter.')), 500); }
-  }
-  function dragCard(cd) {
-    cd.addEventListener('pointerdown', e => {
-      if (solved) return; ac(); const k = cd.dataset.p, x0 = e.clientX, y0 = e.clientY; let dragging = false, gh = null, over = null;
-      const move = ev => {
-        if (!dragging && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) { dragging = true; gh = cd.cloneNode(true); gh.style.cssText = `position:fixed;z-index:20;pointer-events:none;width:${cd.offsetWidth}px;transform:scale(1.1) rotate(-4deg);`; document.body.appendChild(gh); }
-        if (!dragging) return; gh.style.left = ev.clientX - cd.offsetWidth / 2 + 'px'; gh.style.top = ev.clientY - cd.offsetHeight - 14 + 'px';
-        document.querySelectorAll('.slot.drop').forEach(s => s.classList.remove('drop')); const el = document.elementFromPoint(ev.clientX, ev.clientY - cd.offsetHeight / 2 - 14); over = el && el.closest('.slot'); if (over) over.classList.add('drop');
-      };
-      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
-        if (dragging) { gh.remove(); if (over) { const t = +over.dataset.t; plan[t] = k; sel = null; SFX.drop(); afterPlace(t); } else draw(); }
-        else { sel = k; SFX.pick(); draw(); } };
-      addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
-    });
-  }
-  draw();
-  introPanel(i, i === 2 ? L('把姿勢卡放進每個小時（點卡片再點格子，或直接拖過去）。<b>骨頭撐太久就會出現 ✕</b>。翻身越少，星星越多。', 'Put a pose card in every hour (tap a card, then a slot, or drag it). <b>A bone loaded too long gets a ✕</b>. Fewer turns, more stars.') : L(`這位病人的<b>${sname(wound)}有傷口</b>，傷口一小時都不能壓。`, `This patient has a <b>wound on the ${sname(wound)}</b>. It cannot be loaded for even one hour.`),
-    i === 2 ? poseSvg('L30', null, [90, 52]) + poseSvg('R30', null, [90, 52]) : poseSvg('B', wound, [120, 68]));
+function faceSvg(m,p){const dx=p==='R'?-6:p==='L'?6:0;return m==='ouch'?`<path d="M${-14+dx}-2l7 4-7 4M${14+dx}-2l-7 4 7 4" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${-5+dx} 14q5-5 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+ :m==='wake'?`<circle cx="${-10+dx}" cy="2" r="3.4" fill="${INK}"/><circle cx="${10+dx}" cy="2" r="3.4" fill="${INK}"/><path d="M${-4+dx} 13h8" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`
+ :m==='meh'?`<path d="M${-15+dx} 2h9M${6+dx} 2h9" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M${-5+dx} 14q5-4 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+ :m==='happy'?`<path d="M${-15+dx} 3q4.5-6 9 0M${6+dx} 3q4.5-6 9 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${-6+dx} 11q6 7 12 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+ :`<path d="M${-15+dx} 1q4.5 4 9 0M${6+dx} 1q4.5 4 9 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="${dx}" cy="13" rx="2.6" ry="2.2" fill="${INK}"/>`}
+const NEW=()=>({t:0,pose:'B',g:{R:0,S:0,L:0},sore:{R:0,S:0,L:0},sores:0,sleep:100,turns:0,run:false,done:false,raf:0,last:0,face:'sleep',faceT:0,warned:{},sayT:0});
+function night(){
+  if(!x.night)x.night=NEW();const n=x.night;
+  W.innerHTML=`<div class="lay"><div>${talk(L('麻糬睡著了，不會自己翻身。','Mochi is asleep and cannot turn over.'),L('圈圈是骨頭附近的組織。壓太久會變紅；滿了就受傷。<br>快滿的時候幫他換姿勢，但每翻一次都會吵醒他一點。','Each ring is the tissue near a bone. Pressed too long, it turns red; full means injured.<br>Change his position before it fills, but every turn wakes him a little.'))}</div>
+  <div class="stage nt pop"><div class="hud"><span class="clk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff"/><path d="M12 7v5l3 2" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span id="ck">22:00</span></span><span class="prog"><i id="pg"></i></span><span class="slp">💤<span class="bar"><i id="sl" style="width:100%"></i></span></span></div>
+  <div class="room" id="rm">${room()}<div class="spl" id="spl"><button class="gold" id="lo2">${L('關燈，開始！','Lights out!')}</button><small>${L('紅圈快滿時，按下面的姿勢按鈕。','When a ring is nearly full, tap a position below.')}</small></div></div>
+  <div class="ctl">${['R','B','L'].map(p=>`<button id="p${p}" class="${n.pose===p?'on':''}">${poseIcon(p)}<span>${L({R:'右側躺',B:'平躺',L:'左側躺'}[p],{R:'Right side',B:'On back',L:'Left side'}[p])}</span></button>`).join('')}</div></div></div>`;
+  ['R','B','L'].forEach(p=>$('#p'+p).onclick=()=>turn(p));
+  $('#lo2').onclick=countdown;drawNight();
+  if(n.done){$('#spl').remove();endScene()}
+}
+function drawNight(){
+  const n=x.night;if(!n||!$('#rm'))return;
+  for(const k in SPOTS){const v=Math.min(100,n.g[k]),r=$('#r'+k),col=v<55?'#39c38b':v<80?'#ffb01f':'#ff4f64';r.setAttribute('stroke-dasharray',`${(v/100*81.7).toFixed(1)} 82`);r.setAttribute('stroke',col);$('#g'+k).classList.toggle('hot',v>=80);$('#sr'+k).setAttribute('opacity',n.sore[k]?1:0)}
+  const p=n.pose,mo=$('#mo');mo.style.transformOrigin='160px 200px';mo.style.transform=p==='R'?'translateX(-16px) rotate(-7deg) scaleX(.92)':p==='L'?'translateX(16px) rotate(7deg) scaleX(.92)':'none';
+  $('#wdg').setAttribute('d',p==='R'?'M222 140 L250 150 L248 280 L222 290Z':p==='L'?'M98 140 L70 150 L72 280 L98 290Z':'');
+  $('#fc').innerHTML=faceSvg(n.face,p);$('#zz').style.opacity=n.face==='sleep'&&n.run?1:0;
+  const h=22+n.t/NIGHT*8,hh=Math.floor(h)%24,mm=Math.floor((h%1)*60/15)*15;$('#ck').textContent=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+  $('#pg').style.width=(n.t/NIGHT*100)+'%';$('#sl').style.width=n.sleep+'%';
+  const sky=$('#sky'),u=n.t/NIGHT;sky.setAttribute('cy',(48+u*44).toFixed(1));if(n.done){sky.setAttribute('fill','#ffb347');sky.setAttribute('cy',52)}
+  ['R','B','L'].forEach(q=>$('#p'+q).classList.toggle('on',q===p));
+}
+function countdown(){
+  ac();const spl=$('#spl');let c=3;spl.innerHTML=`<b>3</b>`;play('cnt');
+  const tick=()=>{c--;if(c>0){spl.innerHTML=`<b>${c}</b>`;play('cnt')}else{spl.remove();play('go');startNight();return}setTimeout(tick,650)};setTimeout(tick,650);
+}
+function startNight(){const n=x.night;n.run=true;n.last=performance.now();say(L('晚安，麻糬！','Good night, Mochi!'),L('盯著圈圈，紅了就換姿勢。','Watch the rings and turn him when one turns red.'));n.raf=requestAnimationFrame(loop)}
+function fx(t,k,col){const rm=$('#rm');if(!rm)return;const s=SPOTS[k]||{x:160,y:120},e=document.createElement('div');e.className='fx';e.textContent=t;if(col)e.style.color=col;e.style.left=(s.x/320*100)+'%';e.style.top=(s.y/330*100-6)+'%';rm.appendChild(e);setTimeout(()=>e.remove(),1100)}
+function loop(ts){
+  const n=x.night;if(!n||!n.run)return;const dt=Math.min(.1,(ts-n.last)/1000);n.last=ts;n.t+=dt;
+  const loaded=LOADS[n.pose],f=FILL[x.bed||'foam'];
+  for(const k in n.g){if(k===loaded){n.g[k]+=100/(k==='S'?f.S:f.H)*dt}else n.g[k]=Math.max(0,n.g[k]-100/REST*dt)}
+  const v=n.g[loaded];
+  if(v>=80&&!n.warned[loaded]){n.warned[loaded]=1;play('warn');n.face='meh';say(L(`${SPOTS[loaded].zh}快撐不住了！`,`The ${SPOTS[loaded].en.toLowerCase()} is nearly full!`),L('換個姿勢，讓它休息一下。','Change position so it can rest.'),'sad')}
+  if(v>=100){if(!n.sore[loaded])n.sores++;n.sore[loaded]=1;n.g[loaded]=60;n.warned[loaded]=0;n.sleep=Math.max(0,n.sleep-SORE_COST);n.face='ouch';n.faceT=1.2;play('ouch');buzz([60,40,60]);fx(L('好痛！','Ouch!'),loaded,'#ffd0d8');const rm=$('#rm');rm.classList.remove('shake');void rm.offsetWidth;rm.classList.add('shake');say(L('哎呀，壓太久了…','Oh no, pressed too long...'),L('那裡受傷了。下次早一點翻身。','That spot is hurt. Turn a little earlier next time.'),'sad')}
+  if(n.faceT>0){n.faceT-=dt;if(n.faceT<=0)n.face=n.g[LOADS[n.pose]]>=80?'meh':'sleep'}else if(n.face==='meh'&&n.g[LOADS[n.pose]]<80)n.face='sleep';
+  if(Math.floor(n.t*1.2)!==Math.floor((n.t-dt)*1.2))play('tick');
+  if(n.t>=NIGHT){n.t=NIGHT;n.run=false;n.done=true;n.face='happy';drawNight();endScene();return}
+  drawNight();n.raf=requestAnimationFrame(loop);
+}
+function turn(p){
+  const n=x.night;if(!n)return;ac();
+  if(!n.run){if(!n.done){play('tap');const spl=$('#spl');if(spl){spl.querySelector('.gold')&&spl.querySelector('.gold').animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:300})}}return}
+  if(p===n.pose)return;const was=LOADS[n.pose];n.pose=p;n.turns++;n.sleep=Math.max(0,n.sleep-TURN_COST);n.face='wake';n.faceT=.7;play('roll');buzz(15);
+  if(n.g[was]>=55)fx(L('呼～','Phew!'),was);else fx(L('被吵醒了','Woken up'),'S','#cfe9ff');
+  if(n.g[was]>=55)say(L('很好！讓那裡休息一下。','Nice! That spot gets a rest.'),'','happy');else say(L('還沒紅就翻？','Turning so soon?'),L('翻太勤會吵醒麻糬，睡不好。','Turning too often keeps waking Mochi up.'));
+  drawNight();
+}
+function endScene(){
+  const n=x.night;play('win');x.res=score();shell();
+  say(L('天亮了！','Good morning!'),L('麻糬醒來了。按「看結果」看看他睡得怎麼樣。','Mochi is awake. Tap “See result” to see how the night went.'),'happy');
+}
+function score(){const n=x.night;let s=n.sores===0?3:n.sores===1?2:1;if(n.sleep<35)s=Math.max(1,s-1);return{stars:s,sores:n.sores,turns:n.turns,sleep:Math.round(n.sleep)}}
+
+/* ---------- 3 finish ---------- */
+function finish(){
+  const r=x.res||{stars:1,sores:0,turns:0,sleep:0},foam=x.bed==='foam';
+  const head=r.stars===3?L('完美的一夜！','A perfect night!'):r.sores?L('麻糬受了一點傷','Mochi got a little hurt'):L('沒有受傷，但睡不太好','No injury, but poor sleep');
+  W.innerHTML=`<div class="fin pop"><h1 style="margin-bottom:4px">${head}</h1><div class="stars">${[0,1,2].map(i=>STAR(i<r.stars)).join('')}</div>
+  <div class="cnt"><div><b>${r.turns}</b><small>${L('翻身次數','turns')}</small></div><div><b>${r.sores}</b><small>${L('受傷的地方','injured spots')}</small></div><div><b>${r.sleep}%</b><small>${L('睡眠','sleep')}</small></div></div>
+  <div class="les"><div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#ffd95c" stroke="${INK}" stroke-width="3"/><path d="M24 12v13l8 5" stroke="${INK}" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg><div><b>${L('翻身改變「時間」','Turning changes the time')}</b><small>${L('每個地方輪流休息，被壓的時間變短。','Each spot takes turns resting, so it is pressed for less time.')}</small></div></div>
+  <div><svg viewBox="0 0 48 48"><rect x="3" y="20" width="42" height="20" rx="6" fill="#ffe08a" stroke="${INK}" stroke-width="3"/><path d="M8 20q16 12 32 0" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="24" cy="14" r="9" fill="#fffaf5" stroke="${INK}" stroke-width="3"/></svg><div><b>${L('泡棉改變「面積」','Foam changes the area')}</b><small>${foam?L('你選了泡棉：重量分散，紅得比較慢。','You chose foam: the weight spread out, so rings filled slowly.'):L('你選了硬板床：面積小，紅得特別快。','You chose the board: small area, so rings filled fast.')}</small></div></div></div>
+  <div class="cue">${L('👀 回到投影片，回答第 6 題！','👀 Back to the slides for Question 6!')}</div><br>
+  <button class="go" id="again">${L('再玩一次','Play again')}</button>
+  <p class="fine">${L('遊戲數字是教學示意，不是真正的翻身時間或醫療建議。','Game numbers are for teaching only, not real turning times or medical advice.')}</p></div>`;
+  $('#again').onclick=()=>{play('tap');x=X();render()};
+  setTimeout(()=>{document.querySelectorAll('.stars .on').forEach((s,i)=>{s.style.animationDelay=(i*.25)+'s';setTimeout(()=>play('star'),i*250)});if(r.stars===3)confetti(140)},200);
 }
 
-/* ===== final ===== */
-function showFinal() {
-  screen = 'final'; render = showFinal; topBar('title');
-  const tot = SAVE.stars.reduce((a, b) => a + b, 0);
-  const B = [['#2ec27e', `<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="9" rx="3" fill="#ffd84d" stroke="${INK}" stroke-width="2"/><path d="M7 9V6M12 9V5M17 9V6" stroke="${INK}" stroke-width="2" stroke-linecap="round"/></svg>`, L('看變形，不只看壓力', 'Look at deformation, not only pressure'), L('骨頭附近變形最大；增加面積、讓腳跟懸空，都能減少變形。（第 1、2 關）', 'Tissue near bone deforms most; more area and floating heels reduce it. (Levels 1–2)')],
-  ['#ffa630', `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#fff" stroke="${INK}" stroke-width="2.2"/><path d="M12 7v5l3.5 2" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/></svg>`, L('大小和時間都重要', 'Both size and time matter'), L('輕壓撐得久，重壓撐不久，90° 一小時都不行。（第 3 關）', 'Light loads last longer, heavy ones less, and 90° not even an hour. (Level 3)')],
-  ['#ff5a5f', `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#fff" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/></svg>`, L('預防要配合每個人', 'Prevention should fit the person'), L('傷口位置不同，最好的翻身排法也不同。（第 4 關）', 'A different wound means a different best plan. (Level 4)')]];
-  $('#main').innerHTML = `<div class="final"><div class="hd"><h2>${L('全部過關！', 'All clear!')}</h2><div class="tot">${STAR(1).replace('<svg', '<svg width="26" height="26" style="vertical-align:-5px"')} ${tot} / 12</div></div>
-    ${B.map((b, k) => `<div class="badge" style="animation-delay:${.1 + k * .15}s"><div class="bi" style="background:${b[0]}">${b[1]}</div><div><b>${b[2]}</b><small>${b[3]}</small></div></div>`).join('')}
-    <div class="badge" style="background:#c8202f;color:#fff;justify-content:center;font-weight:900;font-size:20px;line-height:1.15;text-align:center;display:block;animation-delay:.6s">KEEP CALM<br><span style="font-size:12px">AND</span><br>TURN OVER</div>
-    <button class="btn" id="re">${L('再玩一次', 'Play again')}</button>
-    <div class="fine">${L('教學示意的數值，不是醫療建議，也不是人的安全標準。不收集任何資料。', 'Teaching numbers only: not medical advice or a safety limit for people. No data is collected.')}</div></div>`;
-  $('#re').onclick = () => { SFX.pick(); resetRun(); showMap(); };
-  if (tot >= 9) setTimeout(() => confetti(140), 300);
-}
+/* ---------- confetti ---------- */
+function confetti(nn){const cv=$('#cf'),rc=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=rc.width*d;cv.height=rc.height*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);const Wd=rc.width,H=rc.height,cols=['#ffb01f','#ff7aa2','#39c38b','#7c6cf0','#9fd0ff','#fff'],P=[];
+ for(let k=0;k<nn;k++)P.push({x:Wd/2+(Math.random()-.5)*120,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,a:Math.random()*6,s:6+Math.random()*7,c:cols[k%6]});
+ let f=0;(function st(){c.clearRect(0,0,Wd,H);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});if(++f<160)requestAnimationFrame(st);else c.clearRect(0,0,Wd,H)})()}
 
-/* ===== confetti ===== */
-function confetti(n) {
-  const cv = $('#cf'), r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = r.width * d; cv.height = r.height * d; const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
-  const W = r.width, H = r.height, cols = ['#ffd84d', '#2ec27e', '#ff5a5f', '#fff', '#ffa630', '#9ec5ff'], P = [];
-  for (let k = 0; k < n; k++) P.push({ x: W / 2 + (Math.random() - .5) * 100, y: H * .4, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, a: Math.random() * 6, s: 6 + Math.random() * 6, c: cols[k % 6] });
-  let f = 0; (function step() { c.clearRect(0, 0, W, H); P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.fillStyle = p.c; c.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); c.restore(); }); if (++f < 150) requestAnimationFrame(step); else c.clearRect(0, 0, W, H); })();
-}
-addEventListener('resize', () => { if (screen === 'level' && !document.querySelector('.ov')) render(); });
-document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : 'en';
-showTitle();
-</script>
-</body>
-</html>
+/* ---------- wiring ---------- */
+$('#nx').onclick=()=>{ac();play('tap');if(x.s===0)return go(1);if(x.s===1&&x.bed)return go(2);if(x.s===2&&x.night&&x.night.done)return go(3)};
+$('#bk').onclick=()=>{play('tap');if(x.s>0&&x.s<3)go(x.s-1)};
+$('#lz').onclick=()=>{LANG='zh';document.documentElement.lang='zh-Hant';relang()};$('#le').onclick=()=>{LANG='en';document.documentElement.lang='en';relang()};
+function relang(){if(x.s===2&&x.night&&x.night.run){shell();return}render()}
+$('#snd').onclick=()=>{SOUND=!SOUND;$('#snd').innerHTML=SND(SOUND);if(SOUND)play('tap')};
+document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';bg();render();
+</script></body></html>
