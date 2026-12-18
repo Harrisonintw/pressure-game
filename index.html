@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>躺著也會受傷｜互動組織力學實驗室</title>
-<meta name="description" content="可操作的 3D 組織力學實驗室：拖動骨頭、換床面、調床頭角度、讓時間前進，看深層肌肉的應變熱圖與損傷。">
+<title>躺著也會受傷｜細胞粒子實驗室</title>
+<meta name="description" content="由上千顆細胞粒子組成的組織切面：拖動骨頭、換床面、調床頭角度、讓時間前進，看深層肌肉細胞被擠壓、發熱、壞死。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f5f5f7;--mute:#9a9aa0;--hot:#ff2d75;--warm:#ff8a3d;--pale:#fff3d6;--glass:rgba(22,22,26,.62);--bd:rgba(255,255,255,.12)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;background:#000;overflow:hidden}
+html,body{height:100%;margin:0;background:#07040a;overflow:hidden}
 body{color:var(--ink);font:15px/1.5 "Inter","Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #gl.drag{cursor:grabbing}#gl.over{cursor:pointer}
@@ -100,12 +100,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 </style>
 </head>
 <body>
-<canvas id="gl" aria-label="3D 組織模型。拖動白色骨頭可改變負荷與滑動，拖動空白處可旋轉視角。"></canvas>
+<canvas id="gl" aria-label="粒子組織切面。拖動發光的骨頭可改變負荷與滑動，在組織上拖曳可以攪動細胞。"></canvas>
 <div class="vig"></div>
-<div class="lbl" id="lb1">骨頭（薦骨）</div><div class="lbl" id="lb2">軟組織切面</div><div class="lbl" id="lb3">床面</div>
-<div id="drag">拖我往下壓 ↓</div>
 
-<header><i></i><div><h1>躺著也會受傷</h1><span>互動組織力學實驗室</span></div><button id="info" aria-label="說明與出處">i</button></header>
+<header><i></i><div><h1>躺著也會受傷</h1><span>細胞粒子實驗室</span></div><button id="info" aria-label="說明與出處">i</button></header>
 
 <section id="panel" class="gl" aria-label="控制">
   <div class="ctl"><div class="h"><b><span class="wk">W2</span>體重負荷 F</b><output id="fo">100 N</output></div>
@@ -137,9 +135,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 <div class="modal" id="intro"><div class="gl">
   <h2>你來照顧<br><span class="hot">這塊組織 8 小時。</span></h2>
-  <p>白色球是骨頭，下面是皮膚、脂肪、肌肉的切面。顏色越熱，代表離損傷門檻越近。</p>
+  <p>每一顆光點都是一個細胞。上方發光的圓是骨頭，往下依序是肌肉、脂肪、皮膚和床面。細胞越熱，代表越接近損傷門檻；變成灰燼色，就是壞死了。</p>
   <div class="steps">
-    <div><kbd>拖</kbd>拖動骨頭：上下改變負荷，左右模擬身體下滑</div>
+    <div><kbd>拖</kbd>拖動骨頭：上下改變負荷，左右模擬身體下滑；在組織上拖曳可以攪動細胞</div>
     <div><kbd>床</kbd>換床面：接觸面積變大，應力就下降</div>
     <div><kbd>▶</kbd>讓時間前進：壓越久，肌肉能承受的門檻越低</div>
     <div><kbd>T</kbd>適時按「翻身」，讓組織休息</div>
@@ -169,12 +167,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
     <li>氣墊床可能降低風險，證據確定性低：Shi 等人，Cochrane，2021。<a href="https://pubmed.ncbi.nlm.nih.gov/34398473/" target="_blank" rel="noopener">連結</a></li>
     <li>住院成人盛行率 12.8%：Li 等人，2020。<a href="https://pubmed.ncbi.nlm.nih.gov/32113142/" target="_blank" rel="noopener">連結</a></li>
   </ol>
-  <p style="font-size:13px;color:var(--mute)">負荷、床面面積、損傷累積與熱圖都是教學用的簡化模型，不是有限元素計算，也不是翻身時間建議或醫療建議。</p>
+  <p style="font-size:13px;color:var(--mute)">負荷、床面面積、損傷累積與細胞顏色都是教學用的簡化模型，不是有限元素計算，也不是翻身時間建議或醫療建議。</p>
   <div class="btns"><button id="closeA">關閉</button></div>
 </div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -238,104 +234,126 @@ function finish(){
 }
 ui();
 
-let ok=!!window.THREE&&!!(window.THREE&&THREE.OrbitControls);let R3,scene,cam,ctr,sphere,uni,bed,bedMat,pts;
-try{
-  if(!ok)throw 0;
-  R3=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});
-  R3.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
-  R3.toneMapping=THREE.ACESFilmicToneMapping;R3.outputEncoding=THREE.sRGBEncoding;
-  scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x000000,.035);
-  cam=new THREE.PerspectiveCamera(mobile?52:34,1,.1,200);cam.position.set(4.6,3,mobile?13.5:11);
-  uni={uD:{value:.3},uR:{value:1},uSh:{value:0},uI:{value:.5},uThr:{value:1},uScar:{value:0},uCam:{value:new THREE.Vector3()},uT:{value:0}};
-  const seg=mobile?[110,36,56]:[170,52,90];
-  const g=new THREE.BoxGeometry(6,2,2.6,...seg);g.translate(0,-1,-1.3);
-  const mat=new THREE.ShaderMaterial({uniforms:uni,extensions:{derivatives:true},
-  vertexShader:`uniform float uD,uR,uSh,uI;varying vec3 vW;varying float vE,vF,vS;
-  void main(){vec3 p=position;float f=clamp(-p.y/2.0,0.,1.);float r=length(p.xz);
-    float a=max(sqrt(2.0*uD),0.05)*uR;float aa=a*(1.0+1.3*f);
-    float s=uD*exp(-(r*r)/(aa*aa))*(a/aa)*pow(1.0-f,1.15);p.y-=s;p.x+=uSh*(1.0-f);
-    float gg=(f+0.05)/0.22;float dw=gg*exp(1.0-gg);
-    vE=uI*exp(-(r*r)/(a*a*1.8))*dw+abs(uSh)*0.22*(1.0-0.5*f);vF=f;
-    vS=exp(-(r*r)/0.5)*smoothstep(.06,.18,f)*(1.0-smoothstep(.45,.7,f));
-    vec4 w=modelMatrix*vec4(p,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-  fragmentShader:`uniform float uThr,uScar,uT;uniform vec3 uCam;varying vec3 vW;varying float vE,vF,vS;
-  vec3 ramp(float e){e=clamp(e,0.,1.);vec3 c1=vec3(.16,.06,.30),c2=vec3(1.,.18,.46),c3=vec3(1.,.54,.24),c4=vec3(1.,.95,.84);
-    return e<.33?mix(c1,c2,e/.33):e<.66?mix(c2,c3,(e-.33)/.33):mix(c3,c4,(e-.66)/.34);}
-  void main(){vec3 N=normalize(cross(dFdx(vW),dFdy(vW)));vec3 V=normalize(uCam-vW);if(dot(N,V)<0.)N=-N;
-    vec3 base=vF<.05?vec3(.86,.62,.52):vF<.28?vec3(.80,.64,.34):vec3(.50,.12,.19);
-    float lam=.30+.70*max(dot(N,normalize(vec3(-.4,1.,.7))),0.);vec3 col=base*lam*.42;
-    float e=vE;col=mix(col,ramp(e)*(.55+.45*lam),smoothstep(.04,.30,e)*.92);
-    float k=e*9.;float d=min(fract(k),1.-fract(k));float ln=1.-smoothstep(0.,fwidth(k)*1.4,d);col+=ln*.22*step(.07,e);
-    float lb=1.-smoothstep(0.,fwidth(vF)*1.3,min(abs(vF-.05),abs(vF-.28)));col+=lb*.10;
-    float dm=smoothstep(uThr,uThr+.05,e);col=mix(col,vec3(1.,.98,.92),dm*.9);
-    float on=step(.01,uScar);float th0=1.-min(uScar,.95);float sc=smoothstep(th0,th0+.03,vS)*on;float ed=(smoothstep(th0-.05,th0,vS)-smoothstep(th0,th0+.03,vS))*on;col=mix(col,vec3(.22,.03,.12)*(.7+.3*lam),sc*.92);col+=ed*vec3(1.,.4,.6)*.9;
-    col+=(sin(uT*4.)*.5+.5)*dm*.12;
-    col+=pow(1.-max(dot(N,V),0.),3.)*vec3(1.,.28,.45)*.4;
-    gl_FragColor=vec4(col,1.);}`});
-  scene.add(new THREE.Mesh(g,mat));
-  sphere=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshPhysicalMaterial({color:0xf4efe6,roughness:.28,clearcoat:1,clearcoatRoughness:.15}));
-  scene.add(sphere);
-  bedMat=new THREE.MeshStandardMaterial({color:0xd9b45a,roughness:.75});
-  bed=new THREE.Mesh(new THREE.BoxGeometry(7.2,.5,3.4),bedMat);bed.position.set(0,-2.27,-1.3);scene.add(bed);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x220011,.55));
-  const kl=new THREE.DirectionalLight(0xffffff,1.6);kl.position.set(-4,8,6);scene.add(kl);
-  const rim=new THREE.PointLight(0xff2d75,40,30,2);rim.position.set(4,2,-5);scene.add(rim);
-  const rim2=new THREE.PointLight(0x64d2ff,18,30,2);rim2.position.set(-6,1,-3);scene.add(rim2);
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.ShaderMaterial({transparent:true,extensions:{derivatives:true},
-    vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-    fragmentShader:`varying vec3 vW;void main(){vec2 c=vW.xz/.8;vec2 gr=abs(fract(c-.5)-.5)/fwidth(c);float l=1.-min(min(gr.x,gr.y),1.);
-      float fade=exp(-length(vW.xz)*.08);gl_FragColor=vec4(vec3(1.,.4,.55)*l*.3*fade+vec3(.05,.02,.03)*fade,fade*.95);}`}));
-  floor.rotation.x=-Math.PI/2;floor.position.y=-2.62;scene.add(floor);
-  const N=mobile?700:1800,pg=new THREE.BufferGeometry(),pa=new Float32Array(N*3);
-  for(let i=0;i<N;i++){pa[i*3]=(Math.random()-.5)*40;pa[i*3+1]=Math.random()*14-2;pa[i*3+2]=(Math.random()-.5)*36-6}
-  pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
-  pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffb3c6,size:.05,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(pts);
-  ctr=new THREE.OrbitControls(cam,$('gl'));ctr.target.set(0,mobile?-2.4:-.6,-1);ctr.enablePan=false;ctr.enableDamping=true;ctr.dampingFactor=.08;
-  ctr.minDistance=6;ctr.maxDistance=22;ctr.minPolarAngle=.3;ctr.maxPolarAngle=1.62;ctr.autoRotate=!reduce;ctr.autoRotateSpeed=.35;
-}catch(e){ok=false;document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;left:0;right:0;top:45%;text-align:center;color:#9a9aa0">這台裝置無法顯示 3D，控制與數值仍可使用。</p>')}
-
-const BEDC=[0x55555a,0xd9b45a,0x5ac8fa],BEDH=[.5,1,1.5];
-if(ok){
-  const ray=new THREE.Raycaster(),m=new THREE.Vector2();let drag=null;
-  const hit=e=>{const r=$('gl').getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(m,cam);return ray.intersectObject(sphere).length>0};
-  $('gl').addEventListener('pointerdown',e=>{ctr.autoRotate=false;if(hit(e)){drag={x:e.clientX,y:e.clientY,F:S.F,a:S.ang};ctr.enabled=false;$('gl').classList.add('drag');$('gl').setPointerCapture(e.pointerId);seen.drag=1;e.preventDefault()}});
-  $('gl').addEventListener('pointermove',e=>{
-    if(drag){const k=500/innerHeight;S.F=clamp(Math.round((drag.F+(e.clientY-drag.y)*k)/5)*5,40,200);S.ang=clamp(Math.round((drag.a+(e.clientX-drag.x)*.15)/5)*5,0,60);ui();
-      toast('F','W2','應力 σ = F ⁄ A','往下壓：力越大，熱區越大、越深。');if(Math.abs(e.clientX-drag.x)>30)toast('G','W2','剪力：身體下滑','課堂第 27 頁：“Shear: skin ulcers from bed rest.”')}
-    else if(e.pointerType==='mouse')$('gl').classList.toggle('over',hit(e))});
-  const up=()=>{if(!drag)return;drag=null;ctr.enabled=true;$('gl').classList.remove('drag')};
-  $('gl').addEventListener('pointerup',up);$('gl').addEventListener('pointercancel',up);
-  const size=()=>{const w=innerWidth,h=innerHeight;R3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
-  addEventListener('resize',size);size();
+/* ---------- particle tissue ---------- */
+const cv=$('gl'),cx=cv.getContext('2d');
+const VW=1700,VH=900,BX=850,BY=330,BR=112,YM=560,YF=640,YS=666,YB=770,XL=370,XR=1330;
+const VIEW=mobile?{x:350,y:120,w:1000,h:700}:{x:0,y:40,w:1700,h:820};
+let sc=1,ox=0,oy=0,dpr=1;
+function size(){
+  dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+  let ax=0,ay=0,aw=innerWidth,ah=innerHeight;
+  if(mobile){ay=110;ah=innerHeight-110-(innerHeight*.32+110)}
+  sc=Math.min(aw/VIEW.w,ah/VIEW.h);ox=ax+(aw-VIEW.w*sc)/2-VIEW.x*sc;oy=ay+(ah-VIEW.h*sc)/2-VIEW.y*sc;
 }
+addEventListener('resize',size);size();
+const toV=(px,py)=>[(px-ox)/sc,(py-oy)/sc];
 
-const V=ok?new THREE.Vector3():null,C=ok?new THREE.Color():null;
-function place(el,x,y,z,show){V.set(x,y,z).project(cam);el.style.left=((V.x*.5+.5)*innerWidth)+'px';el.style.top=((-V.y*.5+.5)*innerHeight)+'px';el.style.opacity=show&&V.z<1?1:0}
-const cur={D:.3,I:.5,sh:0,R:1,lift:0,bh:1};let last=performance.now(),T=0,uiT=0;
+/* build particles */
+const P=[];const sp=mobile?11:8.5;
+function add(x,y,L){P.push({rx:x,ry:y,x,y,vx:0,vy:0,L,q:0,j:Math.random()*6.28,dead:0})}
+for(let y=70;y<YB;y+=sp)for(let x=XL;x<=XR;x+=sp){
+  const jx=x+(Math.random()-.5)*sp*.8,jy=y+(Math.random()-.5)*sp*.8;
+  if(Math.hypot(jx-BX,jy-BY)<BR+4)continue;
+  const L=jy<YM?0:jy<YF?1:jy<YS?2:3;
+  if(L===2&&Math.random()<.0)continue;
+  add(jx,jy,L);
+}
+const BONE=[];for(let i=0;i<(mobile?380:700);i++){const a=Math.random()*6.283,r=BR*Math.sqrt(Math.random());BONE.push({a,r,j:Math.random()*6.28})}
+/* layer colours: rgb */
+const BASE=[[196,52,86],[232,180,92],[246,190,168],[150,150,160]];
+const BEDC=[[150,150,160],[190,170,255],[90,200,250]];
+const ASH=[150,128,138];
+function ramp(e){e=clamp(e,0,1);const c=[[255,45,117],[255,138,61],[255,243,214]];if(e<.5){const t=e/.5;return c[0].map((v,i)=>v+(c[1][i]-v)*t)}const t=(e-.5)/.5;return c[1].map((v,i)=>v+(c[2][i]-v)*t)}
+/* glow sprite */
+const spr=document.createElement('canvas');spr.width=spr.height=64;{const g=spr.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+const tint={};function glow(rgb){const k=rgb.map(v=>v>>4).join();if(tint[k])return tint[k];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.drawImage(spr,0,0);g.globalCompositeOperation='source-in';g.fillStyle=`rgb(${rgb.map(v=>(v>>4)<<4)})`;g.fillRect(0,0,64,64);return tint[k]=c}
+
+/* pointer: drag bone or stir the tissue */
+let drag=null,stir=null,hover=false;
+const cur={d:20,sh:0,lift:0,soft:.4,spread:1,I:.5,bx:BX,by:BY};
+const onBone=(vx,vy)=>Math.hypot(vx-cur.bx,vy-cur.by)<BR*1.15;
+cv.addEventListener('pointerdown',e=>{const[vx,vy]=toV(e.clientX,e.clientY);cv.setPointerCapture(e.pointerId);
+  if(onBone(vx,vy)){drag={x:e.clientX,y:e.clientY,F:S.F,a:S.ang};seen.drag=1;cv.classList.add('drag')}else stir={x:vx,y:vy,px:vx,py:vy};e.preventDefault()});
+cv.addEventListener('pointermove',e=>{const[vx,vy]=toV(e.clientX,e.clientY);
+  if(drag){const k=520/innerHeight;S.F=clamp(Math.round((drag.F+(e.clientY-drag.y)*k)/5)*5,40,200);S.ang=clamp(Math.round((drag.a+(e.clientX-drag.x)*.15)/5)*5,0,60);ui();
+    toast('F','W2','應力 σ = F ⁄ A','往下壓：力越大，骨頭下方的細胞越擠、越熱。');if(Math.abs(e.clientX-drag.x)>30)toast('G','W2','剪力：身體下滑','課堂第 27 頁：“Shear: skin ulcers from bed rest.”')}
+  else if(stir){stir.px=stir.x;stir.py=stir.y;stir.x=vx;stir.y=vy}
+  else if(e.pointerType==='mouse'){hover=onBone(vx,vy);cv.classList.toggle('over',hover)}});
+const up=()=>{drag=null;stir=null;cv.classList.remove('drag')};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+/* loop */
+let last=performance.now(),T=0,uiT=0;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
   if(S.liftT>=0){S.liftT+=dt;S.lift=Math.sin(Math.min(1,S.liftT/1.2)*Math.PI);if(S.liftT>=.6)S.load=0;if(S.liftT>=1.2){S.liftT=-1;S.lift=0}}
   if(S.play&&!S.ended){const dH=dt*S.spd/60;S.h+=dH;
     if(S.lift<.5){S.load+=dH;const th=thrK(S.load),e=eff();if(e>th){S.dmg=clamp(S.dmg+(e/th-1)*dH*.12,0,1);
-      if(!S.firstDmg){S.firstDmg=true;toast('D','DTPI','深層肌肉開始受損','皮膚表面仍完整，傷卻從骨頭旁的深層開始，這就是深部組織壓力性損傷。')}}}
+      if(!S.firstDmg){S.firstDmg=true;toast('D','DTPI','骨頭旁的肌肉細胞開始壞死','皮膚還完整，傷卻從最深層開始：這就是深部組織壓力性損傷。')}}}
     if(S.challenge&&S.h>=8){S.h=8;ui();finish()}}
   uiT+=dt;if(uiT>.1){uiT=0;ui()}
-  if(ok){
-    const th=thrK(S.load),e=eff(),creep=1-Math.exp(-S.load/1.1),L=S.lift;
-    const tD=(.12+.5*Math.pow(clamp(S.F/200,0,1),.8)*(1.2/Math.sqrt(SPREAD[S.s]))+.22*creep)*(1-L),tI=clamp(e/th,0,2.2)*.5*(1-L);
-    const a=1-Math.exp(-dt*(reduce?30:5));
-    cur.D=lerp(cur.D,tD,a);cur.I=lerp(cur.I,tI,a);cur.sh=lerp(cur.sh,gamma()*1.4*(1-L),a);cur.R=lerp(cur.R,SPREAD[S.s],a);cur.lift=lerp(cur.lift,L,Math.min(1,a*2));cur.bh=lerp(cur.bh,BEDH[S.s],a);
-    uni.uD.value=cur.D;uni.uI.value=cur.I;uni.uSh.value=cur.sh;uni.uR.value=cur.R;uni.uScar.value=S.dmg;uni.uT.value=T;
-    sphere.position.set(cur.sh,1-cur.D+cur.lift*2.6,0);
-    bedMat.color.lerp(C.set(BEDC[S.s]),a);bed.scale.y=cur.bh;bed.position.y=-2.02-.25*cur.bh;
-    if(!reduce)pts.rotation.y=T*.02;
-    ctr.update();uni.uCam.value.copy(cam.position);
-    R3.render(scene,cam);
-    place($('lb1'),cur.sh,2.3-cur.D+cur.lift*2.6,0,!mobile);
-    place($('lb2'),-2.4,-.6,0,!mobile);
-    place($('lb3'),2.8,-2.1-.25*cur.bh,.4,!mobile);
-    place($('drag'),cur.sh,2-cur.D,0,!seen.drag&&$('intro').hidden);
+
+  /* targets */
+  const L=S.lift,th=thrK(S.load),e=eff(),creep=1-Math.exp(-S.load/1.1),sp=SPREAD[S.s];
+  const a=1-Math.exp(-dt*(reduce?30:4));
+  cur.d=lerp(cur.d,(14+72*Math.pow(clamp(S.F/200,0,1),.8)/Math.sqrt(sp)+30*creep)*(1-L),a);
+  cur.sh=lerp(cur.sh,gamma()*110*(1-L),a);cur.lift=lerp(cur.lift,L,Math.min(1,a*2));
+  cur.soft=lerp(cur.soft,[.06,.38,.6][S.s],a);cur.spread=lerp(cur.spread,sp,a);
+  cur.I=lerp(cur.I,clamp(e/th,0,2.2)*.5*(1-L),a);
+  const d=cur.d,db=d*cur.soft,sh=cur.sh,sx=118*cur.spread;
+  cur.bx=BX+sh;cur.by=BY+d-cur.lift*60;
+  const gap=YS-(BY+BR);
+  const killT=1-S.dmg*.62;
+
+  /* trails */
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.globalCompositeOperation='source-over';
+  cx.fillStyle=reduce?'#07040a':'rgba(7,4,10,.38)';cx.fillRect(0,0,innerWidth,innerHeight);
+  cx.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
+  cx.globalCompositeOperation='lighter';
+
+  const bedC=BEDC[S.s],hot=[];
+  const sz=mobile?3.6:2.6;
+  for(const p of P){
+    let dx=0,dy=0,I=0;const ddx=p.rx-BX;
+    if(p.L===3){const q=(p.ry-YS)/(YB-YS),w=Math.exp(-((ddx/(sx*1.6))**2));dy=db*w*(1-q*.75)}
+    else if(p.ry<BY){const w=Math.exp(-((ddx/300)**2));dy=d*w;dx=sh*w}
+    else{const s=clamp((p.ry-(BY+BR*Math.sqrt(Math.max(0,1-(ddx/BR)**2))))/gap,0,1);
+      const ww=sx*(1+s*1.25),w=Math.exp(-((ddx/ww)**2));
+      dy=w*(d*(1-s)+db*s);dx=sh*(1-s)*Math.exp(-((ddx/420)**2))+(ddx/ww)*w*(d-db)*.42*Math.sin(Math.PI*s);
+      const g=(s+.04)/.2,pr=g*Math.exp(1-g);I=cur.I*Math.exp(-((ddx/(sx*.95))**2))*pr+Math.abs(sh)/110*.22*(1-s);
+      if(p.L<=1)p.q=Math.exp(-((ddx/(118*1.1))**2))*pr;}
+    /* death */
+    if(S.dmg>0&&p.L<=1&&p.q>killT+p.j*.01)p.dead=Math.min(1,p.dead+dt*1.5);
+    if(S.dmg===0)p.dead=0;
+    /* spring + flow noise */
+    const wob=1.4*(1-p.dead*.85),tx=p.rx+dx+Math.sin(T*.9+p.j)*wob,ty=p.ry+dy+Math.cos(T*.7+p.j*1.3)*wob;
+    p.vx+=(tx-p.x)*.09;p.vy+=(ty-p.y)*.09;
+    if(stir){const sx2=p.x-stir.x,sy2=p.y-stir.y,dd=sx2*sx2+sy2*sy2;if(dd<5000){const f=1-dd/5000;p.vx+=(stir.x-stir.px)*.35*f+sx2*.02*f;p.vy+=(stir.y-stir.py)*.35*f+sy2*.02*f}}
+    const bxd=p.x-cur.bx,byd=p.y-cur.by,bd=Math.hypot(bxd,byd);if(bd<BR+3&&p.L<3){const k=(BR+3-bd)/bd;p.x+=bxd*k;p.y+=byd*k}
+    p.vx*=.8;p.vy*=.8;p.x+=p.vx;p.y+=p.vy;
+    /* colour */
+    let c=p.L===3?bedC:BASE[p.L],al=p.L===3?.45:.55;
+    if(I>.05&&p.L<3){c=ramp(I/1.1);const t=clamp((I-.05)/.35,0,1);c=BASE[p.L].map((v,i)=>v+(c[i]-v)*t);al=.55+.4*t;if(I>.45&&!p.dead)hot.push(p,I)}
+    if(p.dead>0){c=c.map((v,i)=>v+(ASH[i]-v)*p.dead);al=lerp(al,.5,p.dead)}
+    cx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${al})`;cx.fillRect(p.x-sz/2,p.y-sz/2,sz,sz);
   }
+  /* glow on hot cells */
+  for(let i=0;i<hot.length;i+=2){const p=hot[i],I=hot[i+1];cx.globalAlpha=clamp((I-.4)*.7,0,.5);const r=I>.9?20:13;cx.drawImage(glow(ramp(I/1.1)),p.x-r,p.y-r,r*2,r*2)}
+  cx.globalAlpha=1;
+  /* bone */
+  const bh=hover||drag?1:0;
+  cx.globalAlpha=.1+.08*bh;cx.drawImage(glow([255,240,225]),cur.bx-BR*1.9,cur.by-BR*1.9,BR*3.8,BR*3.8);cx.globalAlpha=1;
+  for(const b of BONE){const r=b.r+Math.sin(T*1.5+b.j)*1.5,x=cur.bx+Math.cos(b.a+T*.04)*r,y=cur.by+Math.sin(b.a+T*.04)*r;cx.fillStyle=`rgba(255,246,232,${.5+.3*(1-b.r/BR)})`;cx.fillRect(x-1.6,y-1.6,3.2,3.2)}
+  /* labels */
+  cx.globalCompositeOperation='source-over';
+  cx.font='600 22px Inter,"Noto Sans TC",sans-serif';cx.textBaseline='middle';
+  const lab=(t,x,y,al)=>{cx.fillStyle=`rgba(245,245,247,${al})`;cx.fillText(t,x,y)};
+  cx.textAlign='left';
+  lab('肌肉',XR+22,(220+YM)/2,.75);lab('脂肪',XR+22,(YM+YF)/2+db*.2,.75);lab('皮膚',XR+22,(YF+YS)/2+db*.6,.75);lab(['硬床板','泡棉床墊','氣墊床'][S.s],XR+22,(YS+YB)/2+db*.5,.75);
+  cx.textAlign='center';lab('骨頭',cur.bx,cur.by,.9);
+  cx.font='500 16px Inter,"Noto Sans TC",sans-serif';lab('例如薦骨',cur.bx,cur.by+26,.55);
+  if(!seen.drag&&$('intro').hidden){const yy=cur.by-BR-46+Math.sin(T*3)*6;cx.fillStyle='#fff';cx.beginPath();cx.roundRect?cx.roundRect(cur.bx-92,yy-22,184,44,22):cx.rect(cur.bx-92,yy-22,184,44);cx.fill();
+    cx.beginPath();cx.moveTo(cur.bx-8,yy+21);cx.lineTo(cur.bx+8,yy+21);cx.lineTo(cur.bx,yy+31);cx.fill();cx.fillStyle='#000';cx.font='700 19px Inter,"Noto Sans TC",sans-serif';cx.fillText('拖住骨頭往下壓 ↓',cur.bx,yy+1)}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
