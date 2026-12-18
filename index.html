@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>躺著也會受傷｜四個反直覺的問題</title>
-<meta name="description" content="關於壓力性損傷的四個問題：先猜，再看組織切片模擬與研究結果。">
+<title>躺著也會受傷｜三個反直覺的問題</title>
+<meta name="description" content="關於壓力性損傷的三個問題：先猜，再看組織切片模擬與研究結果。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -128,7 +128,10 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--ink)
   .btn{flex:1}
   .bar .hint{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#qb,.stage{transition:opacity .24s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
+.swap #qb,.swap .stage{opacity:0;transform:translateY(10px)}
+.opt,.btn{transition:background-color .18s ease,color .18s ease,border-color .18s ease,opacity .18s ease}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -163,8 +166,6 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--ink)
   <ol>
     <li>NPIAP 2016 壓力性損傷分期：深部組織壓力性損傷（DTPI）源自骨頭與肌肉交界處的強烈或長時間壓力與剪力。</li>
     <li>Linder-Ganz E 等人，J Biomech，2006：大鼠肌肉的損傷門檻，1 小時內約 32 kPa，2 小時以上約 9 kPa。</li>
-    <li>Latimer S 等人，Cochrane Database of Systematic Reviews，CD009958，2026：翻身頻率與姿勢的系統性回顧。<a href="https://www.cochrane.org/CD009958/WOUNDS_repositioning-to-prevent-pressure-ulcers" target="_blank" rel="noopener">連結</a></li>
-    <li>J Tissue Viability，2007：回顧指出「每 2 小時翻身」的起源並不清楚。</li>
   </ol>
   <p class="note">組織切片是程式繪製的示意圖，不是真實病理影像。壓力換算、剪力修正與損傷累積都是教學用的簡化模型，用來呈現研究結論的方向，不代表真實數值，也不是醫療建議。</p>
   <button class="btn" id="srcx">關閉</button>
@@ -187,8 +188,8 @@ function sim(p,T){const a=new Float32Array(N+1);let dmg=0,load=0;const dt=T/N;
     if(i>0){if(pressing){load+=dt;const th=thr(load),e=effOf(p);if(e>th)dmg=Math.min(1,dmg+(e/th-1)*dt*.6)}else load=0}
     a[i]=dmg}return a}
 function pstate(p,t,T){
-  const pf=p.release==null?1:clamp((p.release+.06-t)/.06,0,1),pressing=p.release==null||t<p.release;
-  const load=pressing?t:0,creep=1-Math.exp(-load/1.1),e=effOf(p),th=thr(load);
+  const pressing=p.release==null||t<p.release,u=p.release==null?0:clamp((t-p.release)/.3,0,1),pf=1-u*u*(3-2*u);
+  const load=pressing?t:0,lt=p.release==null?t:Math.min(t,p.release),creep=1-Math.exp(-lt/1.1),e=effOf(p),th=thr(load);
   return{d:(12+46*Math.sqrt(p.sig/30)+28*creep)*pf,sh:gam(p.ang||0)*100*pf,soft:.38,spread:1,I:clamp(e/th,0,2.2)*.5*pf,lift:1-pf,
     dmg:p.dm[Math.round(clamp(t/T,0,1)*N)],e:pressing?e:0,th,pressing}}
 
@@ -214,13 +215,7 @@ const LV=[
   tk:'同樣的壓力，加上剪力就更傷組織。',
   why:'床頭抬高時身體會往下滑，組織被斜向拉扯，產生剪應變 γ。課堂介紹變形模式時，舉的例子正是「Shear: skin ulcers from bed rest」。只看壓力，會低估風險。',
   more:['本頁把剪力換算成額外負擔，數字是教學用的簡化。'],
-  cite:[['課堂','Week 2 Solid Mechanics 第 27 頁（變形模式）、第 29–30 頁（剪應變 γ）'],['模型','剪力修正為本頁的簡化假設']]},
- {kind:'forest',short:'翻身頻率',T:1,aspect:1.5,aspectM:.9,q:'「每 2 小時翻身一次」是研究證實的最佳頻率嗎？',lede:'這是照護現場最常聽到的規則。',
-  opts:['是，研究已經證實','不是，目前證據不足以定出最佳頻率'],right:1,cap:'Cochrane 系統性回顧：不同翻身方式的壓傷風險比',
-  tk:'「每 2 小時」沒有充分證據，翻身頻率應依個人狀況調整。',
-  why:'每 2 小時與每 4 小時翻身，壓傷發生率看不出差別（風險比 1.06，95% 信賴區間 0.80–1.41），證據確定性非常低。圖中橫線只要跨過 1，就代表無法確定哪一種比較好。',
-  more:['唯一沒有跨過 1 的是每 3 小時與每 4 小時的比較，但只有一項試驗，確定性低。','另有 2007 年的文獻回顧指出，「每 2 小時」這個規則的來源並不清楚。'],
-  cite:[['研究','Latimer S 等人，Cochrane CD009958，2026'],['研究','J Tissue Viability，2007，翻身頻率起源的回顧']]}
+  cite:[['課堂','Week 2 Solid Mechanics 第 27 頁（變形模式）、第 29–30 頁（剪應變 γ）'],['模型','剪力修正為本頁的簡化假設']]}
 ];
 for(const L of LV)if(L.panels)for(const p of L.panels)p.dm=sim(p,L.T);
 const FOREST=[{l:'每 2 小時 vs 每 4 小時',rr:1.06,lo:.80,hi:1.41,n:'3 項試驗，1074 人',c:'確定性非常低'},
@@ -242,6 +237,7 @@ const OS=[];for(let i=0;i<7;i++){const a=rnd()*6.283,r=rnd()*(BR-34);OS.push({x:
 const LAC=[];for(let i=0;i<70;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*(BR-6);LAC.push({x:Math.cos(a)*r,y:Math.sin(a)*r,a:rnd()*3})}
 const INF=[];for(let i=0;i<260;i++)INF.push({i:Math.floor(rnd()*1e6),ox:(rnd()-.5)*40,oy:(rnd()-.5)*36,t:rnd()});
 const gap=YE-(BY+BR);
+const sm=u=>u*u*(3-2*u);
 function disp(x,y,v){
   const d=v.d,db=d*v.soft,sh=v.sh,sx=118*v.spread,ddx=x-BX;
   if(y>=YE){const q=clamp((y-YE)/(YB-YE),0,1),w=Math.exp(-((ddx/(sx*1.6))**2));return[0,db*w*(1-q*.75),0,0,0]}
@@ -276,15 +272,15 @@ function drawTissue(v,o){
   g.fillStyle='#4b2a6e';for(const f of FB){const[dx,dy,c]=disp(f.x,f.y,v);g.beginPath();g.ellipse(f.x+dx,f.y+dy,4.5,1.6*(1-c*.5),f.a,0,6.283);g.fill()}
   for(const f of FA){const[dx,dy,c,I]=disp(f.x,f.y,v);const x=f.x+dx,y=f.y+dy,ry=f.r*(1-c*.7);g.beginPath();g.ellipse(x,y,f.r*(1+c*.5),ry,0,0,6.283);g.fillStyle='#fffafc';g.fill();g.strokeStyle='#d98fb3';g.lineWidth=1.6;g.stroke();
     if(f.hasN){g.fillStyle='#4b2a6e';g.beginPath();g.ellipse(x+Math.cos(f.n)*f.r*.92,y+Math.sin(f.n)*ry*.92,3.6,1.6,f.n+1.57,0,6.283);g.fill()}
-    if(o.ov&&I>.06){g.fillStyle=heat(I);g.beginPath();g.ellipse(x,y,f.r,ry,0,0,6.283);g.fill()}}
+    if(o.ov&&I>.06){g.globalAlpha=o.ova??1;g.fillStyle=heat(I);g.beginPath();g.ellipse(x,y,f.r,ry,0,0,6.283);g.fill();g.globalAlpha=1}}
   const dl=[];const kill=1-v.dmg*1.2;
-  for(const m of MU){const[dx,dy,c,I,q]=disp(m.x,m.y,v);const dd=v.dmg>0?clamp((q-kill-m.j*.04)/.06,0,1):0;
+  for(const m of MU){const[dx,dy,c,I,q]=disp(m.x,m.y,v);const dd=v.dmg>0?sm(clamp((q-kill-m.j*.04)/.12,0,1)):0;
     const x=m.x+dx,y=m.y+dy,rx=m.rx*(1+c*.55),ry=m.ry*(1-c);
     let sat=58,lig=74+m.l*60+c*11;if(dd>0){sat+=(80-sat)*dd;lig+=(62-lig)*dd}
     g.fillStyle=`hsl(338,${sat}%,${Math.min(92,lig)}%)`;g.beginPath();g.ellipse(x,y,rx,ry,m.rot*(1-c),0,6.283);g.fill();
     if(dd>.3){g.strokeStyle=`rgba(255,240,246,${dd*.9})`;g.lineWidth=1.4;g.beginPath();g.moveTo(x-rx*.6,y-ry*.2);g.lineTo(x+rx*.4,y+ry*.3);g.stroke();dl.push(dd,x,y)}
     if(dd<.8){g.fillStyle=`rgba(75,42,110,${1-dd})`;for(const n of m.nuc){g.beginPath();g.ellipse(x+Math.cos(n)*rx*.82,y+Math.sin(n)*ry*.82,3.4,1.7,n+1.57,0,6.283);g.fill()}}
-    if(o.ov&&I>.06){g.fillStyle=heat(I);g.beginPath();g.ellipse(x,y,rx+3,ry+3,0,0,6.283);g.fill()}}
+    if(o.ov&&I>.06){g.globalAlpha=o.ova??1;g.fillStyle=heat(I);g.beginPath();g.ellipse(x,y,rx+3,ry+3,0,0,6.283);g.fill();g.globalAlpha=1}}
   if(dl.length){g.fillStyle='#3b1d5c';const n=dl.length/3;for(const p of INF){const k=p.i%n,dd=dl[k*3];if(dd<.6||p.t>dd-.4)continue;g.beginPath();g.arc(dl[k*3+1]+p.ox,dl[k*3+2]+p.oy,2.6,0,6.283);g.fill()}}
   const bx=BX+v.sh,by=BY+v.d-v.lift*30;
   g.save();g.beginPath();g.arc(bx,by,BR,0,6.283);g.fillStyle='#f2a9c4';g.fill();g.clip();
@@ -372,13 +368,13 @@ function renderQ(){
   $('tools').hidden=true;
   if(phase==='intro'){
     h=`<div class="intro"><div class="kicker">壓力性損傷・互動問答</div><h2>先猜，再看答案</h2>
-      <p class="lede">四個關於壓力性損傷的問題，答案都和直覺相反。每一題先作答，再用組織切片模擬或研究數據揭曉。</p>
+      <p class="lede">三個關於壓力性損傷的問題，答案都和直覺相反。每一題先作答，再用組織切片模擬揭曉。</p>
       <ol class="qlist">${LV.map((L,i)=>`<li><i>${nn(i)}</i>${L.q}</li>`).join('')}</ol></div>`;
     act.textContent='開始作答';act.disabled=false;$('hint').textContent='約 3 分鐘，每題附課堂與研究出處';
     $('fn').textContent='圖';$('fc').textContent=LV[0].cap;
   }else if(phase==='end'){
     const sc=results.filter(Boolean).length;
-    h=`<div class="kicker">總結</div><h2>答對 ${sc}／${LV.length} 題</h2><p class="lede">這四題正是壓力性損傷最容易被誤解的地方。</p>
+    h=`<div class="kicker">總結</div><h2>答對 ${sc}／${LV.length} 題</h2><p class="lede">這三題正是壓力性損傷最容易被誤解的地方。</p>
       <ol class="take">${LV.map((L,i)=>`<li><span class="${results[i]?'':'no'}">${nn(i)} ${results[i]?'✓':'✗'}</span>${L.tk}</li>`).join('')}</ol>`;
     act.textContent='再玩一次';act.disabled=false;$('hint').textContent='';
     $('fn').textContent='圖';$('fc').textContent='問題 1 的切片：受壓 3 小時後，壞死集中在骨頭旁的肌肉';
@@ -407,17 +403,18 @@ function renderQ(){
 }
 function choose(i){if(phase!=='ask')return;choice=i;renderQ()}
 function startRun(){phase='run';t=0;runStart=performance.now();renderQ();if(reduce)toResult()}
-function toResult(){const Lv=LV[li];t=Lv.T;phase='result';results[li]=choice===Lv.right;$('tr').value=1000;replaying=false;renderQ();const v=document.querySelector('.verdict');if(v)v.focus({preventScroll:true})}
+function toResult(){const Lv=LV[li];t=Lv.T;phase='result';resT=performance.now();results[li]=choice===Lv.right;$('tr').value=1000;replaying=false;renderQ();const v=document.querySelector('.verdict');if(v)v.focus({preventScroll:true})}
 function top0(){$('qs').scrollTop=0;if(narrow())scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+let swapping=false;function swap(fn){if(swapping)return;if(reduce){fn();return}swapping=true;const m=document.querySelector('.main')||document.body;m.classList.add('swap');setTimeout(()=>{swapping=false;fn();requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.remove('swap')))},230)}
 function next(){hover=-1;if(li>=LV.length-1){phase='end'}else{li++;phase='ask';choice=null;t=0}renderQ();top0()}
 $('act').addEventListener('click',()=>{
-  if(phase==='intro'){phase='ask';li=0;choice=null;renderQ();top0()}
+  if(phase==='intro')swap(()=>{phase='ask';li=0;choice=null;renderQ();top0()});
   else if(phase==='ask'&&choice!=null)startRun();
   else if(phase==='run')toResult();
-  else if(phase==='result')next();
-  else if(phase==='end'){results.length=0;li=0;choice=null;phase='ask';t=0;renderQ();top0()}});
+  else if(phase==='result')swap(next);
+  else if(phase==='end')swap(()=>{results.length=0;li=0;choice=null;phase='ask';t=0;renderQ();top0()})});
 $('tr').addEventListener('input',()=>{if(phase==='result'){replaying=false;t=+$('tr').value/1000*LV[li].T}});
-$('replay').addEventListener('click',()=>{if(phase==='result'){runStart=performance.now();replaying=true}});
+$('replay').addEventListener('click',()=>{if(phase==='result'){runStart=performance.now();replaying=true;resT=performance.now()}});
 $('srcb').addEventListener('click',()=>{$('src').hidden=false;$('srcx').focus()});$('srcx').addEventListener('click',()=>{$('src').hidden=true});
 $('src').addEventListener('click',e=>{if(e.target.id==='src')$('src').hidden=true});
 addEventListener('keydown',e=>{if(!$('src').hidden){if(e.key==='Escape')$('src').hidden=true;return}
@@ -445,28 +442,31 @@ cv.addEventListener('click',e=>{if(phase!=='ask')return;const r=cv.getBoundingCl
 
 /* ---------- callouts on the figure ---------- */
 function callout(tx,ty,lx,ly,text,align){
+  CS[text]=1;if(!CA[text])CA[text]=NOW;const a=reduce?1:sm(clamp((NOW-CA[text])/380,0,1));if(a<=0)return;g.save();g.globalAlpha=a;ly+=(1-a)*8;
   const fs=W<500?11.5:13;g.font=`700 ${fs}px ${SANS}`;const tw=g.measureText(text).width,bw=tw+16,bh=fs+12;
   let bx=align==='left'?lx-bw:align==='center'?lx-bw/2:lx;bx=clamp(bx,6,W-bw-6);const by=clamp(ly-bh/2,6,H-bh-6);
   const ax=clamp(tx,bx,bx+bw),ay=ty<by?by:by+bh;
   g.strokeStyle='#1c1b1f';g.lineWidth=1.2;g.beginPath();g.moveTo(tx,ty);g.lineTo(ax,ay);g.stroke();
   g.fillStyle='#fff';g.beginPath();g.arc(tx,ty,4.5,0,6.283);g.fill();g.lineWidth=1.6;g.stroke();
-  g.fillStyle='#1c1b1f';g.fillRect(bx,by,bw,bh);txt(text,bx+8,by+bh/2+.5,`700 ${fs}px ${SANS}`,'#fff')}
+  g.fillStyle='#1c1b1f';g.fillRect(bx,by,bw,bh);txt(text,bx+8,by+bh/2+.5,`700 ${fs}px ${SANS}`,'#fff');g.restore()}
 const v2c=(P,x,y)=>[P.tf.ox+x*P.tf.s,P.tf.oy+y*P.tf.s];
 function outline(P,kind){g.save();g.strokeStyle='#1c1b1f';g.lineWidth=kind==='sel'?3:1.5;if(kind!=='sel')g.setLineDash([6,4]);g.strokeRect(P.x+4,P.y+4,P.w-8,P.h-8);g.restore();
   if(kind==='sel'){g.font=`700 12px ${SANS}`;const tw=g.measureText('你的選擇').width;g.fillStyle='#1c1b1f';g.fillRect(P.x+P.w-tw-24,P.y+4,tw+20,22);txt('你的選擇',P.x+P.w-14,P.y+15,`700 12px ${SANS}`,'#fff','right')}}
 
 /* ---------- loop ---------- */
 function fmt(h){const hh=Math.floor(h+1e-6),mm=Math.floor((h-hh)*60+1e-6);return hh+':'+String(mm).padStart(2,'0')}
-function frame(now){
+const ez=p=>.45*p+.55*(.5-.5*Math.cos(Math.PI*p));
+let NOW=0,resT=0,CA={},CS={};
+function frame(now){NOW=now;CS={};
   const Lv=cur(),T=Lv.T;
-  if(phase==='run'){t=Math.min(T,(now-runStart)/(Lv.kind==='forest'?1500:4200)*T);const rp=$('rp'),rk=$('rk');if(rp)rp.style.width=(t/T*100)+'%';if(rk)rk.textContent=Lv.kind==='forest'?'':'受壓 '+fmt(t)+' / '+fmt(T);if(t>=T)toResult()}
-  if(phase==='result'&&replaying){t=Math.min(T,(now-runStart)/5200*T);$('tr').value=Math.round(t/T*1000);if(t>=T)replaying=false}
+  if(phase==='run'){t=T*ez(Math.min(1,(now-runStart)/(Lv.kind==='forest'?1500:4200)));const rp=$('rp'),rk=$('rk');if(rp)rp.style.width=(t/T*100)+'%';if(rk)rk.textContent=Lv.kind==='forest'?'':'受壓 '+fmt(t)+' / '+fmt(T);if(t>=T)toResult()}
+  if(phase==='result'&&replaying){t=T*ez(Math.min(1,(now-runStart)/4200));$('tr').value=Math.round(t/T*1000);if(t>=T)replaying=false}
   const tt=phase==='intro'||phase==='ask'?0:phase==='end'?T:t;
   if(phase==='result'&&Lv.kind!=='forest')$('clock').textContent=fmt(tt)+' / '+fmt(T);
   g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);
   const showAns=phase==='result'||phase==='end',atEnd=tt>=T-1e-6;
   if(Lv.kind==='single'){const p=Lv.panels[0],v=pstate(p,tt,T);P1={x:0,y:0,w:W,h:H,crop:C_FULL};
-    drawPanel(P1,p,v,{labels:true,ov:showAns,legend:showAns,hover:phase==='ask'?hover:-1,sel:phase==='ask'||phase==='run'?choice:-1});
+    drawPanel(P1,p,v,{labels:true,ov:showAns,ova:phase==='end'?1:sm(clamp((now-resT)/600,0,1)),legend:showAns,hover:phase==='ask'?hover:-1,sel:phase==='ask'||phase==='run'?choice:-1});
     if(showAns&&atEnd){const[dx,dy]=v2c(P1,BX,BY+v.d+BR+48);callout(dx,dy,dx+W*.16,dy+H*.13,'壞死從這裡開始','right');
       const ex=BX+300,[,edy]=disp(ex,YE-4,v);const[px2,py2]=v2c(P1,ex,YE-4+edy);callout(px2,py2,px2+W*.06,py2+H*.08,'表皮仍然完整','right')}}
   else if(Lv.kind==='pair'){const chartH=Lv.chart?Math.round(H*.34):0,ph=H-chartH,w=W/2;PANELS=[];
@@ -481,10 +481,11 @@ function frame(now){
       if(vb.dmg>.03){const[x,y]=v2c(B,BX,BY+vb.d+BR+46);callout(x,y,x,y+B.h*.2,'約 2 小時後開始壞死','center')}
       if(li===1){const A=PANELS[0];if(tt>=.6){const[x,y]=v2c(A,BX,BY+BR*.2);callout(x,y,x,y+A.h*.3,'30 分鐘就放開','center')}
         if(CH&&tt>=1.87){const x=CH.X(1.87),y=CH.Y(12);callout(x,y,x-24,y-30,'B 進入受損區','left')}}
-      if(li===2){const[ax0,ay0]=v2c(B,BX-150,190),[ax1]=v2c(B,BX+150,190);g.strokeStyle='#1c1b1f';g.lineWidth=2;g.beginPath();g.moveTo(ax0,ay0);g.lineTo(ax1,ay0);g.lineTo(ax1-8,ay0-6);g.moveTo(ax1,ay0);g.lineTo(ax1-8,ay0+6);g.stroke();
-        g.font=`700 ${W<500?11.5:13}px ${SANS}`;const lt='身體下滑，組織被斜拉',tw=g.measureText(lt).width;g.fillStyle='#1c1b1f';g.fillRect((ax0+ax1)/2-tw/2-8,ay0+12,tw+16,24);txt(lt,(ax0+ax1)/2,ay0+24.5,`700 ${W<500?11.5:13}px ${SANS}`,'#fff','center')}}}
+      if(li===2){g.save();g.globalAlpha=sm(clamp((now-resT)/500,0,1));const[ax0,ay0]=v2c(B,BX-150,190),[ax1]=v2c(B,BX+150,190);g.strokeStyle='#1c1b1f';g.lineWidth=2;g.beginPath();g.moveTo(ax0,ay0);g.lineTo(ax1,ay0);g.lineTo(ax1-8,ay0-6);g.moveTo(ax1,ay0);g.lineTo(ax1-8,ay0+6);g.stroke();
+        g.font=`700 ${W<500?11.5:13}px ${SANS}`;const lt='身體下滑，組織被斜拉',tw=g.measureText(lt).width;g.fillStyle='#1c1b1f';g.fillRect((ax0+ax1)/2-tw/2-8,ay0+12,tw+16,24);txt(lt,(ax0+ax1)/2,ay0+24.5,`700 ${W<500?11.5:13}px ${SANS}`,'#fff','center');g.restore()}}}
   else if(Lv.kind==='forest'){drawForest({x:0,y:0,w:W,h:H},phase==='ask'?0:phase==='run'?t/T:1);
     if(showAns&&FR)callout(FR.x1,FR.y-2,FR.x1+40,FR.y-38,'橫線跨過 1：看不出差別','right')}
+  for(const k in CA)if(!CS[k])delete CA[k];
   requestAnimationFrame(frame);
 }
 renderQ();
