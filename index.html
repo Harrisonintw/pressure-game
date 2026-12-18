@@ -9,71 +9,93 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5f3;--ink:#1c1b1f;--mute:#6d6a72;--hair:#d6d3ce;--eo:#b8124f;--paper:#fff}
+:root{--bg:#f6f5f3;--ink:#1c1b1f;--mute:#6d6a72;--hair:#d6d3ce;--soft:#eceae6;--eo:#b8124f;--paper:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;border-radius:0}
-button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--eo);outline-offset:2px}
-a{color:inherit;text-underline-offset:3px}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--eo);outline-offset:2px}
 .app{display:grid;grid-template-rows:auto 1fr;height:100%}
-.top{display:flex;align-items:center;gap:20px;padding:12px 32px;border-bottom:1px solid var(--ink)}
-.top h1{font-size:15px;font-weight:900;margin:0}
-.top .sub{color:var(--mute);font-size:13px}
+.top{display:flex;align-items:center;gap:20px;padding:0 32px;height:52px;border-bottom:1px solid var(--ink)}
+.top h1{font-size:15px;font-weight:900;margin:0;white-space:nowrap}
 .prog{margin-left:auto;display:flex;gap:4px}
-.prog span{font:500 12px/1 "IBM Plex Mono",monospace;width:32px;height:24px;display:grid;place-items:center;border:1px solid var(--hair);color:var(--mute)}
+.prog span{font:500 12px/1 "IBM Plex Mono",monospace;min-width:40px;height:26px;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--hair);color:var(--mute)}
 .prog span.on{border-color:var(--ink);color:var(--ink)}
-.prog span.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.srcb{font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.main{display:grid;grid-template-columns:minmax(340px,440px) 1fr;min-height:0}
-.q{padding:32px;border-right:1px solid var(--ink);overflow:auto}
+.prog span.ok{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.prog span.no{border-color:var(--eo);color:var(--eo)}
+.srcb{font-size:13px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(340px,430px) 1fr;min-height:0}
+
+/* left column: scrolling body + fixed action bar */
+.q{display:flex;flex-direction:column;border-right:1px solid var(--ink);min-height:0}
+.qbody{flex:1;overflow:auto;padding:32px 32px 24px}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 32px;border-top:1px solid var(--ink);background:var(--bg)}
+.btn{height:48px;padding:0 24px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;white-space:nowrap;transition:background .12s}
+.btn:hover:not(:disabled){background:#3a383f}
+.btn:disabled{background:var(--hair);color:var(--mute);cursor:default}
+.hint{font-size:13px;color:var(--mute);line-height:1.5}
 .kicker{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mute)}
-.q h2{font-size:27px;line-height:1.35;font-weight:900;margin:8px 0 8px}
-.lede{color:var(--mute);margin:0 0 22px}
+.qbody h2{font-size:26px;line-height:1.4;font-weight:900;margin:8px 0 6px;text-wrap:balance}
+.lede{color:var(--mute);margin:0 0 20px}
 .opts{display:grid;gap:8px}
-.opt{display:grid;grid-template-columns:40px 1fr auto;align-items:center;text-align:left;border:1px solid var(--ink);padding:11px 14px 11px 0;min-height:52px;transition:background .12s,color .12s}
+.opt{display:grid;grid-template-columns:40px 1fr;align-items:center;text-align:left;border:1px solid var(--ink);padding:11px 14px 11px 0;min-height:52px;transition:background .12s,color .12s}
 .opt .l{font:600 13px "IBM Plex Mono",monospace;text-align:center}
-.opt:hover:not(:disabled){background:#e9e7e3}
+.opt:hover:not(:disabled){background:var(--soft)}
 .opt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .opt:disabled{cursor:default}
-.opt .mk{font:600 12px "IBM Plex Mono",monospace;padding-left:12px;white-space:nowrap}
-.opt.right{border-color:var(--eo);color:var(--eo);background:none}
-.opt.right .mk{color:var(--eo)}
-.opt.picked:not(.right){color:var(--mute);border-color:var(--hair);background:none}
-.opt.dim{color:var(--mute);border-color:var(--hair)}
-.actions{margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.btn{height:46px;padding:0 22px;background:var(--ink);color:var(--bg);font-weight:700}
-.btn:disabled{background:var(--hair);color:var(--mute);cursor:default}
-.hint{font-size:13px;color:var(--mute)}
-.ans{margin-top:26px;border-top:1px solid var(--ink);padding-top:16px}
-.ans[hidden]{display:none}
-.verdict{font-weight:900;font-size:19px;margin:0 0 6px}
-.verdict .m{font:600 12px "IBM Plex Mono",monospace;border:1px solid currentColor;padding:1px 6px;margin-right:8px;vertical-align:2px}
-.verdict.ok{color:var(--ink)}.verdict.no{color:var(--eo)}
-.ans p{margin:8px 0}
-.cite{font-size:12.5px;line-height:1.6;color:var(--mute);border-top:1px solid var(--hair);padding-top:10px;margin-top:14px}
+.opt:disabled:not([aria-pressed=true]){color:var(--mute);border-color:var(--hair)}
+.run{margin-top:22px}
+.run .k{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.run .k b{font:600 13px "IBM Plex Mono",monospace;color:var(--ink)}
+.pbar{height:2px;background:var(--hair);margin-top:8px}.pbar i{display:block;height:100%;background:var(--ink);width:0}
+/* result */
+.verdict{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;margin:16px 0 14px}
+.verdict .m{font:600 12px "IBM Plex Mono",monospace;padding:3px 8px;background:var(--ink);color:var(--bg)}
+.verdict.no .m{background:var(--eo)}
+.pair{border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);margin:0 0 18px}
+.pair div{display:grid;grid-template-columns:72px 1fr;padding:9px 0;font-size:14px}
+.pair div+div{border-top:1px solid var(--hair)}
+.pair span{font:500 12px "IBM Plex Mono",monospace;color:var(--mute);padding-top:2px}
+.pair .right{color:var(--eo);font-weight:700}
+.pair .strike{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.tk{font-size:21px;line-height:1.45;font-weight:900;margin:0 0 10px;text-wrap:balance}
+.why{margin:0;color:#3d3b42}
+details{margin-top:18px;border-top:1px solid var(--hair)}
+summary{cursor:pointer;padding:12px 0 4px;font-size:13px;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-weight:400}
+details[open] summary::after{content:"－"}
+details p{font-size:14px;color:#3d3b42;margin:8px 0}
+.cite{font-size:12.5px;line-height:1.6;color:var(--mute);margin-top:10px}
 .cite div+div{margin-top:4px}
-.cite b{color:var(--ink);font-weight:500;font-family:"IBM Plex Mono",monospace;font-size:11.5px;margin-right:6px}
-.take{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--ink)}
-.take li{display:grid;grid-template-columns:32px 1fr;padding:12px 0;border-bottom:1px solid var(--hair)}
-.take li span{font:500 12px "IBM Plex Mono",monospace;color:var(--mute);padding-top:3px}
-.fig{display:grid;grid-template-rows:1fr auto auto;padding:24px 32px;gap:10px;min-height:0}
-.stage{position:relative;border:1px solid var(--ink);background:var(--paper);min-height:0}
+.cite b{color:var(--ink);font:500 11.5px "IBM Plex Mono",monospace;margin-right:6px}
+.take{margin:6px 0 0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.take li{display:grid;grid-template-columns:52px 1fr;padding:12px 0;border-bottom:1px solid var(--hair)}
+.take li span{font:500 12px "IBM Plex Mono",monospace;padding-top:3px;color:var(--mute)}
+.take li span.no{color:var(--eo)}
+.intro p{margin:0 0 12px}
+.intro .meta{display:flex;gap:18px;margin-top:20px;padding-top:14px;border-top:1px solid var(--hair);font-size:13px;color:var(--mute)}
+.intro .meta b{display:block;font:600 20px "IBM Plex Mono",monospace;color:var(--ink)}
+
+/* figure */
+.fig{display:flex;flex-direction:column;padding:24px 32px 18px;gap:10px;min-height:0}
+.slot{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;border:1px solid var(--ink);background:var(--paper);width:100%;height:100%}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
-.cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:13px;color:var(--mute)}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--mute);min-height:32px}
 .cap b{color:var(--ink);font:600 12px "IBM Plex Mono",monospace;margin-right:10px}
-.cap .mono{white-space:nowrap;color:var(--ink)}
-.scrub{display:flex;align-items:center;gap:14px;font-size:13px}
-.scrub[hidden]{display:none}
-.scrub button{border:1px solid var(--ink);height:32px;padding:0 12px;font-size:13px;font-weight:700}
-.scrub button:hover{background:#e9e7e3}
-.scrub label{color:var(--mute);white-space:nowrap}
-input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:28px;background:transparent;cursor:pointer;margin:0}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.tools[hidden]{display:none}
+.tools button{border:1px solid var(--ink);height:32px;padding:0 12px;font-size:13px;font-weight:700;color:var(--ink);background:var(--paper)}
+.tools button:hover{background:var(--soft)}
+.tools .mono{font-size:12px;color:var(--ink);min-width:86px;text-align:right}
+input[type=range]{width:200px;appearance:none;-webkit-appearance:none;height:32px;background:transparent;cursor:pointer;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
 input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:22px;margin-top:-10px;background:var(--ink);border:0}
 input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--ink);border:0;border-radius:0}
+
 .modal{position:fixed;inset:0;z-index:20;background:rgba(28,27,31,.35);display:grid;place-items:center;padding:20px}
 .modal[hidden]{display:none}
 .sheet{background:var(--bg);border:1px solid var(--ink);max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:28px 30px}
@@ -82,17 +104,25 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--ink)
 .sheet ol{margin:0;padding-left:20px;font-size:13.5px}.sheet li{margin-bottom:6px}
 .sheet a{color:#1d4fa8}
 .sheet .note{font-size:12.5px;color:var(--mute);margin-top:16px}
+.sheet .btn{margin-top:18px}
+
 @media(max-width:859px){
   html,body{height:auto}
   .app{height:auto;min-height:100%}
-  .top{padding:10px 16px;gap:12px;flex-wrap:wrap}.top .sub{display:none}
-  .prog span{width:28px}
-  .main{grid-template-columns:1fr}
-  .fig{order:-1;padding:14px 16px 8px;grid-template-rows:auto auto auto}
-  .stage{height:52vh}
-  .q{border-right:0;border-top:1px solid var(--ink);padding:20px 16px 40px;overflow:visible}
-  .q h2{font-size:22px}
-  .cap{flex-direction:column;gap:2px}
+  .top{padding:0 16px;gap:12px}
+  .prog span{min-width:30px;padding:0 4px}
+  .main{display:flex;flex-direction:column}
+  .fig{order:-1;padding:12px 16px 6px;position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--ink)}
+  .slot{flex:none}
+  .cap{flex-wrap:wrap;gap:6px;min-height:0}
+  .cap .txt{display:none}
+  input[type=range]{width:120px}
+  .q{border-right:0;display:block}
+  .qbody{overflow:visible;padding:18px 16px 110px}
+  .qbody h2{font-size:21px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .btn{flex:1}
+  .bar .hint{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -100,23 +130,19 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--ink)
 <body>
 <div class="app">
   <header class="top">
-    <h1>躺著也會受傷</h1><span class="sub">四個關於壓力性損傷的問題：先猜，再看答案</span>
+    <h1>躺著也會受傷</h1>
     <div class="prog" id="prog" aria-label="進度"></div>
     <button class="srcb" id="srcb">資料來源</button>
   </header>
   <div class="main">
-    <section class="q" id="q" aria-live="polite">
-      <div class="kicker mono" id="kk"></div>
-      <h2 id="qh"></h2>
-      <p class="lede" id="ql"></p>
-      <div class="opts" id="opts"></div>
-      <div class="actions"><button class="btn" id="act" disabled>揭曉答案</button><span class="hint" id="hint"></span></div>
-      <div class="ans" id="ans" hidden></div>
+    <section class="q">
+      <div class="qbody" id="qb" aria-live="polite"></div>
+      <div class="bar"><button class="btn" id="act"></button><span class="hint" id="hint"></span></div>
     </section>
-    <section class="fig">
-      <div class="stage"><canvas id="cv" tabindex="-1"></canvas></div>
-      <div class="cap"><span><b id="fn">圖 1</b><span id="fc"></span></span><span class="mono" id="clock"></span></div>
-      <div class="scrub" id="scrub" hidden><button id="replay">重播</button><label for="tr">拖動時間</label><input type="range" id="tr" min="0" max="1000" value="1000"></div>
+    <section class="fig" id="fig">
+      <div class="slot" id="slot"><div class="stage" id="stage"><canvas id="cv"></canvas></div></div>
+      <div class="cap"><span class="txt"><b id="fn"></b><span id="fc"></span></span>
+        <span class="tools" id="tools" hidden><button id="replay">重播</button><input type="range" id="tr" min="0" max="1000" value="1000" aria-label="拖動時間"><span class="mono" id="clock"></span></span></div>
     </section>
   </div>
 </div>
@@ -137,7 +163,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--ink)
     <li>J Tissue Viability，2007：回顧指出「每 2 小時翻身」的起源並不清楚。</li>
   </ol>
   <p class="note">組織切片是程式繪製的示意圖，不是真實病理影像。壓力換算、剪力修正與損傷累積都是教學用的簡化模型，用來呈現研究結論的方向，不代表真實數值，也不是醫療建議。</p>
-  <div class="actions"><button class="btn" id="srcx">關閉</button></div>
+  <button class="btn" id="srcx">關閉</button>
 </div></div>
 
 <script>
@@ -145,6 +171,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--ink)
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>s;
 
 /* ---------- model (teaching simplification) ---------- */
 const thr=h=>h<=1?32:h>=2?9:32-23*(h-1);
@@ -163,89 +190,38 @@ function pstate(p,t,T){
 
 /* ---------- questions ---------- */
 const LV=[
- {kind:'single',T:3,q:'壓太久，損傷會先出現在哪一層？',lede:'這是一塊薦骨附近的組織。持續受壓 3 小時後，哪一層最先壞死？',
-  hint:'也可以直接點切片上的一層。',opts:['表層的皮膚','中間的脂肪','骨頭旁的肌肉'],right:2,
-  panels:[{sig:16,label:'持續受壓 16 kPa'}],cap:'薦骨附近的組織切片（示意）。上方圓形是骨頭，往下依序是肌肉、脂肪、皮膚與床面。',
-  ans:['答案是骨頭旁的肌肉。播放結束時，深紅色、細胞核消失的壞死肌纖維集中在骨頭正下方，最外層的表皮卻仍然完整。',
-       '原因在於骨頭非常硬：課堂的楊氏模數表中，骨約 10–20 GPa，軟組織只有 1–100 kPa。軟組織被夾在硬骨頭與床面之間，變形最大的地方就在骨頭與肌肉的交界。圖 1 的紅色疊圖標出變形最大的區域。',
-       '所以皮膚看起來沒事，不代表底下沒事。這種從深層開始的損傷，稱為深部組織壓力性損傷（DTPI）。'],
+ {kind:'single',T:3,aspect:1.42,q:'壓太久，損傷會先出現在哪一層？',lede:'這是一塊薦骨附近的組織。持續受壓 3 小時後，哪一層最先壞死？',
+  hint:'也可以直接點切片上的一層',opts:['表層的皮膚','中間的脂肪','骨頭旁的肌肉'],right:2,
+  panels:[{sig:16,label:'持續受壓 16 kPa'}],cap:'薦骨附近的組織切片（示意）',
+  tk:'損傷先從骨頭旁的肌肉開始，皮膚可能完好。',
+  why:'骨頭比軟組織硬得多（骨約 10–20 GPa，軟組織只有 1–100 kPa）。軟組織被夾在骨頭和床之間，變形最大的地方就在骨頭與肌肉的交界。這種從深層開始的損傷，稱為深部組織壓力性損傷（DTPI）。',
+  more:['圖中的紅色疊圖標出變形最大的區域；深紅色、細胞核消失的肌纖維代表壞死（示意）。'],
   cite:[['課堂','Week 2 Solid Mechanics 第 42 頁，楊氏模數表'],['研究','NPIAP 2016 分期定義：DTPI 源自 “bone-muscle interface” 的壓力與剪力']]},
- {kind:'pair',chart:true,T:3,q:'哪一種壓法比較危險？',lede:'兩塊一樣的組織，用不同方式受壓。',
-  opts:['A：30 kPa，壓 30 分鐘就放開','B：12 kPa，連續壓 3 小時','差不多，危險程度一樣'],right:1,
-  panels:[{sig:30,release:.5,label:'A　30 kPa × 30 分鐘'},{sig:12,label:'B　12 kPa × 3 小時'}],cap:'兩塊相同的組織切片（示意），下方曲線為損傷門檻。',
-  ans:['答案是 B。A 的壓力比較大，但 30 分鐘就放開，肌纖維沒有受損；B 的壓力不到 A 的一半，壓到約 2 小時後開始壞死。',
-       '關鍵在於損傷門檻會隨時間下降。大鼠肌肉實驗發現，壓 1 小時以內大約要 32 kPa 才會造成損傷，壓 2 小時以上只要約 9 kPa。圖 2 下方圖表的曲線就是這條門檻，線條進入紅色區域就代表正在受損。',
-       '這也呼應課堂的潛變：力量沒有改變，組織仍在持續變形。'],
-  cite:[['研究','Linder-Ganz E 等人，J Biomech，2006（大鼠肌肉，數值不能直接套用到人身上）'],['課堂','Week 4 第 5 頁，潛變與臥床病人的壓力性損傷']]},
- {kind:'pair',T:3,q:'床頭抬高 45°，薦骨會比平躺更安全嗎？',lede:'同一個人，壓在薦骨的垂直壓力都是 8 kPa，只差床頭角度。',
-  opts:['平躺比較危險','抬高 45° 比較危險','一樣，因為壓力相同'],right:1,
-  panels:[{sig:8,ang:0,label:'A　平躺 0°'},{sig:8,ang:45,label:'B　床頭抬高 45°'}],cap:'兩塊相同的組織切片（示意），垂直壓力相同。',
-  ans:['答案是抬高 45° 比較危險。兩邊的垂直壓力一樣，但床頭抬高時身體會往下滑，組織被斜向拉扯：切片 B 的肌纖維被拉歪，約 2 小時後開始壞死；平躺的 A 沒有受損。',
-       '這種斜向的力稱為剪力，造成的變形是剪應變 γ。課堂在介紹變形模式時，直接以「Shear: skin ulcers from bed rest」為例。',
-       '本頁把剪力換算成額外負擔，數字是教學用的簡化；重點是只看壓力，會低估風險。'],
+ {kind:'pair',chart:true,T:3,aspect:1.12,q:'哪一種壓法比較危險？',lede:'兩塊一樣的組織，用不同方式受壓。',
+  hint:'也可以直接點選左右兩塊切片',opts:['A：30 kPa，壓 30 分鐘就放開','B：12 kPa，連續壓 3 小時','差不多，危險程度一樣'],right:1,
+  panels:[{sig:30,release:.5,label:'A　30 kPa × 30 分鐘'},{sig:12,label:'B　12 kPa × 3 小時'}],cap:'兩塊相同的組織切片（示意），下方為損傷門檻',
+  tk:'時間會讓損傷門檻下降，低壓久壓反而更危險。',
+  why:'大鼠肌肉實驗中，壓 1 小時以內大約要 32 kPa 才會受損，壓 2 小時以上只要約 9 kPa。B 的壓力雖然低，約 2 小時後就進入受損區；A 壓力高，但 30 分鐘就放開。',
+  more:['這也呼應課堂的潛變：力量沒有改變，組織仍在持續變形。','這些數值來自大鼠肌肉，不能直接套用到人身上；本頁用它呈現「門檻隨時間下降」的方向。'],
+  cite:[['研究','Linder-Ganz E 等人，J Biomech，2006'],['課堂','Week 4 第 5 頁，潛變與臥床病人的壓力性損傷']]},
+ {kind:'pair',T:3,aspect:1.5,q:'床頭抬高 45°，薦骨會比平躺更安全嗎？',lede:'同一個人，壓在薦骨的垂直壓力都是 8 kPa，只差床頭角度。',
+  hint:'也可以直接點選左右兩塊切片',opts:['平躺比較危險','抬高 45° 比較危險','一樣，因為壓力相同'],right:1,
+  panels:[{sig:8,ang:0,label:'A　平躺 0°'},{sig:8,ang:45,label:'B　床頭抬高 45°'}],cap:'兩塊相同的組織切片（示意），垂直壓力相同',
+  tk:'同樣的壓力，加上剪力就更傷組織。',
+  why:'床頭抬高時身體會往下滑，組織被斜向拉扯，產生剪應變 γ。課堂介紹變形模式時，舉的例子正是「Shear: skin ulcers from bed rest」。只看壓力，會低估風險。',
+  more:['本頁把剪力換算成額外負擔，數字是教學用的簡化。'],
   cite:[['課堂','Week 2 Solid Mechanics 第 27 頁（變形模式）、第 29–30 頁（剪應變 γ）'],['模型','剪力修正為本頁的簡化假設']]},
- {kind:'forest',T:1,q:'「每 2 小時翻身一次」是研究證實的最佳頻率嗎？',lede:'這是照護現場最常聽到的規則。',
-  opts:['是，研究已經證實','不是，目前證據不足以定出最佳頻率'],right:1,cap:'Cochrane 系統性回顧中，不同翻身方式的壓傷風險比較。',
-  ans:['答案是不是。Cochrane 系統性回顧比較了不同的翻身頻率：每 2 小時與每 4 小時翻身，壓傷發生率看不出差別（風險比 1.06，95% 信賴區間 0.80–1.41），證據確定性非常低。',
-       '圖 4 中每一條橫線是一組比較，橫線越長代表結果越不確定；只要橫線跨過中間的 1，就無法確定哪一種比較好。唯一沒有跨過 1 的是每 3 小時與每 4 小時的比較，但只有一項試驗，確定性低。',
-       '回顧的結論是：翻身頻率應依病人的個別狀況調整。另有 2007 年的文獻回顧指出，「每 2 小時」這個規則的來源並不清楚。'],
+ {kind:'forest',T:1,aspect:1.5,aspectM:.9,q:'「每 2 小時翻身一次」是研究證實的最佳頻率嗎？',lede:'這是照護現場最常聽到的規則。',
+  opts:['是，研究已經證實','不是，目前證據不足以定出最佳頻率'],right:1,cap:'Cochrane 系統性回顧：不同翻身方式的壓傷風險比',
+  tk:'「每 2 小時」沒有充分證據，翻身頻率應依個人狀況調整。',
+  why:'每 2 小時與每 4 小時翻身，壓傷發生率看不出差別（風險比 1.06，95% 信賴區間 0.80–1.41），證據確定性非常低。圖中橫線只要跨過 1，就代表無法確定哪一種比較好。',
+  more:['唯一沒有跨過 1 的是每 3 小時與每 4 小時的比較，但只有一項試驗，確定性低。','另有 2007 年的文獻回顧指出，「每 2 小時」這個規則的來源並不清楚。'],
   cite:[['研究','Latimer S 等人，Cochrane CD009958，2026'],['研究','J Tissue Viability，2007，翻身頻率起源的回顧']]}
 ];
 for(const L of LV)if(L.panels)for(const p of L.panels)p.dm=sim(p,L.T);
 const FOREST=[{l:'每 2 小時 vs 每 4 小時',rr:1.06,lo:.80,hi:1.41,n:'3 項試驗，1074 人',c:'確定性非常低'},
   {l:'每 3 小時 vs 每 4 小時',rr:.20,lo:.04,hi:.92,n:'1 項試驗',c:'確定性低'},
   {l:'側躺 30° vs 90°',rr:.62,lo:.10,hi:3.97,n:'2 項試驗，252 人',c:'確定性非常低'}];
-const TAKE=['損傷從骨頭旁的深層肌肉開始，皮膚可能仍然完整。','時間會讓損傷門檻下降，低壓久壓同樣危險。','剪力會讓同樣的壓力更傷組織。','「每 2 小時翻身」沒有充分證據，頻率應依個人狀況調整。'];
-
-/* ---------- state ---------- */
-let li=0,phase='ask',choice=null,score=0,t=0,runStart=0,hoverLayer=-1;const answers=[];
-const L=()=>LV[Math.min(li,LV.length-1)];
-
-function renderProg(){$('prog').innerHTML=LV.map((_,i)=>`<span class="${i<li||phase==='end'?'done':i===li?'on':''}">${String(i+1).padStart(2,'0')}</span>`).join('')}
-function renderQ(){
-  renderProg();const ans=$('ans'),act=$('act');
-  if(phase==='end'){
-    $('kk').textContent='結果';$('qh').textContent=`答對 ${score}／${LV.length} 題`;
-    $('ql').textContent=score===LV.length?'全部答對。這四件事，正是壓力性損傷最容易被誤解的地方。':'這四題的答案都和直覺相反，也是壓力性損傷最容易被誤解的地方。';
-    $('opts').innerHTML='<ol class="take">'+TAKE.map((s,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span>${s}</li>`).join('')+'</ol>';
-    ans.hidden=true;act.disabled=false;act.textContent='再玩一次';$('hint').textContent='';
-    $('fn').textContent='圖';$('fc').textContent='問題 1 的切片：受壓 3 小時後，壞死集中在骨頭旁的肌肉。';$('scrub').hidden=true;$('clock').textContent='';return}
-  const Lv=L();
-  $('kk').textContent=`問題 ${li+1}／${LV.length}`;$('qh').textContent=Lv.q;$('ql').textContent=Lv.lede;
-  $('fn').textContent=`圖 ${li+1}`;$('fc').textContent=Lv.cap;
-  $('opts').innerHTML=Lv.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="false"><span class="l">${'ABC'[i]}</span><span>${o}</span><span class="mk"></span></button>`).join('');
-  $('opts').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.i)));
-  syncOpts();
-  $('hint').textContent=phase==='ask'?(Lv.hint||''):'';
-  if(phase==='result'){
-    const ok=choice===Lv.right;
-    ans.innerHTML=`<p class="verdict ${ok?'ok':'no'}"><span class="m">${ok?'答對':'答錯'}</span>${ok?'沒錯。':'這也是很多人的直覺。'}</p>`+Lv.ans.map(p=>`<p>${p}</p>`).join('')+
-      `<div class="cite">${Lv.cite.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join('')}</div>`;
-    ans.hidden=false;act.disabled=false;act.textContent=li===LV.length-1?'看總結 →':'下一題 →';
-    $('scrub').hidden=Lv.kind==='forest';
-  }else{ans.hidden=true;$('scrub').hidden=true;act.textContent=phase==='run'?'跳到結果':'揭曉答案';act.disabled=phase==='ask'&&choice==null}
-}
-function syncOpts(){const Lv=L();$('opts').querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.className='opt';b.querySelector('.mk').textContent='';
-  if(phase==='ask'){b.disabled=false;b.setAttribute('aria-pressed',i===choice)}
-  else{b.disabled=true;b.setAttribute('aria-pressed',phase==='run'&&i===choice);
-    if(phase==='result'){if(i===Lv.right){b.classList.add('right');b.querySelector('.mk').textContent=i===choice?'正解・你的答案':'正解'}
-      else if(i===choice){b.classList.add('picked');b.querySelector('.mk').textContent='你的答案'}else b.classList.add('dim')}}})}
-function choose(i){if(phase!=='ask')return;choice=i;syncOpts();$('act').disabled=false}
-function startRun(){phase='run';t=0;runStart=performance.now();renderQ();if(reduce)toResult()}
-function toResult(){const Lv=L();t=Lv.T;phase='result';const ok=choice===Lv.right;answers[li]=ok;if(ok)score++;$('tr').value=1000;renderQ()}
-function next(){if(li>=LV.length-1){phase='end';li=LV.length}else{li++;phase='ask';choice=null;t=0}hoverLayer=-1;renderQ()}
-function restart(){li=0;phase='ask';choice=null;score=0;t=0;answers.length=0;renderQ()}
-$('act').addEventListener('click',()=>{if(phase==='ask'&&choice!=null)startRun();else if(phase==='run')toResult();else if(phase==='result')next();else if(phase==='end')restart()});
-$('tr').addEventListener('input',()=>{if(phase==='result')t=+$('tr').value/1000*L().T});
-$('replay').addEventListener('click',()=>{if(phase!=='result')return;runStart=performance.now();replaying=true});
-let replaying=false;
-$('srcb').addEventListener('click',()=>{$('src').hidden=false});$('srcx').addEventListener('click',()=>{$('src').hidden=true});
-$('src').addEventListener('click',e=>{if(e.target.id==='src')$('src').hidden=true});
-addEventListener('keydown',e=>{if(!$('src').hidden){if(e.key==='Escape')$('src').hidden=true;return}
-  if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
-  if(phase==='ask'&&'abc'.includes(k)&&k.length===1){const i='abc'.indexOf(k);if(i<L().opts.length)choose(i)}
-  else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){$('act').click()}});
-
 /* ---------- tissue geometry (virtual units) ---------- */
 const BX=850,BY=300,BR=108,YM=540,YF=636,YD=704,YE=722,YB=800,XL=360,XR=1340;
 const C_FULL={x:340,y:30,w:1190,h:790},C_HALF={x:560,y:150,w:580,h:660};
@@ -330,10 +306,11 @@ function drawPanel(P,p,v,o){
   txt(p.label,P.x+14,P.y+16,`600 12px ${MONO}`,'#1c1b1f');
   if(o.ov&&o.legend){g.font=`500 12px ${SANS}`;const lt='紅色疊圖：變形最大的區域',lw=g.measureText(lt).width;g.fillStyle='#b8124f';g.fillRect(P.x+P.w-14-lw-18,P.y+10,11,11);txt(lt,P.x+P.w-14,P.y+16,`500 12px ${SANS}`,'#1c1b1f','right')}
   const d=Math.round(v.dmg*100),narrowP=P.w<300;
-  const parts=[v.pressing?`壓力 ${Math.round(v.e)} kPa`:'已放開',`門檻 ${Math.round(v.th)}`,`壞死 ${d}%`];
+  const parts=[v.pressing?`壓力 ${p.sig} kPa${p.ang?' ＋剪力':''}`:'已放開',`門檻 ${Math.round(v.th)}`,`壞死 ${d}%`];
   const col=d>0?'#b8124f':'#1c1b1f';if(narrowP){txt(parts[0],P.x+12,P.y+P.h-28,`500 10.5px ${MONO}`,col);txt(parts[1]+'  '+parts[2],P.x+12,P.y+P.h-12,`500 10.5px ${MONO}`,col)}
   else txt(parts.join('　　'),P.x+14,P.y+P.h-15,`500 12px ${MONO}`,col);
 }
+let CH=null,FR=null;
 function drawChart(R,ps,T,tt){
   const m={l:46,r:28,t:30,b:30},x0=R.x+m.l,x1=R.x+R.w-m.r,y0=R.y+m.t,y1=R.y+R.h-m.b,X=h=>x0+(h/T)*(x1-x0),Y=k=>y1-(k/40)*(y1-y0);
   txt('損傷門檻（大鼠肌肉，Linder-Ganz 2006）',R.x+14,R.y+15,`600 11px ${MONO}`,'#1c1b1f');
@@ -344,6 +321,7 @@ function drawChart(R,ps,T,tt){
   for(const k of [0,10,20,30,40])txt(k+'',x0-8,Y(k),`400 10.5px ${MONO}`,'#6d6a72','right');
   txt('kPa',x0-8,y0-14,`400 10.5px ${MONO}`,'#6d6a72','right');
   txt('受損區',X(T*.82),Y(30),`500 11px ${SANS}`,'#b8124f','center');
+  CH={X,Y};
   ps.forEach((p,k)=>{const lab='AB'[k];g.strokeStyle=k?'#1c1b1f':'#6d6a72';g.lineWidth=2.4;g.beginPath();
     const steps=80;let started=false;let lastX=0,lastY=0;
     for(let i=0;i<=steps;i++){const h=i/steps*tt;const pressing=p.release==null||h<p.release;const ld=pressing?h:0;const e=pressing?effOf(p):0;
@@ -367,6 +345,7 @@ function drawForest(R,r){
     if(r<=0){txt('?',X(1)+14,ky,`600 14px ${MONO}`,'#6d6a72','center');return}
     const e=Math.min(1,Math.max(0,r*1.6-i*.3));if(e<=0)return;
     const a=Math.exp(Math.log(f.rr)+(Math.log(f.lo)-Math.log(f.rr))*e),b=Math.exp(Math.log(f.rr)+(Math.log(f.hi)-Math.log(f.rr))*e);
+    if(i===0)FR={x:X(f.hi),x1:X(1),y:ky};
     const cross=f.lo<1&&f.hi>1;g.strokeStyle=cross?'#1c1b1f':'#b8124f';g.lineWidth=2;g.beginPath();g.moveTo(X(a),ky);g.lineTo(X(b),ky);g.stroke();
     g.fillStyle=g.strokeStyle;g.fillRect(X(f.rr)-5,ky-5,10,10);
     if(e>=1){const s1=`${f.rr.toFixed(2)}（${f.lo.toFixed(2)}–${f.hi.toFixed(2)}）`;
@@ -374,36 +353,139 @@ function drawForest(R,r){
       else{txt(s1,rx,cy-9,`500 12px ${MONO}`,cross?'#1c1b1f':'#b8124f');txt(f.c,rx,cy+12,`400 12px ${SANS}`,'#6d6a72')}}});
 }
 
-/* ---------- pointer (question 1: pick a layer) ---------- */
-let P1=null;
-function layerAt(cx,cy){if(!P1||!P1.tf)return -1;const{s,ox,oy}=P1.tf,vx=(cx-ox)/s,vy=(cy-oy)/s;if(vx<XL||vx>XR)return -1;
+
+/* ---------- state ---------- */
+let phase='intro',li=0,choice=null,t=0,runStart=0,replaying=false,hover=-1;const results=[];
+const narrow=()=>innerWidth<860;
+const cur=()=>LV[phase==='intro'||phase==='end'?0:li];
+const nn=i=>String(i+1).padStart(2,'0');
+
+function renderProg(){$('prog').innerHTML=LV.map((_,i)=>{const r=results[i];const c=r===true?'ok':r===false?'no':(i===li&&(phase==='ask'||phase==='run'||phase==='result'))?'on':'';
+  return `<span class="${c}">${nn(i)}${r===true?' ✓':r===false?' ✗':''}</span>`}).join('')}
+function optsHTML(Lv,disabled){return `<div class="opts">${Lv.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${i===choice}"${disabled?' disabled':''}><span class="l">${'ABC'[i]}</span><span>${o}</span></button>`).join('')}</div>`}
+function renderQ(){
+  renderProg();const qb=$('qb'),act=$('act'),Lv=cur();let h='';
+  $('tools').hidden=true;
+  if(phase==='intro'){
+    h=`<div class="intro"><div class="kicker">壓力性損傷・互動問答</div><h2>先猜，再看答案</h2>
+      <p class="lede">四個關於壓力性損傷的問題，答案都和直覺相反。每一題先作答，再用組織切片模擬或研究數據揭曉。</p>
+      <p>右圖是薦骨附近的組織切片示意：上方圓形是骨頭，往下依序是肌肉、脂肪、皮膚與床墊。</p>
+      <div class="meta"><span><b>4</b>題</span><span><b>約 3</b>分鐘</span><span><b>W2・W4</b>課堂連結</span></div></div>`;
+    act.textContent='開始';act.disabled=false;$('hint').textContent='每題都附課堂與研究出處';
+    $('fn').textContent='圖';$('fc').textContent=LV[0].cap;
+  }else if(phase==='end'){
+    const sc=results.filter(Boolean).length;
+    h=`<div class="kicker">總結</div><h2>答對 ${sc}／${LV.length} 題</h2><p class="lede">這四題正是壓力性損傷最容易被誤解的地方。</p>
+      <ol class="take">${LV.map((L,i)=>`<li><span class="${results[i]?'':'no'}">${nn(i)} ${results[i]?'✓':'✗'}</span>${L.tk}</li>`).join('')}</ol>`;
+    act.textContent='再玩一次';act.disabled=false;$('hint').textContent='';
+    $('fn').textContent='圖';$('fc').textContent='問題 1 的切片：受壓 3 小時後，壞死集中在骨頭旁的肌肉';
+  }else{
+    h=`<div class="kicker">問題 ${li+1}／${LV.length}</div><h2>${Lv.q}</h2>`;
+    $('fn').textContent=`圖 ${li+1}`;$('fc').textContent=Lv.cap;
+    if(phase==='ask'||phase==='run'){
+      h+=`<p class="lede">${Lv.lede}</p>`+optsHTML(Lv,phase==='run');
+      if(phase==='run')h+=`<div class="run"><div class="k"><span>${Lv.kind==='forest'?'整理研究結果':'模擬中'}</span><b id="rk"></b></div><div class="pbar"><i id="rp"></i></div></div>`;
+      act.textContent=phase==='run'?'跳過動畫':'揭曉答案';act.disabled=phase==='ask'&&choice==null;
+      $('hint').textContent=phase==='ask'?(choice==null?(Lv.hint||'選一個答案'):''):'';
+    }else{
+      const ok=results[li];
+      h+=`<div class="verdict ${ok?'ok':'no'}"><span class="m">${ok?'答對':'答錯'}</span>${ok?'和研究結果一致':'這也是很多人的直覺'}</div>
+        <div class="pair">${ok?'':`<div><span>你的答案</span><b class="strike">${'ABC'[choice]}　${Lv.opts[choice]}</b></div>`}<div><span>正解</span><b class="right">${'ABC'[Lv.right]}　${Lv.opts[Lv.right]}</b></div></div>
+        <p class="tk">${Lv.tk}</p><p class="why">${Lv.why}</p>
+        <details><summary>更多說明與出處</summary>${Lv.more.map(p=>`<p>${p}</p>`).join('')}<div class="cite">${Lv.cite.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join('')}</div></details>`;
+      act.textContent=li===LV.length-1?'看總結':'下一題';act.disabled=false;
+      $('hint').textContent=Lv.kind==='forest'?'':'可以用圖下方的時間軸重看過程';
+      $('tools').hidden=Lv.kind==='forest';
+    }
+  }
+  qb.innerHTML=h;
+  qb.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.i)));
+  fitStage();
+}
+function choose(i){if(phase!=='ask')return;choice=i;renderQ()}
+function startRun(){phase='run';t=0;runStart=performance.now();renderQ();if(reduce)toResult()}
+function toResult(){const Lv=LV[li];t=Lv.T;phase='result';results[li]=choice===Lv.right;$('tr').value=1000;replaying=false;renderQ()}
+function top0(){$('qb').scrollTop=0;if(narrow())scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+function next(){hover=-1;if(li>=LV.length-1){phase='end'}else{li++;phase='ask';choice=null;t=0}renderQ();top0()}
+$('act').addEventListener('click',()=>{
+  if(phase==='intro'){phase='ask';li=0;choice=null;renderQ();top0()}
+  else if(phase==='ask'&&choice!=null)startRun();
+  else if(phase==='run')toResult();
+  else if(phase==='result')next();
+  else if(phase==='end'){results.length=0;li=0;choice=null;phase='ask';t=0;renderQ();top0()}});
+$('tr').addEventListener('input',()=>{if(phase==='result'){replaying=false;t=+$('tr').value/1000*LV[li].T}});
+$('replay').addEventListener('click',()=>{if(phase==='result'){runStart=performance.now();replaying=true}});
+$('srcb').addEventListener('click',()=>{$('src').hidden=false;$('srcx').focus()});$('srcx').addEventListener('click',()=>{$('src').hidden=true});
+$('src').addEventListener('click',e=>{if(e.target.id==='src')$('src').hidden=true});
+addEventListener('keydown',e=>{if(!$('src').hidden){if(e.key==='Escape')$('src').hidden=true;return}
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SUMMARY')return;const k=e.key.toLowerCase();
+  if(phase==='ask'&&k.length===1&&'abc'.includes(k)){const i='abc'.indexOf(k);if(i<LV[li].opts.length)choose(i)}
+  else if(e.key==='Enter'&&e.target.tagName!=='BUTTON')$('act').click()});
+
+/* ---------- stage sizing: keep the figure's aspect, no empty frame ---------- */
+function fitStage(){
+  const a=(narrow()&&cur().aspectM)||cur().aspect,slot=$('slot'),st=$('stage');
+  if(narrow()){const w=slot.clientWidth||innerWidth-32;let h=w/a;const mx=innerHeight*.46;let ww=w;if(h>mx){h=mx;ww=h*a}slot.style.height=h+'px';st.style.width=ww+'px';st.style.height=h+'px'}
+  else{slot.style.height='';const w=slot.clientWidth,h=slot.clientHeight;if(!w||!h)return;let ww=w,hh=w/a;if(hh>h){hh=h;ww=h*a}st.style.width=ww+'px';st.style.height=hh+'px'}
+}
+addEventListener('resize',fitStage);
+
+/* ---------- pointer: answer by touching the figure ---------- */
+let P1=null,PANELS=[];
+function layerAt(x,y){if(!P1||!P1.tf)return -1;const{s,ox,oy}=P1.tf,vx=(x-ox)/s,vy=(y-oy)/s;if(vx<XL||vx>XR)return -1;
   if(Math.hypot(vx-BX,vy-BY-20)<BR)return -1;for(let i=0;i<3;i++)if(vy>=LAYERS[i].a&&vy<LAYERS[i].b)return i;return -1}
-const L1MAP=[0,1,2];
-cv.addEventListener('pointermove',e=>{if(li!==0||phase!=='ask'||e.pointerType!=='mouse'){return}const r=cv.getBoundingClientRect();hoverLayer=layerAt(e.clientX-r.left,e.clientY-r.top);cv.style.cursor=hoverLayer>=0?'pointer':'default'});
-cv.addEventListener('pointerleave',()=>{hoverLayer=-1});
-cv.addEventListener('click',e=>{if(li!==0||phase!=='ask')return;const r=cv.getBoundingClientRect(),k=layerAt(e.clientX-r.left,e.clientY-r.top);if(k>=0)choose(L1MAP[k])});
+function panelAt(x,y){for(let k=0;k<PANELS.length;k++){const P=PANELS[k];if(x>=P.x&&x<P.x+P.w&&y>=P.y&&y<P.y+P.h)return k}return -1}
+function pickAt(x,y){const Lv=LV[li];if(Lv.kind==='single')return layerAt(x,y);if(Lv.kind==='pair')return panelAt(x,y);return -1}
+cv.addEventListener('pointermove',e=>{if(phase!=='ask'||e.pointerType!=='mouse')return;const r=cv.getBoundingClientRect();hover=pickAt(e.clientX-r.left,e.clientY-r.top);cv.style.cursor=hover>=0?'pointer':'default'});
+cv.addEventListener('pointerleave',()=>{hover=-1;cv.style.cursor='default'});
+cv.addEventListener('click',e=>{if(phase!=='ask')return;const r=cv.getBoundingClientRect(),k=pickAt(e.clientX-r.left,e.clientY-r.top);if(k>=0)choose(k)});
+
+/* ---------- callouts on the figure ---------- */
+function callout(tx,ty,lx,ly,text,align){
+  const fs=W<500?11.5:13;g.font=`700 ${fs}px ${SANS}`;const tw=g.measureText(text).width,bw=tw+16,bh=fs+12;
+  let bx=align==='left'?lx-bw:align==='center'?lx-bw/2:lx;bx=clamp(bx,6,W-bw-6);const by=clamp(ly-bh/2,6,H-bh-6);
+  const ax=clamp(tx,bx,bx+bw),ay=ty<by?by:by+bh;
+  g.strokeStyle='#1c1b1f';g.lineWidth=1.2;g.beginPath();g.moveTo(tx,ty);g.lineTo(ax,ay);g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(tx,ty,4.5,0,6.283);g.fill();g.lineWidth=1.6;g.stroke();
+  g.fillStyle='#1c1b1f';g.fillRect(bx,by,bw,bh);txt(text,bx+8,by+bh/2+.5,`700 ${fs}px ${SANS}`,'#fff')}
+const v2c=(P,x,y)=>[P.tf.ox+x*P.tf.s,P.tf.oy+y*P.tf.s];
+function outline(P,kind){g.save();g.strokeStyle='#1c1b1f';g.lineWidth=kind==='sel'?3:1.5;if(kind!=='sel')g.setLineDash([6,4]);g.strokeRect(P.x+4,P.y+4,P.w-8,P.h-8);g.restore();
+  if(kind==='sel'){g.font=`700 12px ${SANS}`;const tw=g.measureText('你的選擇').width;g.fillStyle='#1c1b1f';g.fillRect(P.x+P.w-tw-24,P.y+4,tw+20,22);txt('你的選擇',P.x+P.w-14,P.y+15,`700 12px ${SANS}`,'#fff','right')}}
 
 /* ---------- loop ---------- */
 function fmt(h){const hh=Math.floor(h+1e-6),mm=Math.floor((h-hh)*60+1e-6);return hh+':'+String(mm).padStart(2,'0')}
 function frame(now){
-  const Lv=L();
-  if(phase==='run'){t=Math.min(Lv.T,(now-runStart)/(Lv.kind==='forest'?1400:5200)*Lv.T);if(t>=Lv.T)toResult()}
-  if(phase==='result'&&replaying){t=Math.min(Lv.T,(now-runStart)/5200*Lv.T);$('tr').value=Math.round(t/Lv.T*1000);if(t>=Lv.T)replaying=false}
+  const Lv=cur(),T=Lv.T;
+  if(phase==='run'){t=Math.min(T,(now-runStart)/(Lv.kind==='forest'?1500:5200)*T);const rp=$('rp'),rk=$('rk');if(rp)rp.style.width=(t/T*100)+'%';if(rk)rk.textContent=Lv.kind==='forest'?'':'受壓 '+fmt(t)+' / '+fmt(T);if(t>=T)toResult()}
+  if(phase==='result'&&replaying){t=Math.min(T,(now-runStart)/5200*T);$('tr').value=Math.round(t/T*1000);if(t>=T)replaying=false}
+  const tt=phase==='intro'||phase==='ask'?0:phase==='end'?T:t;
+  if(phase==='result'&&Lv.kind!=='forest')$('clock').textContent=fmt(tt)+' / '+fmt(T);
   g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);
-  if(phase==='end'){const p=LV[0].panels[0];P1={x:0,y:0,w:W,h:H,crop:C_FULL};drawPanel(P1,p,pstate(p,LV[0].T,LV[0].T),{labels:true,ov:true,legend:true});$('clock').textContent='受壓 3:00'}
-  else if(Lv.kind==='single'){const p=Lv.panels[0];P1={x:0,y:0,w:W,h:H,crop:C_FULL};
-    drawPanel(P1,p,pstate(p,t,Lv.T),{labels:true,ov:phase==='result',legend:true,hover:phase==='ask'?hoverLayer:-1,sel:phase==='ask'?choice:-1});
-    $('clock').textContent='受壓時間 '+fmt(t)+' / '+fmt(Lv.T)}
-  else if(Lv.kind==='pair'){const chartH=Lv.chart&&phase!=='ask'?Math.round(H*(H<500?.36:.32)):0,ph=H-chartH,w=W/2;
-    Lv.panels.forEach((p,k)=>drawPanel({x:k*w,y:0,w,h:ph,crop:C_HALF},p,pstate(p,t,Lv.T),{}));
+  const showAns=phase==='result'||phase==='end',atEnd=tt>=T-1e-6;
+  if(Lv.kind==='single'){const p=Lv.panels[0],v=pstate(p,tt,T);P1={x:0,y:0,w:W,h:H,crop:C_FULL};
+    drawPanel(P1,p,v,{labels:true,ov:showAns,legend:showAns,hover:phase==='ask'?hover:-1,sel:phase==='ask'||phase==='run'?choice:-1});
+    if(showAns&&atEnd){const[dx,dy]=v2c(P1,BX,BY+v.d+BR+48);callout(dx,dy,dx+W*.16,dy+H*.13,'壞死從這裡開始','right');
+      const ex=BX+300,[,edy]=disp(ex,YE-4,v);const[px2,py2]=v2c(P1,ex,YE-4+edy);callout(px2,py2,px2+W*.06,py2+H*.08,'表皮仍然完整','right')}}
+  else if(Lv.kind==='pair'){const chartH=Lv.chart?Math.round(H*.34):0,ph=H-chartH,w=W/2;PANELS=[];
+    Lv.panels.forEach((p,k)=>{const P={x:k*w,y:0,w,h:ph,crop:C_HALF};PANELS.push(P);const v=pstate(p,tt,T);P.v=v;drawPanel(P,p,v,{})});
     g.strokeStyle='#1c1b1f';g.lineWidth=1;g.beginPath();g.moveTo(w,0);g.lineTo(w,ph);g.stroke();
-    if(chartH){g.beginPath();g.moveTo(0,ph);g.lineTo(W,ph);g.stroke();drawChart({x:0,y:ph,w:W,h:chartH},Lv.panels,Lv.T,t)}
-    $('clock').textContent='時間 '+fmt(t)+' / '+fmt(Lv.T)}
-  else if(Lv.kind==='forest'){drawForest({x:0,y:0,w:W,h:H},phase==='ask'?0:t/Lv.T);$('clock').textContent=''}
+    if(phase==='ask'){if(hover>=0&&hover!==choice)outline(PANELS[hover],'hover');if(choice!=null&&choice<2)outline(PANELS[choice],'sel')}
+    if(phase==='run'&&choice!=null&&choice<2)outline(PANELS[choice],'sel');
+    if(chartH){g.beginPath();g.moveTo(0,ph);g.lineTo(W,ph);g.stroke();const R={x:0,y:ph,w:W,h:chartH};
+      if(phase==='ask')txt('揭曉後顯示：損傷門檻隨時間的變化',W/2,ph+chartH/2,`500 13px ${SANS}`,'#6d6a72','center');
+      else drawChart(R,Lv.panels,T,tt)}
+    if(showAns){const B=PANELS[1],vb=B.v;
+      if(vb.dmg>.03){const[x,y]=v2c(B,BX,BY+vb.d+BR+46);callout(x,y,x,y+B.h*.2,'約 2 小時後開始壞死','center')}
+      if(li===1){const A=PANELS[0];if(tt>=.6){const[x,y]=v2c(A,BX,BY+BR*.2);callout(x,y,x,y+A.h*.3,'30 分鐘就放開','center')}
+        if(CH&&tt>=1.87){const x=CH.X(1.87),y=CH.Y(12);callout(x,y,x-24,y-30,'B 進入受損區','left')}}
+      if(li===2){const[ax0,ay0]=v2c(B,BX-150,190),[ax1]=v2c(B,BX+150,190);g.strokeStyle='#1c1b1f';g.lineWidth=2;g.beginPath();g.moveTo(ax0,ay0);g.lineTo(ax1,ay0);g.lineTo(ax1-8,ay0-6);g.moveTo(ax1,ay0);g.lineTo(ax1-8,ay0+6);g.stroke();
+        g.font=`700 ${W<500?11.5:13}px ${SANS}`;const lt='身體下滑，組織被斜拉',tw=g.measureText(lt).width;g.fillStyle='#1c1b1f';g.fillRect((ax0+ax1)/2-tw/2-8,ay0+12,tw+16,24);txt(lt,(ax0+ax1)/2,ay0+24.5,`700 ${W<500?11.5:13}px ${SANS}`,'#fff','center')}}}
+  else if(Lv.kind==='forest'){drawForest({x:0,y:0,w:W,h:H},phase==='ask'?0:phase==='run'?t/T:1);
+    if(showAns&&FR)callout(FR.x1,FR.y-2,FR.x1+40,FR.y-38,'橫線跨過 1：看不出差別','right')}
   requestAnimationFrame(frame);
 }
 renderQ();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{size();fitStage()});
 requestAnimationFrame(frame);
 }
 </script>
