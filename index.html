@@ -1,389 +1,275 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<title>躺著也會受傷？ Why Can Lying Hurt?</title>
+<title>阿嬤的床 Grandma's Bed</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" id="tc" content="#ffc6d3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Cpath d='M-24 -4C-26 -20 -12 -27 0 -25 14 -27 27 -18 25 -2 27 14 16 25 0 24 -16 25 -27 12 -24 -4Z' fill='%23ff7d8f'/%3E%3Ccircle cx='-8' cy='-3' r='3.4' fill='%232a1136'/%3E%3Ccircle cx='8' cy='-3' r='3.4' fill='%232a1136'/%3E%3Cpath d='M-5 6Q0 10 5 6' stroke='%232a1136' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f7efe0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='22' fill='%23f6d2b5' stroke='%234a3b32' stroke-width='3'/%3E%3Cpath d='M10 30C10 12 54 10 54 30C48 20 18 20 10 30Z' fill='%23d9d3cc' stroke='%234a3b32' stroke-width='3'/%3E%3Cpath d='M20 38q5 4 9 0M35 38q5 4 9 0' stroke='%234a3b32' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2a1136;--mut:#655172;--gold:#ffb01f;--gd:#c97a00;--red:#f2546b;--grn:#25a873;--pur:#6b2a86;--tint:#f5eefa;--bg:#ffc6d3;--sp:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.2,.9,.25,1);--drop:0 7px 0 #2a11361c}
+:root{--ink:#4a3b32;--soft:#7d6a5d;--paper:#f7efe0;--rose:#e58d8d;--peach:#f2b48a;--butter:#f1d27c;--sage:#98c194;--sky:#8fb6dc;--lav:#b5a3d8;--sketch:255px 18px 225px 16px/16px 225px 18px 255px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{margin:0;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.5 Huninn,"Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto;transition:background-color .7s var(--out);-webkit-user-select:none;user-select:none}
-body[data-s=force]{--bg:#ffd7ab}body[data-s=time]{--bg:#cdc5f6}body[data-s=protect]{--bg:#b8e5d1}body[data-s=finish]{--bg:#ffd0e0}
-b,h1,h2,h3,strong{font-weight:400;-webkit-text-stroke:.03em}
-h1{font-size:clamp(34px,5vw,54px);line-height:1.12;margin:0 0 14px;-webkit-text-stroke:.038em;text-wrap:balance}
-h2{font-size:clamp(22px,2.3vw,27px);line-height:1.25;margin:0 0 6px}
-h3{font-size:16px;margin:0;display:flex;align-items:center;gap:8px}
-p{margin:0 0 12px;text-wrap:pretty}small{font-size:13px}
-.pad{padding-left:max(16px,env(safe-area-inset-left),calc(50% - 560px));padding-right:max(16px,env(safe-area-inset-right),calc(50% - 560px))}
-/* drifting background shapes */
-.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bg i{position:absolute;border-radius:46% 54% 50% 50%/55% 48% 52% 45%;background:#ffffff3a;animation:fl 11s ease-in-out infinite}
-.bg i::after{content:"";position:absolute;left:28%;top:30%;width:34%;height:26%;border-radius:50%;background:#ffffff30}
-@keyframes fl{50%{transform:translateY(-22px) rotate(6deg)}}
-header,main,nav{position:relative;z-index:1}
-/* buttons */
-button{font:inherit;font-size:16px;min-height:46px;border:0;border-radius:16px;background:#fff;color:var(--ink);padding:8px 18px;cursor:pointer;touch-action:manipulation;--e:#2a113630;box-shadow:0 5px 0 var(--e);transition:transform .16s var(--sp),box-shadow .16s var(--sp),background-color .25s,color .25s}
-button:active{transform:translateY(5px);box-shadow:0 0 0 var(--e)}
-@media(hover:hover){button:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--e)}button:hover:active{transform:translateY(5px);box-shadow:0 0 0 var(--e)}}
-:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--pur)}
-.gold{background:var(--gold);--e:var(--gd);-webkit-text-stroke:.03em;font-size:19px;min-height:56px;padding:8px 28px;border-radius:20px}
-.ic{width:46px;padding:0;border-radius:50%;display:grid;place-items:center}.ic svg{width:21px}
-/* header */
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:6px}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;white-space:nowrap;-webkit-text-stroke:.03em}.logo svg{width:42px;overflow:visible;flex:none}
-.hr{display:flex;gap:8px;align-items:center}
-.lg{display:flex;background:#fff;border-radius:23px;padding:4px;box-shadow:0 5px 0 #2a113630}.lg button,.lg button:hover,.lg button:active{min-height:38px;padding:0 13px;border-radius:19px;box-shadow:none;transform:none;background:none;font-size:15px}.lg .on,.lg .on:hover{background:var(--ink);color:#fff}
-/* main */
-main{overflow:hidden auto;display:flex;flex-direction:column;padding-top:8px;padding-bottom:14px;overscroll-behavior:contain}
-#w{margin:auto 0;width:100%}
-.pop{animation:pop .5s var(--sp) both}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.95)}}
-.card{background:#fff;border-radius:28px;box-shadow:var(--drop);padding:18px 20px}
-/* start */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,4vw,56px);align-items:center}
-.hero p{font-size:18px;max-width:34ch}
-.round{position:relative;width:100%;max-width:min(470px,58vh);margin:0 auto;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 10px 0 #2a113622;padding:3.5%}
-.round svg{width:100%;height:100%;display:block;border-radius:50%}
-/* step layout */
-.grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"say vis" "ctl vis";gap:16px clamp(16px,2.6vw,30px);align-items:start}
-.say{grid-area:say}.ctl{grid-area:ctl}.vis{grid-area:vis;padding:14px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
-.vis svg{width:100%;display:block;overflow:visible}
-.vis .cap{font-size:13px;color:var(--mut);text-align:center;margin:8px 4px 0;line-height:1.4}
-/* host + bubble */
-.say{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:6px;align-items:center}
-.bub{position:relative;background:#fff;border-radius:26px;padding:16px 18px;box-shadow:var(--drop)}
-.bub::after{content:"";position:absolute;right:-13px;top:46px;border:13px solid transparent;border-left-color:#fff;border-right:0}
-.bub p{margin:0;font-size:16px;line-height:1.45}
-.bub.yay{animation:wig .5s var(--sp)}@keyframes wig{30%{transform:rotate(-1.2deg) scale(1.02)}60%{transform:rotate(1deg)}}
-.host{display:flex;flex-direction:column;align-items:center;gap:6px}.host>svg{width:104px;overflow:visible}
-.host .bd{transform-origin:50% 90%;animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
-.hint{min-height:36px;padding:4px 12px;font-size:14px;background:var(--gold);--e:var(--gd);border-radius:14px;display:flex;gap:5px;align-items:center}.hint svg{width:15px}
-.mis{display:flex;gap:10px;align-items:center;margin-top:12px;background:var(--tint);border-radius:16px;padding:8px 12px;font-size:15px;line-height:1.35}
-.mis svg{width:30px;flex:none}.mis.done{background:#dff5ea}
-.tip{margin-top:10px;background:#fff3cf;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.45;animation:pop .4s var(--sp)}
-/* controls */
-.row{padding:12px 0;border-top:2px solid #f1eaf6}.row:first-child{border:0;padding-top:2px}
-.lab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.lab .v{color:var(--pur);font-size:18px;-webkit-text-stroke:.03em;white-space:nowrap}
-.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tags button{min-height:0;padding:8px 6px 9px;border-radius:16px;background:var(--tint);--e:#2a113622;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;line-height:1.2}
-.tags button svg{width:46px;height:30px}.tags button small{color:var(--mut);font-size:12px}
-.tags button[aria-pressed=true]{background:var(--pur);color:#fff;--e:#45165a;-webkit-text-stroke:.03em}.tags button[aria-pressed=true] small{color:#ffffffc0}
-input[type=range]{--p:.5;--c:var(--pur);appearance:none;-webkit-appearance:none;display:block;width:100%;height:52px;margin:0;background:none;cursor:grab;touch-action:pan-y}
-input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--c) calc(20px + var(--p)*(100% - 40px)),#ece3f2 0)}
-input[type=range]::-moz-range-track{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--c) calc(20px + var(--p)*(100% - 40px)),#ece3f2 0)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-13px;border:0;border-radius:50%;background:#ff7d8f var(--face) center/100%;box-shadow:0 4px 0 #d44a63;transition:transform .2s var(--sp)}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
-input[type=range]::-moz-range-thumb{width:42px;height:42px;border:0;border-radius:50%;background:#ff7d8f var(--face) center/100%;box-shadow:0 4px 0 #d44a63}
-:root{--face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-21 -21 42 42'%3E%3Cellipse cx='-7' cy='-11' rx='6' ry='3.4' fill='%23fff' opacity='.55' transform='rotate(-25 -7 -11)'/%3E%3Ccircle cx='-6.5' cy='-1' r='2.8' fill='%232a1136'/%3E%3Ccircle cx='6.5' cy='-1' r='2.8' fill='%232a1136'/%3E%3Cpath d='M-4 5q4 4 8 0' stroke='%232a1136' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='-12' cy='4' rx='3.4' ry='2' fill='%23ffb3c2'/%3E%3Cellipse cx='12' cy='4' rx='3.4' ry='2' fill='%23ffb3c2'/%3E%3C/svg%3E")}
-.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:-6px}
-.formula{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;background:var(--tint);border-radius:18px;padding:10px 12px;font-size:20px;-webkit-text-stroke:.025em;font-variant-numeric:tabular-nums}
-.formula .big{font-size:34px;line-height:1;transition:color .3s}.formula i{font-style:normal;color:var(--mut);font-size:18px}
-.stat{display:flex;gap:10px;align-items:center;border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.4;transition:background-color .3s}.stat svg{width:34px;flex:none}
-.stat.ok{background:#dff5ea}.stat.bad{background:#ffe1e6}
-.note{font-size:12.5px;color:var(--mut);margin:10px 2px 0;line-height:1.45}
-/* nav */
-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-#bk{justify-self:start}#nx{justify-self:end;white-space:nowrap}
-#bk[hidden]{display:grid;visibility:hidden}
-.steps{display:flex;gap:6px;background:#ffffff8c;border-radius:22px;padding:5px}
-.steps button,.steps button:hover,.steps button:active{min-height:36px;padding:0 10px 0 6px;border-radius:17px;background:none;box-shadow:none;transform:none;font-size:14px;display:flex;align-items:center;gap:6px;color:var(--mut)}
-.steps button i{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--ink)}
-.steps button.on{background:#fff;color:var(--ink);-webkit-text-stroke:.03em}.steps button.on i{background:var(--ink);color:#fff}
-.steps button.ok i{background:var(--gold);color:var(--ink)}
-/* finish */
-.fin{max-width:780px;margin:0 auto;text-align:center}
-.badges{display:flex;justify-content:center;gap:clamp(10px,3vw,26px);margin:2px 0 12px}
-.badge{width:clamp(78px,13vw,104px);text-align:center;font-size:14px;color:var(--mut)}.badge svg{width:100%;display:block;overflow:visible;animation:pin .7s var(--sp) both}.badge:nth-child(2) svg{animation-delay:.15s}.badge:nth-child(3) svg{animation-delay:.3s}
-@keyframes pin{from{transform:scale(0) rotate(-30deg)}}
-.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left;margin:10px 0 14px}.learn div{background:var(--tint);border-radius:20px;padding:12px 14px;font-size:15px;line-height:1.45}.learn b{display:block;font-size:17px;margin-bottom:2px}
-.goq{background:#fff3cf;border-radius:20px;padding:12px 16px;font-size:18px;-webkit-text-stroke:.025em;margin:0 0 12px}
-/* confetti */
-#fx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
-#fx i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 1.6s cubic-bezier(.3,.6,.5,1) forwards}
-@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
-/* small screens */
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:19px/1.75 "LXGW WenKai TC","Kaiti TC","STKaiti","DFKai-SB",serif;background:var(--paper);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2{font-weight:700;line-height:1.3;margin:0 0 12px}
+h1{font-size:clamp(40px,7vw,76px);letter-spacing:.02em}
+h2{font-size:clamp(25px,3vw,32px)}
+p{margin:0 0 12px}
+b{font-weight:700}
+button{font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.sk{border:2.5px solid var(--ink);border-radius:var(--sketch)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));pointer-events:none}
+.bar>*{pointer-events:auto}
+.title{font-weight:700;font-size:18px;background:#fffaf0e6;padding:2px 14px}
+.tools{display:flex;gap:8px}
+.tools button{background:#fffaf0;padding:2px 12px;font-size:16px;min-height:38px}
+.tools button.on{background:var(--ink);color:var(--paper)}
+.cover{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(14px,4vw,60px);padding:80px max(20px,calc(50% - 560px)) 40px}
+.cover p{font-size:21px;max-width:26em}
+.cover .art{width:100%}
+.cue{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:18px;color:var(--soft);text-decoration:none}
+.cue svg{width:26px;animation:cue 1.8s ease-in-out infinite}@keyframes cue{50%{transform:translateY(6px)}}
+.story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,4vw,56px);padding:0 max(20px,calc(50% - 580px))}
+.stick{grid-column:2;grid-row:1;position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.frame{width:100%;position:relative}
+.frame svg{width:100%;display:block;overflow:visible}
+.steps{grid-column:1;grid-row:1;padding:30vh 0 40vh}
+.step{min-height:78vh;display:flex;align-items:center}
+.card{background:#fffaf0;padding:22px 24px 20px;box-shadow:5px 6px 0 #4a3b3222;transform:rotate(-.4deg);transition:opacity .4s,transform .5s}
+.step:nth-child(even) .card{transform:rotate(.5deg)}
+.step:not(.act) .card{opacity:.38}
+.card .num{display:inline-block;font-size:15px;color:var(--soft);margin-bottom:2px}
+.card p{font-size:19px}
+.small{font-size:15px!important;color:var(--soft)}
+.rng{margin:8px 0 4px}
+.rng .lab{display:flex;justify-content:space-between;font-size:16px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:46px;background:none;margin:0;cursor:grab;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border:2.5px solid var(--ink);border-radius:var(--sketch);background:linear-gradient(90deg,var(--peach) var(--p,0%),#fffaf0 0)}
+input[type=range]::-moz-range-track{height:10px;border:2.5px solid var(--ink);border-radius:var(--sketch);background:linear-gradient(90deg,var(--peach) var(--p,0%),#fffaf0 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border:2.5px solid var(--ink);border-radius:52% 48% 50% 46%;background:#fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M9 13q2.5 2 5 0M16 13q2.5 2 5 0' stroke='%234a3b32' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='8' cy='18' rx='3' ry='1.8' fill='%23e58d8d' opacity='.6'/%3E%3Cellipse cx='22' cy='18' rx='3' ry='1.8' fill='%23e58d8d' opacity='.6'/%3E%3C/svg%3E") center/100%}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:2.5px solid var(--ink);border-radius:50%;background:#fffaf0}
+.eq{font-size:22px;font-weight:700;text-align:center;padding:8px 6px;margin:6px 0 10px;background:#fff3d6;border-radius:var(--sketch)}
+.eq .big{font-size:34px;color:#c2563f}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.btn{background:#fffaf0;padding:8px 16px;font-size:18px;box-shadow:3px 4px 0 #4a3b3240;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translate(3px,4px);box-shadow:0 0 0 #0000}
+.btn.on{background:var(--sage)}
+.tapme{color:#c2563f;font-weight:700}
+.tray{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;background:#fffaf0;padding:6px 10px 4px;display:flex;gap:4px;align-items:center;box-shadow:3px 4px 0 #4a3b3226}
+.tray .t{font-size:13px;color:var(--soft);margin-right:4px;writing-mode:vertical-rl;line-height:1}
+.tray svg{width:40px;height:40px;overflow:visible}
+.tray .got svg{animation:stamp .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{0%{transform:scale(2.2) rotate(-25deg);opacity:0}60%{opacity:1}}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));z-index:16;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--paper);padding:6px 18px;border-radius:var(--sketch);font-size:17px;transition:.35s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.end{min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 20px 120px}
+.end .art{width:min(560px,92vw);margin:0 auto}
+.end p{max-width:30em;margin:0 auto 10px}
+.allst{display:flex;justify-content:center;gap:12px;margin:10px 0 16px;flex-wrap:wrap}.allst div{width:74px;font-size:14px;color:var(--soft)}.allst svg{width:64px;height:64px;overflow:visible}
+.zz{animation:zz 3s ease-in-out infinite}@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-26px)}}
+.toss{animation:toss 5s ease-in-out infinite;transform-origin:230px 200px;transform-box:view-box}@keyframes toss{0%,40%,100%{transform:none}50%,90%{transform:translateY(-4px) rotate(-1.5deg)}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
 @media (max-width:820px){
- .hero{grid-template-columns:1fr}.hero .round{max-width:300px;order:-1}.hero p{font-size:16px}
- .grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"say" "vis" "ctl";gap:12px}
- .say{grid-template-columns:minmax(0,1fr) 78px}.host>svg{width:78px}.hint{padding:4px 9px;font-size:13px}.bub{padding:12px 14px}.bub::after{top:30px}.bub p{font-size:15px}
- .learn{grid-template-columns:1fr}.steps span{display:none}.steps button,.steps button:hover{padding:0 6px}
- .gold{font-size:17px;padding:8px 18px}
+ body{font-size:17px}
+ .cover{grid-template-columns:1fr;padding-top:70px}.cover .art{order:-1;max-width:520px;margin:0 auto}.cover p{font-size:18px}
+ .story{grid-template-columns:1fr;padding:0 14px}
+ .stick{grid-column:1;height:auto;top:52px;padding-top:4px;z-index:2;align-items:flex-start}
+ .frame{background:var(--paper);border-radius:0 0 20px 20px;box-shadow:0 12px 14px -10px #4a3b3233}
+ .steps{grid-column:1;grid-row:2;padding:4vh 0 50vh}
+ .step{min-height:70vh;align-items:flex-start}
+ .tray{left:50%;right:auto;transform:translateX(-50%);padding:3px 8px 2px}
+ .card p{font-size:17px}.card{padding:16px 18px 14px}
+ .tray svg{width:30px;height:30px}
 }
-@media (max-width:420px){.logo span{font-size:17px}.lg button{padding:0 10px}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body data-s="start">
-<div class="bg" id="bg"></div>
-<header class="pad">
- <div class="logo"><svg viewBox="-32 -32 64 64" id="logo"></svg><span data-t="name"></span></div>
- <div class="hr">
-  <div class="lg"><button data-l="zh">中文</button><button data-l="en">EN</button></div>
-  <button class="ic" id="snd" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1136" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2a1136"/><path id="son" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="sof" d="M17 9l5 6M22 9l-5 6"/></svg></button>
- </div>
-</header>
-<main class="pad"><div id="w"></div></main>
-<nav class="pad">
- <button class="ic" id="bk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1136" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="pen" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
+ <filter id="wash" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d"/><feGaussianBlur in="d" stdDeviation=".6" result="b"/>
+  <feMorphology in="b" operator="erode" radius="2.4" result="e"/><feComposite in="b" in2="e" operator="out" result="rim"/><feColorMatrix in="rim" values=".75 0 0 0 0 0 .7 0 0 0 0 0 .7 0 0 0 0 0 .55 0" result="rim2"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="2" result="g"/><feColorMatrix in="g" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.4 1.1" result="g2"/><feComposite in="b" in2="g2" operator="in" result="tex"/>
+  <feMerge><feMergeNode in="tex"/><feMergeNode in="rim2"/></feMerge></filter>
+ <radialGradient id="hot"><stop offset="0" stop-color="#e0483f" stop-opacity=".85"/><stop offset=".55" stop-color="#e86a52" stop-opacity=".4"/><stop offset="1" stop-color="#e86a52" stop-opacity="0"/></radialGradient>
+ <radialGradient id="rest"><stop offset="0" stop-color="#7fbf7a" stop-opacity=".8"/><stop offset="1" stop-color="#7fbf7a" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.2" fill="#fff" opacity=".55"/><circle cx="12" cy="12" r="1.6" fill="#fff" opacity=".4"/></pattern>
+ <pattern id="stars" width="26" height="22" patternUnits="userSpaceOnUse"><path d="M6 4l1.4 3 3.2.4-2.4 2.2.7 3.2L6 11.2 3.1 12.8l.7-3.2L1.4 7.4l3.2-.4z" fill="#fff6c9" opacity=".8"/><circle cx="19" cy="16" r="1.4" fill="#fff6c9" opacity=".7"/></pattern>
+ <pattern id="foamp" width="22" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="2.6" fill="#d9ab43" opacity=".5"/><circle cx="16" cy="13" r="2" fill="#d9ab43" opacity=".45"/></pattern>
+</defs></svg>
+
+<div class="bar"><div class="title sk" id="ttl"></div><div class="tools"><button class="sk" id="lz">中</button><button class="sk" id="le">EN</button><button class="sk" id="snd" aria-label="sound">♪</button></div></div>
+
+<section class="cover" id="top">
+ <div><h1 id="h1"></h1><p id="lead"></p><a class="cue" href="#story"><svg viewBox="0 0 26 26" fill="none" stroke="#4a3b32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4v16M6 14l7 7 7-7"/></svg><span id="cue"></span></a></div>
+ <div class="art"><svg viewBox="0 0 420 330" id="coverArt"></svg></div>
+</section>
+
+<section class="story" id="story">
+ <div class="stick"><div class="frame"><svg viewBox="0 0 420 300" id="art" role="img" aria-label="Story picture"></svg></div></div>
  <div class="steps" id="steps"></div>
- <button class="gold" id="nx"></button>
-</nav>
-<div id="fx"></div>
+</section>
+
+<section class="end" id="end"><div><div class="art"><svg viewBox="0 0 420 260" id="endArt"></svg></div><h2 id="endH"></h2><div class="allst" id="allst"></div><p id="endP"></p><p class="small" id="endS"></p><p><button class="btn sk" id="again"></button></p></div></section>
+
+<div class="tray sk" id="tray"></div><div class="toast" id="toast"></div>
 <script>
 {
-const $=i=>document.getElementById(i),H=document.documentElement;
-let lang=localStorage.getItem('lie-lang')||'zh';const L=(e,z)=>lang==='en'?e:z;
-const SCR=['start','force','time','protect','finish'];
-// teaching numbers: one body spot pushes with 30 N; the bed changes the contact area
-const F=30,BEDS=[{k:'hard',A:10,e:'Hard board',z:'硬板床'},{k:'mat',A:15,e:'Mattress',z:'一般床墊'},{k:'foam',A:30,e:'Pressure foam',z:'減壓泡棉'}];
-const kPa=A=>F/A*10; // 30 N / 10 cm2 = 30 kPa
-// rat muscle data (slide 20): about 32 kPa under 1 hour, about 9 kPa from 2 hours; straight line between (simplified)
-const LINE=t=>t<=1?32:t>=2?9:32-23*(t-1);
-const cross=P=>P>=32?0:P<=9?Infinity:1+(32-P)/23;
-let st={s:0,A:10,P2:30,t2:0,b3:0,i3:4,done:{force:false,time:false,protect:false},hint:false};
-const sv=n=>Math.round(n*10)/10;
+const $=i=>document.getElementById(i);
+let lang=localStorage.getItem('gb-lang')||'zh';const L=(e,z)=>lang==='en'?e:z;
+const INK='#4a3b32';
+const S={scene:'A',press:0,pressT:0,area:10,time:0,turn:false,foam:false,turnK:0,foamK:0,spots:{},tried:{}};
+const STAMPS=[['spots','Sites','部位'],['area','Area','面積'],['deep','Inside','深層'],['time','Time','時間'],['care','Care','照顧']];
+const got={};
 
-/* ================= art ================= */
-function pillow(mood='n'){
- const eyes={n:`<ellipse cx="-15" cy="-4" rx="5" ry="6.4" fill="#2a1136"/><ellipse cx="15" cy="-4" rx="5" ry="6.4" fill="#2a1136"/><circle cx="-13" cy="-7" r="2" fill="#fff"/><circle cx="17" cy="-7" r="2" fill="#fff"/><path d="M-6 8q6 6 12 0" stroke="#2a1136" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
- y:`<path d="M-21 -2q6-8 12 0M9 -2q6-8 12 0" stroke="#2a1136" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-8 6q8 12 16 0z" fill="#ff6f8c"/><path d="M-8 6h16" stroke="#2a1136" stroke-width="2.6" stroke-linecap="round"/>`,
- w:`<ellipse cx="-15" cy="-3" rx="5" ry="6" fill="#2a1136"/><ellipse cx="15" cy="-3" rx="5" ry="6" fill="#2a1136"/><circle cx="-13" cy="-6" r="1.8" fill="#fff"/><circle cx="17" cy="-6" r="1.8" fill="#fff"/><path d="M-22 -15l9 3M22 -15l-9 3" stroke="#2a1136" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="10" rx="4.5" ry="3.6" fill="#2a1136"/><path d="M30 -22q4 6 0 9q-4-3 0-9z" fill="#7cc8ff"/>`}[mood];
- return `<ellipse cx="0" cy="58" rx="42" ry="6" fill="#2a113622"/><g class="bd">
- <path d="M-50 -18C-54 -36 -40 -44 -26 -38C-10 -44 10 -44 26 -38C40 -44 54 -36 50 -18C55 0 55 16 50 30C54 46 40 52 26 46C10 52 -10 52 -26 46C-40 52 -54 46 -50 30C-55 16 -55 0 -50 -18Z" fill="#f7f3ff"/>
- <path d="M-53 10C-34 26 34 26 53 10C54 18 53 24 50 30C54 46 40 52 26 46C10 52 -10 52 -26 46C-40 52 -54 46 -50 30C-53 24 -54 18 -53 10Z" fill="#e3dbf6"/>
- <path d="M-40 -28C-30 -34 -18 -33 -12 -31" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
- <path d="M-42 -24C-14 -32 14 -32 42 -24M-42 38C-14 44 14 44 42 38" stroke="#d6cbef" stroke-width="2.4" stroke-dasharray="4 5" fill="none" stroke-linecap="round"/>
- <path d="M-20 -40L-17 -56Q0 -64 17 -56L20 -40Q0 -46 -20 -40Z" fill="#fff"/><path d="M-20 -40Q0 -46 20 -40L19 -45Q0 -50 -19 -45Z" fill="#e7e1f4"/><path d="M-3 -55h6v4h4v6h-4v4h-6v-4h-4v-6h4z" fill="#ff6f8c"/>
- <ellipse cx="-27" cy="9" rx="8" ry="4.6" fill="#ffb8c9"/><ellipse cx="27" cy="9" rx="8" ry="4.6" fill="#ffb8c9"/>${eyes}</g>`;
-}
-// a muscle cell with a face; mood h happy, t tense, o ouch, x dead
-function cell(mood='h',fill='#ff7d8f',shade='#ec5c76'){
- const f={h:`<circle cx="-6.5" cy="-1.5" r="2.7" fill="#2a1136"/><circle cx="6.5" cy="-1.5" r="2.7" fill="#2a1136"/><path d="M-4 4.5q4 4 8 0" stroke="#2a1136" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,
- t:`<circle cx="-6.5" cy="-1.5" r="2.6" fill="#2a1136"/><circle cx="6.5" cy="-1.5" r="2.6" fill="#2a1136"/><path d="M-4 6h8" stroke="#2a1136" stroke-width="2.3" stroke-linecap="round"/><path d="M13 -11q3 4 0 6q-3-2 0-6z" fill="#7cc8ff"/>`,
- o:`<path d="M-9.5 -5l5 3-5 3M9.5 -5l-5 3 5 3" stroke="#2a1136" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 7q2.5-3 5 0q2.5 3 5 0" stroke="#2a1136" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
- x:`<path d="M-9 -4l5 5M-4 -4l-5 5M4 -4l5 5M9 -4l-5 5" stroke="#2a1136" stroke-width="2.2" stroke-linecap="round"/><path d="M-4 7.5q4-3 8 0" stroke="#2a1136" stroke-width="2.2" fill="none" stroke-linecap="round"/>`}[mood];
- return `<path d="M-19 -3C-20 -15 -9 -20 0 -19C11 -20 20 -13 19 -1C20 11 12 19 0 18C-12 19 -20 9 -19 -3Z" fill="${fill}"/><path d="M-19.6 2C-12 11 12 11 19.6 2C19 12 11 19 0 18C-12 19 -19 12 -19.6 2Z" fill="${shade}"/><ellipse cx="-7" cy="-11" rx="6" ry="3.3" fill="#fff" opacity=".55" transform="rotate(-25 -7 -11)"/>${mood!=='x'?`<ellipse cx="-12" cy="4" rx="3.4" ry="2" fill="#ffc0cc" opacity=".9"/><ellipse cx="12" cy="4" rx="3.4" ry="2" fill="#ffc0cc" opacity=".9"/>`:''}${f}`;
-}
-const ICON={
- board:`<svg viewBox="0 0 46 30"><rect x="3" y="15" width="40" height="9" rx="3" fill="#b9c6e4"/><rect x="3" y="15" width="40" height="3.5" rx="1.75" fill="#d6def1"/><path d="M13 18v4M23 18v4M33 18v4" stroke="#9aa9cf" stroke-width="1.6" stroke-linecap="round"/><circle cx="23" cy="9" r="6" fill="#ff7d8f"/></svg>`,
- mat:`<svg viewBox="0 0 46 30"><path d="M3 15Q23 19 43 15V25Q23 27 3 25Z" fill="#9fd6f0"/><path d="M3 15Q23 19 43 15V18Q23 22 3 18Z" fill="#c9ebfa"/><circle cx="23" cy="10" r="6" fill="#ff7d8f"/></svg>`,
- foam:`<svg viewBox="0 0 46 30"><path d="M3 15H14Q16 22 23 22Q30 22 32 15H43V26H3Z" fill="#ffd45e"/><circle cx="9" cy="21" r="1.6" fill="#f2b736"/><circle cx="37" cy="21" r="1.6" fill="#f2b736"/><circle cx="23" cy="25" r="1.4" fill="#f2b736"/><circle cx="23" cy="14" r="6" fill="#ff7d8f"/></svg>`,
- flag:`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#ffb01f"/><path d="M11 22V8M11 9h9l-2 3.5 2 3.5h-9" stroke="#2a1136" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
- check:`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#25a873"/><path d="M9 15.5l4 4 8-8.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
- bulb:`<svg viewBox="0 0 16 16"><path d="M8 1.5a4.6 4.6 0 0 0-2.8 8.3V12h5.6V9.8A4.6 4.6 0 0 0 8 1.5z" fill="#2a1136"/><rect x="5.4" y="12.8" width="5.2" height="1.8" rx=".9" fill="#2a1136"/></svg>`,
- ok:`<svg viewBox="-21 -21 42 42">${cell('h','#5fcf9c','#3fb383')}</svg>`,
- bad:`<svg viewBox="-21 -21 42 42">${cell('o')}</svg>`};
-function badge(k,on){const c={force:['#ffb01f','#e08f00'],time:['#8f7cf2','#6a55d6'],protect:['#3fc28a','#26a06c']}[k],g=on?c:['#e8e0ee','#d5cadd'];
- const sym={force:`<path d="M-10 -10h20M0 -10v22M-6 6l6 6 6-6" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,time:`<circle r="13" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M0 -6v6l5 4" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,protect:`<path d="M0 -15l12 5v6c0 9-6 14-12 17-6-3-12-8-12-17v-6z" fill="#fff"/><path d="M-5 0l4 4 7-8" stroke="${on?c[1]:'#d5cadd'}" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}[k];
- return `<svg viewBox="-50 -54 100 110"><path d="M-22 24l-10 26 14-6 9 11 9-31zM22 24l10 26-14-6-9 11-9-31z" fill="${on?'#f2546b':'#e2d8e8'}"/><circle r="40" fill="${g[1]}" cy="3"/><circle r="40" fill="${g[0]}"/><circle r="31" fill="none" stroke="#ffffff66" stroke-width="3" stroke-dasharray="3 6"/><path d="M-26 -22a36 36 0 0 1 22-14" stroke="#ffffff88" stroke-width="5" fill="none" stroke-linecap="round"/>${sym}</svg>`}
+const P=(d,fill,extra='')=>`<path d="${d}" fill="${fill}" filter="url(#wash)" ${extra}/>`;
+const O=(d,w=2.4,extra='',col=INK)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)" ${extra}/>`;
+function page(c1,c2){return `<path d="M14 22C80 10 300 16 404 14C412 90 408 210 406 284C300 292 120 288 16 286C8 200 10 100 14 22Z" fill="${c1}" filter="url(#wash)" opacity=".55"/><path d="M40 40C150 30 280 36 380 34C384 120 382 200 380 262C260 270 140 266 42 262C36 180 38 110 40 40Z" fill="${c2}" filter="url(#wash)" opacity=".35"/>`}
+function sleeper(o={}){
+ const hair=o.hair||'#d8d2ca',blk=o.blanket||'#e58d8d',pat=o.pat||'dots',tilt=o.tilt||0,glasses=o.glasses!==false,y=-(o.y||0);
+ const bl=tilt?`M118 ${178-y}C126 ${128-y} 190 ${118-y} 236 ${128-y}C276 ${136-y} 316 ${142-y} 334 ${148-y}C348 ${152-y} 354 ${164-y} 352 ${178-y}Z`:`M118 ${178-y}C128 ${142-y} 196 ${138-y} 240 ${146-y}C280 ${152-y} 318 ${150-y} 336 ${154-y}C350 ${158-y} 354 ${168-y} 352 ${178-y}Z`;
+ return `${P(`M60 ${178-y}C58 ${160-y} 82 ${154-y} 104 ${156-y}C128 ${154-y} 140 ${164-y} 138 ${178-y}Z`,'#fbf6ee')}${O(`M60 ${178-y}C58 ${160-y} 82 ${154-y} 104 ${156-y}C128 ${154-y} 140 ${164-y} 138 ${178-y}`)}
+ ${tilt?P(`M150 ${180-y}L236 ${180-y}L214 ${150-y}C196 ${142-y} 168 ${150-y} 150 ${180-y}Z`,'#b5a3d8')+O(`M150 ${180-y}L236 ${180-y}L214 ${150-y}C196 ${142-y} 168 ${150-y} 150 ${180-y}`):''}
+ <g transform="rotate(${tilt?-8:0} 102 ${150-y})">${P(`M80 ${150-y}a22 22 0 1 0 44 0a22 22 0 1 0 -44 0`,'#f6d2b5')}${O(`M80 ${150-y}a22 22 0 1 0 44 0a22 22 0 1 0 -44 0`)}
+ ${P(`M80 ${146-y}C78 ${124-y} 118 ${118-y} 126 ${142-y}C116 ${134-y} 98 ${132-y} 86 ${140-y}Z`,hair)}${O(`M80 ${146-y}C78 ${124-y} 118 ${118-y} 126 ${142-y}C116 ${134-y} 98 ${132-y} 86 ${140-y}`,2.2)}
+ ${o.bun!==false?P(`M64 ${136-y}a10 10 0 1 0 20 0a10 10 0 1 0 -20 0`,hair)+O(`M64 ${136-y}a10 10 0 1 0 20 0a10 10 0 1 0 -20 0`,2.2):''}
+ ${O(`M104 ${150-y}q4 3.5 8 0`,2.4)}<ellipse cx="114" cy="${159-y}" rx="5" ry="3" fill="#e58d8d" opacity=".55"/>
+ ${glasses?O(`M101 ${150-y}a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M101 ${149-y}L92 ${146-y}`,1.8):''}${O(`M110 ${165-y}q3 2 6 0`,2)}</g>
+ ${P(bl,blk)}<path d="${bl}" fill="url(#${pat})"/>${O(bl)}${O(`M150 ${156-y}C176 ${150-y} 206 ${150-y} 232 ${156-y}`,1.6,'opacity=".6"')}
+ ${P(`M340 ${178-y}C338 ${164-y} 350 ${160-y} 358 ${164-y}C366 ${168-y} 366 ${178-y} 360 ${180-y}Z`,'#fbf6ee')}${O(`M340 ${178-y}C338 ${164-y} 350 ${160-y} 358 ${164-y}C366 ${168-y} 366 ${178-y} 360 ${180-y}`,2.2)}`}
+function bed(foam=0){const sink=foam*8;
+ const top=`M56 180C120 ${180+sink*.2} 170 ${180+sink} 210 ${180+sink}C260 ${180+sink} 300 ${180+sink*.6} 372 180`;
+ return `${P('M40 96C40 84 66 84 66 96L66 234L40 234Z','#c98f5f')}${O('M40 96C40 84 66 84 66 96L66 234L40 234Z')}
+ ${P(top+'L372 208L56 208Z',foam>.5?'#f1d27c':'#dfe9f2')}${foam>.5?`<path d="${top}L372 208L56 208Z" fill="url(#foamp)"/>`:''}${O(top+'L372 208L56 208Z')}
+ ${P('M50 208L380 208L380 224L50 224Z','#d29a68')}${O('M50 208L380 208L380 224L50 224Z')}${O('M64 224v18M366 224v18',4)}`}
+function moonWin(x,y){return `${P(`M${x} ${y}h78v66h-78z`,'#5d6aa8')}${O(`M${x} ${y}h78v66h-78zM${x+39} ${y}v66M${x} ${y+33}h78`,2.2)}${P(`M${x+50} ${y+12}a10 10 0 1 0 8 16a8 8 0 1 1 -8 -16z`,'#f6e6a6')}<circle cx="${x+14}" cy="${y+14}" r="1.6" fill="#fff6c9"/><circle cx="${x+28}" cy="${y+50}" r="1.3" fill="#fff6c9"/>`}
+function hot(x,y,r=20,cls='pulse'){return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#hot)" class="${cls}"/>`}
+function stampSVG(k,on){const col={spots:'#c2563f',area:'#c98a1f',deep:'#b0476a',time:'#5d6aa8',care:'#4f8a4c'}[k];const c=on?col:'#cfc4b8';
+ const ic={spots:`<circle cx="0" cy="2" r="6" fill="${c}"/><path d="M-12 12h24" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,area:`<path d="M-12 8h24M-12 8v-4M12 8v-4M-6 -2h12l-6 -10z" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,deep:`<path d="M-12 -8q12 14 24 0M-12 2q12 8 24 0M-12 10h24" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`,time:`<circle r="11" stroke="${c}" stroke-width="3" fill="none"/><path d="M0 -6v6l5 3" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`,care:`<path d="M0 10C-14 0 -12 -10 -6 -10C-2 -10 0 -6 0 -6C0 -6 2 -10 6 -10C12 -10 14 0 0 10Z" fill="${c}"/>`}[k];
+ return `<g transform="translate(25 25) rotate(${on?-8:0})" filter="url(#pen)"><circle r="21" fill="none" stroke="${c}" stroke-width="3"/><circle r="16.5" fill="none" stroke="${c}" stroke-width="1.4" stroke-dasharray="2 3"/>${ic}</g>`}
 
-/* tissue cross-section: bone on top, then muscle, fat, skin, and the bed */
-function tissueSVG(){
- let s=`<svg viewBox="0 0 400 290" id="tis" role="img" aria-label="Cross-section of tissue between bone and bed">
- <defs><radialGradient id="glo"><stop offset="0" stop-color="#ff2d55" stop-opacity=".75"/><stop offset=".6" stop-color="#ff2d55" stop-opacity=".25"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0"/></radialGradient>
- <clipPath id="tc"><rect width="400" height="262" rx="22"/></clipPath></defs>
- <g clip-path="url(#tc)"><rect width="400" height="262" fill="#fff5ee"/>
- <path id="bed" fill="#c4cfea"/><path id="bedHi" fill="#dfe6f6"/>
- <path id="skin" fill="#ffcfae"/><path id="fat" fill="#ffe39a"/><g id="fats"></g>
- <path id="mus" fill="#ff9aa6"/><path id="fib" stroke="#ffb7bf" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="14 10"/>
- <ellipse id="glow" cx="200" fill="url(#glo)"/><g id="cells"></g>
- <path id="bone" fill="#f8efdc"/><path id="boneSh" fill="#ead9b6"/><circle cx="120" cy="24" r="5" fill="#ead9b6"/><circle cx="268" cy="34" r="4" fill="#ead9b6"/><circle cx="196" cy="20" r="3.4" fill="#ead9b6"/>
- </g>
- <g id="force"><path d="M200 -30v42" stroke="#2a1136" stroke-width="7" stroke-linecap="round"/><path d="M186 2l14 16 14-16z" fill="#2a1136"/><rect x="214" y="-28" width="58" height="26" rx="13" fill="#2a1136"/><text x="243" y="-10" text-anchor="middle" font-size="15" fill="#fff" font-family="Huninn,sans-serif">30 N</text></g>
- <g id="tags" font-size="12.5" font-family="Huninn,sans-serif" fill="#2a1136"></g>
- <g id="span"><path id="spanL" stroke="#6b2a86" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect id="spanBg" height="22" rx="11" fill="#6b2a86"/><text id="spanT" y="285" text-anchor="middle" font-size="13" fill="#fff" font-family="Huninn,sans-serif"></text></g>
- </svg>`;return s}
-const CX=[34,84,140,200,260,316];
-let TV={A:10};
-function drawTissue(A){
- const P=kPa(A),push=6+(P-10)*1.25,sink=(A-10)/20*30,sb=46+(A-10)*3.4,g=(x,s)=>Math.exp(-(((x-200)/s)**2));
- const bb=x=>54+40*g(x,66)+push*g(x,92),bt=x=>214+sink*g(x,sb),Y=(x,f)=>bb(x)+(bt(x)-bb(x))*f;
- const xs=[];for(let x=-10;x<=410;x+=10)xs.push(x);
- const line=f=>xs.map((x,i)=>(i?'L':'M')+x+' '+Y(x,f).toFixed(1)).join(''),back=f=>xs.slice().reverse().map(x=>'L'+x+' '+Y(x,f).toFixed(1)).join('');
- const band=(a,b)=>line(a)+back(b)+'Z';
- $('mus').setAttribute('d',band(0,.52));$('fat').setAttribute('d',band(.52,.84));$('skin').setAttribute('d',band(.84,1.001));
- $('fib').setAttribute('d',line(.17)+line(.36));
- $('bone').setAttribute('d','M-10 -10H410'+xs.slice().reverse().map(x=>'L'+x+' '+bb(x).toFixed(1)).join('')+'Z');
- $('boneSh').setAttribute('d',xs.map((x,i)=>(i?'L':'M')+x+' '+(bb(x)-9).toFixed(1)).join('')+xs.slice().reverse().map(x=>'L'+x+' '+bb(x).toFixed(1)).join('')+'Z');
- $('bed').setAttribute('d',xs.map((x,i)=>(i?'L':'M')+x+' '+bt(x).toFixed(1)).join('')+'L410 270L-10 270Z');
- $('bedHi').setAttribute('d',xs.map((x,i)=>(i?'L':'M')+x+' '+bt(x).toFixed(1)).join('')+xs.slice().reverse().map(x=>'L'+x+' '+(bt(x)+8).toFixed(1)).join('')+'Z');
- const k=(A-10)/20,mix=(a,b)=>'#'+a.match(/\w\w/g).map((h,i)=>Math.round(parseInt(h,16)+(parseInt(b.match(/\w\w/g)[i],16)-parseInt(h,16))*k).toString(16).padStart(2,'0')).join('');
- $('bed').setAttribute('fill',mix('c4cfea','ffd45e'));$('bedHi').setAttribute('fill',mix('dfe6f6','ffe795'));
- // the most squeezed place: deep tissue just below the bone
- const th0=(214-54)*.52,thc=(bt(200)-bb(200))*.52,gl=$('glow');gl.setAttribute('cy',(bb(200)+thc*.42).toFixed(1));gl.setAttribute('rx',(44+(A-10)*2.6).toFixed(1));gl.setAttribute('ry',(26-k*6).toFixed(1));gl.setAttribute('opacity',Math.max(0,Math.min(1,(P-8)/20)).toFixed(2));
- let cs='';CX.forEach(x=>{const th=(bt(x)-bb(x))*.52,r=th/th0,sy=Math.max(.42,Math.min(1,r*1.05)),sx=Math.min(1.45,1/Math.sqrt(sy)),m=r>.8?'h':r>.6?'t':'o',y=Y(x,.26);
-  cs+=`<g transform="translate(${x} ${y.toFixed(1)}) scale(${(sx*.95).toFixed(3)} ${(sy*.95).toFixed(3)})">${cell(m)}</g>`});$('cells').innerHTML=cs;
- let fs='';[[70,.3],[120,.62],[172,.35],[226,.66],[280,.32],[330,.6],[22,.7],[380,.4]].forEach(([x,o])=>{const th=(bt(x)-bb(x))*.32,r=th/((214-54)*.32),y=Y(x,.52+.32*(.25+o*.5));fs+=`<ellipse cx="${x}" cy="${y.toFixed(1)}" rx="${(13/Math.sqrt(Math.max(.5,r))).toFixed(1)}" ry="${(11*Math.max(.5,r)).toFixed(1)}" fill="#ffd166"/><ellipse cx="${x-4}" cy="${(y-3*Math.max(.5,r)).toFixed(1)}" rx="4" ry="2" fill="#fff6c9"/>`});$('fats').innerHTML=fs;
- // label tags at the right edge
- const tg=[[L('Bone','骨頭'),bb(388)-18],[L('Muscle','肌肉'),Y(388,.26)],[L('Fat','脂肪'),Y(388,.68)],[L('Skin','皮膚'),Y(388,.92)],[L('Bed','床面'),bt(388)+22]];
- $('tags').innerHTML=tg.map(([t,y])=>{const w=t.length*(lang==='en'?7.4:13.5)+16;return`<rect x="${392-w}" y="${(y-11).toFixed(1)}" width="${w}" height="22" rx="11" fill="#ffffffd9"/><text x="${392-w/2}" y="${(y+4.5).toFixed(1)}" text-anchor="middle">${t}</text>`}).join('');
- // contact width under the bed
- const w=A*7.2,x0=200-w/2,x1=200+w/2;$('spanL').setAttribute('d',`M${x0} 268v6M${x0} 271H${x1}M${x1} 268v6`);
- const lt=L('Contact area','接觸面積')+' '+Math.round(A)+' cm²',lw=lt.length*(lang==='en'?6.6:9)+22;$('spanBg').setAttribute('x',200-lw/2);$('spanBg').setAttribute('y',264);$('spanBg').setAttribute('width',lw);$('spanT').setAttribute('x',200);$('spanT').setAttribute('y',279.5);$('spanT').textContent=lt;
-}
+function sceneA(){return `${page('#c9d3ec','#e8d9f0')}${moonWin(300,46)}${bed()}<g class="toss">${sleeper({hair:'#5b4636',blanket:'#8fb6dc',pat:'stars',glasses:false,bun:false})}</g>
+ <text x="150" y="112" font-size="26" fill="${INK}" class="zz">z</text><text x="168" y="92" font-size="19" fill="${INK}" class="zz" style="animation-delay:1s">z</text>
+ ${O('M200 92C230 70 270 72 288 92',2.4,'stroke-dasharray="6 7"')}${O('M282 82l7 11-13 1',2.4)}`}
+function label(x,y,t,s){const w=Math.max(t.length*(lang==='en'?9:17),s.length*(lang==='en'?6.4:12.5))+24;return `${P(`M${x-w/2} ${y-20}h${w}v40h${-w}z`,'#fffaf0')}${O(`M${x-w/2} ${y-20}h${w}v40h${-w}z`,2)}<text x="${x}" y="${y-2}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${t}</text><text x="${x}" y="${y+14}" text-anchor="middle" font-size="12" fill="#7d6a5d">${s}</text>`}
+function q(x,y,k){return `<g data-spot="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="28" fill="transparent"/>${S.spots[k]?'':`<circle cx="${x}" cy="${y}" r="10" fill="#fffaf0" stroke="${INK}" stroke-width="2.2" filter="url(#pen)"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${INK}">?</text>`}</g>`}
+function sceneB(){const sp=S.spots;return `${page('#f2d3c3','#f6e7c9')}${moonWin(300,40)}${bed()}${sleeper()}${hot(206,182,22)}${hot(356,182,18)}${q(206,182,'sac')}${q(356,182,'heel')}
+ ${sp.sac?label(196,262,L('Sacrum','薦骨'),L('bottom of the back','背部最下面'))+O('M206 196L200 242',1.8,'stroke-dasharray="3 5"'):''}${sp.heel?label(338,262,L('Heel','腳跟'),L('back of the foot','腳後跟'))+O('M354 196L342 242',1.8,'stroke-dasharray="3 5"'):''}`}
+function sceneC(){return `${page('#f6e2b6','#f3d4c4')}<g id="cdyn"></g>`}
+function drawC(){const A=S.area,Pk=1000/A,w=10+A*4.4,dep=4+Pk*.34,x0=210-w/2,x1=210+w/2;
+ const top=`M70 176L${x0-24} 176C${x0-8} 176 ${x0} ${176+dep} ${x0} ${176+dep}L${x1} ${176+dep}C${x1} ${176+dep} ${x1+8} 176 ${x1+24} 176L350 176`;
+ $('cdyn').innerHTML=`${P(top+'L350 250L70 250Z','#f1d27c')}<path d="${top}L350 250L70 250Z" fill="url(#foamp)"/>${O(top+'L350 250L70 250Z')}
+ <ellipse cx="210" cy="${190+dep}" rx="${w/2+8}" ry="${8+dep*.4}" fill="url(#hot)" opacity="${Math.max(0,Math.min(1,(Pk-15)/70)).toFixed(2)}"/>
+ ${P(`M${x0} ${176+dep}L${x1} ${176+dep}L${x1-2} ${150+dep}L${x0+2} ${150+dep}Z`,'#b5a3d8')}${O(`M${x0} ${176+dep}L${x1} ${176+dep}L${x1-2} ${150+dep}L${x0+2} ${150+dep}Z`)}
+ ${P(`M170 ${150+dep}L250 ${150+dep}L246 ${96+dep}L174 ${96+dep}Z`,'#c98f5f')}${O(`M170 ${150+dep}L250 ${150+dep}L246 ${96+dep}L174 ${96+dep}Z`)}
+ <text x="210" y="${130+dep}" text-anchor="middle" font-size="22" font-weight="700" fill="#fffaf0">100 N</text>
+ ${O(`M210 ${44+dep}v40M200 ${74+dep}l10 12 10-12`,3)}
+ ${O(`M${x0} 268v-8M${x0} 264H${x1}M${x1} 268v-8`,2.2)}<text x="210" y="290" text-anchor="middle" font-size="16" fill="${INK}">${L('area','面積')} ${Math.round(A)} cm²</text>
+ <g transform="translate(336 70)">${P('M-46 -26h92v52h-92z','#fffaf0')}${O('M-46 -26h92v52h-92z',2)}<text y="-5" text-anchor="middle" font-size="13" fill="#7d6a5d">${L('pressure','壓力')}</text><text y="17" text-anchor="middle" font-size="20" font-weight="700" fill="#c2563f">${Math.round(Pk)} kPa</text></g>`}
+function sceneD(){return `${page('#f3cfc9','#f6e2c4')}<g id="ddyn"></g>`}
+function drawD(){const p=S.press,g=(x,s)=>Math.exp(-(((x-210)/s)**2));
+ const bb=x=>62+36*g(x,60)+p*26*g(x,85),bt=232,Y=(x,f)=>bb(x)+(bt-bb(x))*f,xs=[];for(let x=30;x<=390;x+=12)xs.push(x);
+ const ln=f=>xs.map((x,i)=>(i?'L':'M')+x+' '+Y(x,f).toFixed(1)).join(''),bk=f=>xs.slice().reverse().map(x=>'L'+x+' '+Y(x,f).toFixed(1)).join('');
+ const band=(a,b)=>ln(a)+bk(b)+'Z';
+ let fat='';[[70,.66],[118,.74],[166,.66],[214,.76],[262,.65],[310,.74],[356,.66]].forEach(([x,f])=>{const th=(bt-bb(x))/(232-62);fat+=`<ellipse cx="${x}" cy="${Y(x,f).toFixed(1)}" rx="${(15/Math.sqrt(th)).toFixed(1)}" ry="${(10*th).toFixed(1)}" fill="#f1d27c" filter="url(#wash)"/>`});
+ let cells='';[56,100,144,210,276,320].forEach(x=>{const th=(bt-bb(x))/(232-62),sq=Math.max(.5,th),y=Y(x,.24),c=x===210&&p>.5;
+  cells+=`<g transform="translate(${x} ${y.toFixed(1)}) scale(${(1/Math.sqrt(sq)).toFixed(2)} ${sq.toFixed(2)})"><ellipse rx="16" ry="13" fill="${c?'#d4544a':'#e58d8d'}" filter="url(#wash)"/>${O('M-16 0a16 13 0 1 0 32 0a16 13 0 1 0 -32 0',1.8)}${c?O('M-7 -3l4 3-4 3M7 -3l-4 3 4 3',1.8):O('M-6 -1q2 2 4 0M2 -1q2 2 4 0',1.6)}</g>`});
+ $('ddyn').innerHTML=`${P('M30 232H390V252H30Z','#8fb6dc')}${O('M30 232H390')}
+ ${P(band(.88,1.001),'#f2b48a')}${P(band(.52,.88),'#f6e3a6')}${fat}${P(band(0,.52),'#eaa6a3')}${O(ln(.52),1.6,'opacity=".5"')}${O(ln(.88),1.6,'opacity=".5"')}
+ <ellipse cx="210" cy="${Y(210,.16).toFixed(1)}" rx="70" ry="30" fill="url(#hot)" opacity="${(p*.95).toFixed(2)}"/>${cells}
+ ${P('M30 20H390'+xs.slice().reverse().map(x=>'L'+x+' '+bb(x).toFixed(1)).join('')+'Z','#f4ead6')}${O(xs.map((x,i)=>(i?'L':'M')+x+' '+bb(x).toFixed(1)).join(''))}
+ <circle cx="150" cy="44" r="4" fill="#e3d3b3"/><circle cx="262" cy="52" r="3" fill="#e3d3b3"/><circle cx="206" cy="36" r="3.4" fill="#e3d3b3"/>
+ ${[[L('bone','骨頭'),34],[L('muscle','肌肉'),Y(380,.24)],[L('fat','脂肪'),Y(380,.7)],[L('skin','皮膚'),Y(380,.94)],[L('bed','床'),262]].map(([t,y])=>`<text x="394" y="${(y+5).toFixed(1)}" text-anchor="end" font-size="15" fill="${INK}" font-weight="700">${t}</text>`).join('')}
+ ${p>.5?`<g opacity="${((p-.5)*2).toFixed(2)}">${O('M150 276C170 262 196 256 210 '+Y(210,.2).toFixed(0),2,'stroke-dasharray="4 5"')}<text x="60" y="292" font-size="15" fill="#c2563f" font-weight="700">${L('most squeezed: deep, next to the bone','最擠的地方：深層，骨頭旁邊')}</text></g>`:`<text x="60" y="292" font-size="15" fill="${INK}">${L('the skin looks fine from outside','從外面看，皮膚好好的')}</text>`}`}
+const CX=t=>78+t/6*300,CY=k=>232-k/36*190;
+function sceneE(){const curve=[[0,32],[1,32],[2,9],[6,9]].map(([t,k])=>CX(t)+' '+CY(k)).join('L');
+ return `${page('#d7d0ee','#cfe3d5')}${P(`M${curve}L${CX(6)} ${CY(36)}L${CX(0)} ${CY(36)}Z`,'#f3c3bd')}${P(`M${curve}L${CX(6)} ${CY(0)}L${CX(0)} ${CY(0)}Z`,'#cde5c6')}
+ ${O(`M${CX(0)} ${CY(37)}V${CY(0)}H${CX(6)+8}`,2.4)}${O(`M${curve}`,4,'','#3f5aa6')}
+ ${[9,20,32].map(k=>`<text x="${CX(0)-8}" y="${CY(k)+5}" text-anchor="end" font-size="15" fill="${INK}">${k}</text>`).join('')}${[0,1,2,3,4,5,6].map(h=>`<text x="${CX(h)}" y="${CY(0)+20}" text-anchor="middle" font-size="15" fill="${INK}">${h}</text>`).join('')}
+ <text x="${CX(0)-8}" y="${CY(37)-6}" text-anchor="end" font-size="14" fill="#7d6a5d">kPa</text><text x="${CX(6)}" y="${CY(0)+40}" text-anchor="end" font-size="14" fill="#7d6a5d">${L('hours','小時')}</text>
+ <text x="${CX(4)}" y="${CY(25)}" text-anchor="middle" font-size="17" fill="#a8433a" font-weight="700">${L('muscle cells died','肌肉細胞死亡')}</text><text x="${CX(4)}" y="${CY(3.5)}" text-anchor="middle" font-size="17" fill="#3e7a3b" font-weight="700">${L('cells survived','細胞存活')}</text>
+ <text x="${CX(0.1)}" y="${CY(34.5)}" font-size="13" fill="#3f5aa6">${L('rat muscle line','大鼠肌肉的線')}</text><g id="edyn"></g>`}
+function drawE(){const t=S.time,k=20,x=CX(t),y=CY(k),ab=k>((t<=1)?32:t>=2?9:32-23*(t-1));
+ $('edyn').innerHTML=`${O(`M${CX(0)} ${y}H${x}`,1.6,'stroke-dasharray="3 5"')}${O(`M${x} ${y}V${CY(0)}`,1.6,'stroke-dasharray="3 5"')}
+ <g transform="translate(${x.toFixed(1)} ${y})"><circle r="17" fill="${ab?'#d4544a':'#8cc487'}" filter="url(#wash)"/>${O('M-17 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0',2)}${ab?O('M-8 -4l4 3-4 3M8 -4l-4 3 4 3M-4 8q4-3 8 0',1.8):O('M-7 -2q2.5 2.5 5 0M2 -2q2.5 2.5 5 0M-4 6q4 3 8 0',1.8)}</g>
+ <text x="${CX(0)+6}" y="${y-8}" font-size="14" fill="${INK}" font-weight="700">20 kPa</text>`}
+function sceneF(){return `${page('#cfe3d5','#f6e7c9')}<g id="fdyn"></g>`}
+function drawF(){const fk=S.foamK,clockH=S.turn?2:4,gauge=S.foam?.3:.85,a=clockH/12*Math.PI*2;
+ $('fdyn').innerHTML=`${moonWin(300,30)}${bed(fk)}${sleeper({tilt:S.turnK>.5,y:fk*6})}
+ ${S.turn?`<circle cx="206" cy="${182+fk*6}" r="20" fill="url(#rest)"/>`:hot(206,182+fk*6,24)}
+ <g transform="translate(138 48)">${P('M-24 0a24 24 0 1 0 48 0a24 24 0 1 0 -48 0','#fffaf0')}<path d="M0 0L0 -20A20 20 0 0 1 ${(20*Math.sin(a)).toFixed(1)} ${(-20*Math.cos(a)).toFixed(1)}Z" fill="#8fb6dc" filter="url(#wash)"/>${O('M-24 0a24 24 0 1 0 48 0a24 24 0 1 0 -48 0M0 0v-14M0 0l9 5',2.2)}
+  <text y="44" text-anchor="middle" font-size="13" fill="${INK}">${L('time on one spot','同一處被壓')}</text><text y="62" text-anchor="middle" font-size="18" font-weight="700" fill="#3f5aa6">${clockH} ${L('h','小時')}</text></g>
+ <g transform="translate(196 50)">${P('M-8 -26h16v52h-16z','#fffaf0')}${P(`M-8 ${(26-52*gauge).toFixed(1)}h16v${(52*gauge).toFixed(1)}h-16z`,'#d4544a')}${O('M-8 -26h16v52h-16z',2.2)}
+  <text x="16" y="-6" font-size="13" fill="${INK}">${L('pressure','壓力')}</text><text x="16" y="16" font-size="18" font-weight="700" fill="#c2563f">${S.foam?L('lower','變低'):L('high','很高')}</text></g>`}
+function sceneG(){return `${page('#c9d3ec','#e8d9f0')}${moonWin(300,40)}${bed(1)}${sleeper({tilt:true,y:6})}<circle cx="206" cy="188" r="20" fill="url(#rest)"/><text x="150" y="112" font-size="24" fill="${INK}" class="zz">z</text>`}
+const SCN={A:sceneA,B:sceneB,C:sceneC,D:sceneD,E:sceneE,F:sceneF};
 
-/* chart: rat muscle line, pressure (kPa) against time (hours) */
-const CHX=t=>52+t/6*326,CHY=p=>214-p/40*192;
-function chartSVG(id,ghost){
- const curve=[[0,32],[1,32],[2,9],[6,9]].map(([t,p])=>CHX(t).toFixed(1)+' '+CHY(p).toFixed(1));
- return `<svg viewBox="0 0 400 ${id==='c2'?318:262}" id="${id}" role="img" aria-label="Chart of pressure against time with the rat muscle line">
- <path d="M${curve.join('L')}L${CHX(6)} ${CHY(40)}L${CHX(0)} ${CHY(40)}Z" fill="#ffe1e6"/><path d="M${curve.join('L')}L${CHX(6)} ${CHY(0)}L${CHX(0)} ${CHY(0)}Z" fill="#dcf3e8"/>
- ${[9,20,32].map(p=>`<path d="M${CHX(0)} ${CHY(p)}H${CHX(6)}" stroke="#2a113614" stroke-width="1.5"/><text x="44" y="${CHY(p)+4.5}" text-anchor="end" font-size="13" fill="#655172" font-family="Huninn,sans-serif">${p}</text>`).join('')}
- ${[0,1,2,3,4,5,6].map(h=>`<text x="${CHX(h)}" y="234" text-anchor="middle" font-size="13" fill="#655172" font-family="Huninn,sans-serif">${h}</text>`).join('')}
- <text x="12" y="18" font-size="13" fill="#2a1136" font-family="Huninn,sans-serif">kPa</text><text x="${CHX(6)}" y="254" text-anchor="end" font-size="13" fill="#2a1136" font-family="Huninn,sans-serif">${L('hours','小時')}</text>
- <path d="M${curve.join('L')}" stroke="#4f6fe0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
- <text x="${CHX(4.4)}" y="${CHY(19)}" font-size="14" fill="#c23a55" font-family="Huninn,sans-serif" text-anchor="middle">${L('Muscle cells died','肌肉細胞死亡')}</text>
- <text x="${CHX(3.6)}" y="${CHY(3.4)}" font-size="14" fill="#1c8a5d" font-family="Huninn,sans-serif" text-anchor="middle">${L('Cells survived','細胞存活')}</text>
- <rect x="${CHX(0.08)}" y="${CHY(38.4)}" width="${lang==='en'?96:84}" height="22" rx="11" fill="#4f6fe0"/><text x="${CHX(0.08)+(lang==='en'?48:42)}" y="${CHY(38.4)+15.5}" text-anchor="middle" font-size="12.5" fill="#fff" font-family="Huninn,sans-serif">${L('Rat muscle line','大鼠肌肉線')}</text>
- ${ghost?`<g opacity=".55"><path id="arw" stroke="#2a1136" stroke-width="3" fill="none" stroke-dasharray="5 6" stroke-linecap="round"/></g><g transform="translate(${CHX(4)} ${CHY(30)}) scale(.72)" opacity=".45">${cell('o')}</g><text x="${CHX(4)}" y="${CHY(30)-20}" text-anchor="middle" font-size="12" fill="#655172" font-family="Huninn,sans-serif">${L('start','開始')}</text>`:''}
- <path id="${id}g" stroke="#2a1136" stroke-width="2" stroke-dasharray="3 5" fill="none"/>
- <g id="${id}d"></g>
- ${id==='c2'?`<g id="row" transform="translate(0 286)"></g>`:''}
- </svg>`}
-function drawDot(id,t,P){const x=CHX(t),y=CHY(P),above=P>LINE(t)+.01;
- $(id+'g').setAttribute('d',`M${CHX(0)} ${y.toFixed(1)}H${x.toFixed(1)}V${CHY(0)}`);
- $(id+'d').innerHTML=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="26" fill="${above?'#f2546b':'#25a873'}" opacity=".18"/>${above?cell('o'):cell('h','#5fcf9c','#3fb383')}</g>`;return above}
+const STEPS=[
+ {s:'A',h:['Every night, we turn over','每天晚上，我們都會翻身'],t:['While we sleep, we turn over many times. When one place is pressed too long, it feels uncomfortable, so we move without even waking up. The pressed place gets a rest.','睡著的時候，我們一個晚上會翻身好多次。某個地方被壓久了會不舒服，我們連醒都沒醒就動了一下，被壓的地方就能休息。']},
+ {s:'B',h:['But Grandma is sick','可是，阿嬤生病了'],t:['Grandma lies in a hospital bed. She cannot turn over by herself, and she cannot feel the discomfort well. The bed presses the same places, hour after hour.','阿嬤躺在病床上，沒辦法自己翻身，也不太能感覺到不舒服。床一直壓著同樣的地方，一壓就是好幾個小時。']},
+ {s:'B',h:['Where does it hurt first?','哪裡最容易受傷？'],t:['<span class="tapme">Tap the two “?” in the picture.</span> In hospital patients, the most common places are the sacrum, the heels and the hips. There, the bone is close to the skin. About 1 in 8 adult hospital patients has a pressure injury (12.8%).','<span class="tapme">點點看圖裡的兩個「？」。</span>住院病人最常受傷的地方是薦骨、腳跟和髖部，這些地方骨頭離皮膚很近。大約每 8 位住院的成人，就有 1 位有壓力性損傷（12.8%）。']},
+ {s:'C',h:['Pressure = force ÷ area','壓力 = 力 ÷ 面積'],t:['The same weight hurts more on a small area, like being stepped on by a high heel. Drag the slider: 100 N of force presses on a bigger and bigger area.','一樣的重量，壓在小面積上就特別痛，就像被細跟鞋踩到。拖拖看下面的滑桿，讓 100 牛頓的力壓在越來越大的面積上。'],x:'area'},
+ {s:'D',p:0,h:['You cannot see it from outside','從外面看不出來'],t:['Under the skin there is fat, then muscle, and then bone. When we lie down, this soft tissue is squeezed between the hard bone and the bed.','皮膚底下有脂肪，再下去是肌肉，最裡面是骨頭。躺著的時候，這些軟軟的組織就被夾在硬硬的骨頭和床中間。']},
+ {s:'D',k:'deep',p:1,h:['The damage may start deep inside','傷害可能從最裡面開始'],t:['The bone works like a finger pressing a sponge. The most squeezed place is the deep muscle next to the bone. So the skin may still look closed while the inside is already hurt.','骨頭就像手指壓海綿，最擠的是骨頭旁邊的深層肌肉。所以皮膚看起來可能還沒破，裡面卻已經受傷了。']},
+ {s:'E',h:['How long matters too','壓多久也很重要'],t:['This line comes from a study of rat muscle. Above the line, muscle cells died. Under 1 hour it took about 32 kPa, but from 2 hours, about 9 kPa was enough. Drag the time: when does 20 kPa cross the line?','這條線來自一份大鼠肌肉的研究。線的上面，肌肉細胞死亡。不到 1 小時，大約要 32 kPa；2 小時以上，大約 9 kPa 就夠了。拖動時間，看看 20 kPa 什麼時候越線？'],x:'time',n:['Rat muscle only. It is not a safety limit for people.','這是大鼠肌肉，不是人的安全標準。']},
+ {s:'F',h:['How can we help Grandma?','我們可以怎麼幫阿嬤？'],t:['Try both ways. Watch which needle each one moves.','兩個辦法都試試看，注意每個辦法各自讓哪一個指針改變。'],x:'care'},
+ {s:'F',h:['Back to the slides: Question 6','回到投影片：第 6 題'],t:['What does turning mainly change? What does foam mainly change? Think about it, then raise your hand in class!','翻身主要改變什麼？泡棉主要改變什麼？想好答案，回到教室舉手吧！'],n:['Even the best bed surface cannot fully replace turning.','再好的床面，也不能完全取代翻身。']}];
+function stepHTML(st,i){let x='';
+ if(st.x==='area')x=`<div class="rng"><input type="range" id="ar" min="10" max="50" step="1" value="${S.area}" aria-label="area"><div class="lab"><span>${L('small','小')}</span><span>${L('large','大')}</span></div></div><div class="eq">100 N ÷ <span id="ea">${S.area}</span> cm² = <span class="big" id="ep">${Math.round(1000/S.area)}</span> kPa</div><p class="small">${L('Example numbers from slides 9 to 11, not body measurements.','數字是第 9 到 11 頁的舉例，不是人體測量值。')}</p>`;
+ if(st.x==='time')x=`<div class="rng"><input type="range" id="tr" min="0" max="6" step="0.1" value="${S.time}" aria-label="time"><div class="lab"><span>0</span><span id="tv"></span><span>${L('6 h','6 小時')}</span></div></div>`;
+ if(st.x==='care')x=`<div class="btns"><button class="btn sk ${S.turn?'on':''}" id="bt">${L('Turn Grandma (about 30°)','幫阿嬤翻身（側躺約 30 度）')}</button><button class="btn sk ${S.foam?'on':''}" id="bf">${L('Add pressure foam','鋪上減壓泡棉')}</button></div><p class="small" id="fmsg"></p>`;
+ return `<div class="step" data-i="${i}"><div class="card sk"><span class="num">${i+1} / ${STEPS.length}</span><h2>${L(...st.h)}</h2><p>${L(...st.t)}</p>${x}${st.n?`<p class="small">${L(...st.n)}</p>`:''}</div></div>`}
 
-/* ================= sound ================= */
-let AC=null,mute=localStorage.getItem('lie-mute')==='1';
-function tone(f0,f1,d,type='sine',vol=.15,delay=0){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
-const SFX={tap:()=>tone(520,720,.09,'triangle',.1),tick:()=>tone(900,900,.03,'sine',.04),win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,f*1.01,.2,'triangle',.12,i*.09)),over:()=>tone(300,180,.25,'sine',.12),page:()=>tone(440,660,.12,'sine',.08)};
-function setMute(m){mute=m;localStorage.setItem('lie-mute',m?'1':'0');$('son').style.display=m?'none':'';$('sof').style.display=m?'':'none'}
-$('snd').onclick=()=>{setMute(!mute);SFX.tap()};setMute(mute);
-function confetti(){const fx=$('fx'),C=['#ffb01f','#f2546b','#8f7cf2','#3fc28a','#4fb3ff','#ff8fb1'];for(let i=0;i<46;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'vw';e.style.background=C[i%C.length];e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');e.style.animationDelay=Math.random()*.35+'s';e.style.animationDuration=1.3+Math.random()*.9+'s';fx.appendChild(e);setTimeout(()=>e.remove(),2800)}}
-
-/* ================= screens ================= */
-const STEPN=[null,['Pressure','壓力'],['Time','時間'],['Protect','保護']];
-function say(title,text,mis,done,mood){return `<div class="say pop"><div class="bub ${done?'yay':''}" id="bub"><h2>${title}</h2><p>${text}</p><div class="mis ${done?'done':''}">${done?ICON.check:ICON.flag}<span>${mis}</span></div>${st.hint?`<div class="tip">${hintText()}</div>`:''}</div>
- <div class="host"><svg viewBox="-60 -68 120 132">${pillow(mood)}</svg><button class="hint" id="hint">${ICON.bulb}${L('Hint','提示')}</button></div></div>`}
-function hintText(){return[,L('The skin is not the most squeezed part. Look at the muscle cells right under the bone.','最擠的不是皮膚，而是骨頭正下方的肌肉。看看那裡細胞的表情！'),
- L('Under 1 hour it took about 32 kPa; from 2 hours, about 9 kPa was enough. This is rat muscle, not a safety limit for people.','不到 1 小時，大約要 32 kPa 才越線；2 小時以上，大約 9 kPa 就夠了。這是大鼠肌肉，不是人的安全標準。'),
- L('Watch which way the dot moves. The guideline says no bed surface can fully replace turning.','注意圓點往哪個方向移動。國際指引也說，再好的床面都不能完全取代翻身。')][st.s]}
-function tags(sel,on){return `<div class="tags">${BEDS.map((b,i)=>`<button data-b="${i}" aria-pressed="${i===sel}">${ICON[['board','mat','foam'][i]]}<span>${L(b.e,b.z)}</span><small>${on(b)}</small></button>`).join('')}</div>`}
-function render(onlySay){
- const s=SCR[st.s];document.body.dataset.s=s;$('tc').content=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#ffc6d3';
- if(location.hash!=='#'+s)history.replaceState(null,'','#'+s);
- const w=$('w');let h='';
- if(s==='start'){
-  h=`<div class="hero"><div class="pop"><h1>${L('Why can lying still hurt?','躺著，為什麼也會受傷？')}</h1>
-  <p>${L('Nothing hits us in bed, and nothing cuts us. But staying in one position for hours can still hurt the skin and the tissue under it. Finish three small missions to see why.','躺在床上，沒有東西撞到我們，也沒有東西割到我們。可是一直維持同一個姿勢好幾個小時，皮膚和皮膚底下的組織還是可能受傷。完成三個小任務，看看為什麼。')}</p>
-  <button class="gold" id="go">${L('Start exploring','開始探索')}</button></div>
-  <div class="round pop" style="animation-delay:.1s"><svg viewBox="0 0 400 400" id="heroArt"></svg></div></div>`;
- }else if(s==='force'){
-  const P=kPa(st.A),bi=BEDS.findIndex(b=>b.A===Math.round(st.A)),d=st.done.force;
-  h=`<div class="grid">${say(L('Same force, different area','力一樣，面積不一樣'),L('Here, one body spot pushes on the bed with 30 N (a teaching number). Pick a bed and watch what happens inside.','假設身體某一點壓在床上的力是 30 牛頓（示意數字）。換一張床，看看裡面發生什麼事。'),d?L('Done! Three times the area gives one third of the pressure.','完成！面積變成 3 倍，壓力就變成三分之一。'):L('Mission: bring the pressure down to 10 kPa.','任務：把壓力降到 10 kPa。'),d,d?'y':P>20?'w':'n')}
-  <div class="card ctl pop" style="animation-delay:.08s"><div class="row"><div class="lab"><h3>${L('Bed surface','床面')}</h3></div>${tags(bi,b=>b.A+' cm²')}</div>
-  <div class="row"><div class="lab"><h3>${L('Contact area','接觸面積')}</h3><span class="v" id="av"></span></div><input type="range" id="ar" min="10" max="30" step="1" value="${st.A}" aria-label="Contact area"><div class="ends"><span>${L('small','小')}</span><span>${L('large','大')}</span></div></div>
-  <div class="row"><div class="formula"><span>${L('Pressure','壓力')} =</span><span>30 N</span><i>÷</i><span id="fa"></span><i>=</i><span class="big" id="fp"></span><span>kPa</span></div>
-  <p class="note">${L('Same idea as slides 9 to 11: pressure = force ÷ area. The numbers are examples, not body measurements.','和第 9 到 11 頁一樣：壓力 = 力 ÷ 面積。數字是舉例，不是人體測量值。')}</p></div></div>
-  <div class="card vis pop" style="animation-delay:.14s">${tissueSVG()}<p class="cap">${L('The bone pushes down. The deep muscle next to the bone gets squeezed the most.','骨頭往下壓。最擠的是骨頭旁邊的深層肌肉，不是皮膚。')}</p></div></div>`;
- }else if(s==='time'){
-  const d=st.done.time,tc=cross(st.P2);
-  h=`<div class="grid">${say(L('Time matters too','時間也很重要'),L('This line comes from a rat muscle study (slide 20). Drag the time and watch the dot.','這條線來自大鼠肌肉的研究（第 20 頁）。拖動時間，看看圓點會不會越線。'),d?L(`Found it! At ${st.P2} kPa, the dot crossed the line at about ${sv(tc)} hours.`,`找到了！在 ${st.P2} kPa，大約 ${sv(tc)} 小時就越線。`):L('Mission: find when this pressure crosses the line.','任務：找出這個壓力在幾小時越線。'),d,d?'y':'n')}
-  <div class="card ctl pop" style="animation-delay:.08s"><div class="row"><div class="lab"><h3>${L('Pressure from the bed','床面造成的壓力')}</h3></div>${tags(BEDS.findIndex(b=>kPa(b.A)===st.P2),b=>kPa(b.A)+' kPa')}</div>
-  <div class="row"><div class="lab"><h3>${L('Time without moving','不動的時間')}</h3><span class="v" id="tv"></span></div><input type="range" id="tr" min="0" max="6" step="0.1" value="${st.t2}" aria-label="Time"><div class="ends"><span>0</span><span>${L('6 hours','6 小時')}</span></div></div>
-  <div class="row"><div class="stat" id="sta"></div><p class="note">${L('Rat muscle only. It is not a safe limit for people: body, age and health all change the limit.','只是大鼠肌肉的資料，不是人的安全標準。體型、年齡和健康都會改變界線。')}</p></div></div>
-  <div class="card vis pop" style="animation-delay:.14s">${chartSVG('c2')}<p class="cap">${L('High pressure for a short time, or lower pressure for a long time: both crossed the line.','高壓力撐不久，低壓力時間一長也會越線。')}</p></div></div>`;
- }else if(s==='protect'){
-  const d=st.done.protect;
-  h=`<div class="grid">${say(L('Bring the dot back','把圓點救回來'),L('A patient lies on a hard board for 4 hours without turning. The dot is in the red. Use the two tools to move it back under the line.','病人躺在硬板床上，4 小時沒有翻身，圓點在紅色區域。用下面兩個工具，把圓點移回線的下面。'),d?L('Saved! Now look again: which way did turning move the dot? And foam?','救回來了！再看一次：翻身讓圓點往哪裡移動？泡棉呢？'):L('Mission: move the dot under the line.','任務：讓圓點回到線的下面。'),d,d?'y':'w')}
-  <div class="card ctl pop" style="animation-delay:.08s"><div class="row"><div class="lab"><h3>${L('Tool 1: the bed','工具 1：床面')}</h3></div>${tags(st.b3,b=>kPa(b.A)+' kPa')}</div>
-  <div class="row"><div class="lab"><h3>${L('Tool 2: turning','工具 2：翻身')}</h3><span class="v" id="iv"></span></div><input type="range" id="ir" min="0.5" max="4" step="0.5" value="${st.i3}" aria-label="Turning interval"><div class="ends"><span>${L('often','常翻')}</span><span>${L('rarely','很少翻')}</span></div></div>
-  <div class="row"><div class="stat" id="sta"></div><p class="note">${L('Teaching model built on rat muscle data. It is not a turning schedule for patients.','這是用大鼠肌肉資料做的教學模型，不是病人的翻身時間建議。')}</p></div></div>
-  <div class="card vis pop" style="animation-delay:.14s">${chartSVG('c3',true)}<p class="cap">${L('Each spot is pressed until the next turn, so turning sets how long one spot carries the load.','每個地方會一直被壓到下一次翻身，所以翻身間隔決定一個地方被壓多久。')}</p></div></div>`;
- }else{
-  const n=Object.values(st.done).filter(Boolean).length;
-  h=`<div class="fin card pop"><div class="badges">${['force','time','protect'].map((k,i)=>`<div class="badge">${badge(k,st.done[k])}${L(STEPN[i+1][0],STEPN[i+1][1])}</div>`).join('')}</div>
-  <h1 style="font-size:clamp(28px,4vw,40px)">${n===3?L('All three missions done!','三個任務全部完成！'):L(`${n} of 3 missions done`,`完成 ${n} 個任務（共 3 個）`)}</h1>
-  <div class="learn"><div><b>${L('1. Area','1. 面積')}</b>${L('Pressure = force ÷ area. The deep tissue next to the bone is squeezed most.','壓力 = 力 ÷ 面積。骨頭旁邊的深層組織最擠。')}</div><div><b>${L('2. Time','2. 時間')}</b>${L('High load for a short time, or lower load for a long time: both can hurt.','高負荷短時間、低負荷長時間，都可能造成傷害。')}</div><div><b>${L('3. Two tools','3. 兩個工具')}</b>${L('Turning and foam both moved the dot, but in different directions.','翻身和泡棉都能移動圓點，只是方向不一樣。')}</div></div>
-  <p class="goq">${L('Back to the slides: what does turning change, and what does foam change? That is Question 6!','回到投影片：翻身改變什麼？泡棉改變什麼？這就是第 6 題！')}</p>
-  <small style="color:var(--mut)">${L('Teaching page. Pressure values are examples; the line is from rat muscle, not people.','教學網頁。壓力是舉例數字；那條線來自大鼠肌肉，不是人的標準。')}</small></div>`;
- }
- if(onlySay&&w.querySelector('.say')){const t=document.createElement('div');t.innerHTML=h;w.querySelector('.say').replaceWith(t.querySelector('.say'));const hb=$('hint');if(hb)hb.onclick=()=>{st.hint=!st.hint;SFX.tap();render(true)};nav();return}
- w.innerHTML=h;bind();update(true);nav();$('main').scrollTop=0;
-}
-document.querySelector('main').id='main';
-
-function heroArt(){
- // a cosy cut-away: the bed seen from the side with a magnifier into the tissue
- return `<defs><clipPath id="hc"><circle cx="200" cy="200" r="200"/></clipPath></defs><g clip-path="url(#hc)">
- <rect width="400" height="400" fill="#ffe9ef"/><circle cx="320" cy="70" r="60" fill="#fff3f6"/><circle cx="70" cy="120" r="40" fill="#fff3f6"/>
- <rect y="300" width="400" height="100" fill="#ffd3de"/>
- <rect x="40" y="190" width="24" height="140" rx="10" fill="#c98a5a"/><circle cx="52" cy="186" r="13" fill="#ffb01f"/>
- <rect x="54" y="246" width="300" height="56" rx="18" fill="#e79a62"/><rect x="54" y="246" width="300" height="14" rx="7" fill="#f2b07d"/>
- <rect x="60" y="300" width="18" height="34" rx="6" fill="#c98a5a"/><rect x="326" y="300" width="18" height="34" rx="6" fill="#c98a5a"/>
- <rect x="62" y="218" width="290" height="36" rx="16" fill="#9fd6f0"/><rect x="62" y="218" width="290" height="12" rx="6" fill="#c9ebfa"/>
- <g transform="translate(84 168) rotate(-6)"><path d="M0 18C-2 2 14 -6 34 -4C56 -6 70 4 68 20C70 36 54 44 34 42C12 44 -2 34 0 18Z" fill="#f7f3ff"/><path d="M0 22C16 32 52 32 68 22C68 36 54 44 34 42C12 44 -2 36 0 22Z" fill="#e3dbf6"/></g>
- <path d="M120 200C150 182 300 186 330 204C346 214 340 232 322 234H130C108 234 104 210 120 200Z" fill="#8fa8ff"/><path d="M128 228H322C334 228 340 222 338 214C336 226 326 234 314 234H136C124 234 116 228 118 220C120 226 124 228 128 228Z" fill="#6f8bf0"/>
- <path d="M150 196C190 186 260 186 300 196" stroke="#b5c5ff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="1 14"/>
- <g transform="translate(118 176)"><circle r="36" fill="#ffd9c2"/><path d="M-36 -2C-38 -26 -14 -42 8 -38C28 -36 40 -20 36 -2C28 -18 10 -24 -6 -22C-20 -20 -30 -12 -36 -2Z" fill="#5b3a2e"/><path d="M-18 6q5 5 10 0M8 6q5 5 10 0" stroke="#2a1136" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="-22" cy="16" rx="6" ry="3.6" fill="#ffaabd"/><ellipse cx="22" cy="16" rx="6" ry="3.6" fill="#ffaabd"/><path d="M-3 20q3 2 6 0" stroke="#2a1136" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
- <text x="160" y="150" font-size="26" fill="#8f7cf2" font-family="Huninn,sans-serif">z</text><text x="178" y="128" font-size="20" fill="#b5a8f7" font-family="Huninn,sans-serif">z</text>
- <path d="M238 236L270 300" stroke="#2a1136" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 10"/><circle cx="238" cy="232" r="10" fill="#f2546b"/><circle cx="238" cy="232" r="18" fill="#f2546b" opacity=".25"/>
- <g transform="translate(286 316)"><circle r="68" fill="#fff"/><clipPath id="mc"><circle r="60"/></clipPath><g clip-path="url(#mc)">
-  <rect x="-70" y="-70" width="140" height="140" fill="#ff9aa6"/><path d="M-70 -70H70V-34Q0 -2 -70 -34Z" fill="#f8efdc"/><path d="M-70 -34Q0 -2 70 -34V-28Q0 4 -70 -28Z" fill="#ead9b6"/>
-  <path d="M-70 26Q0 14 70 26V70H-70Z" fill="#ffe39a"/><ellipse cx="-34" cy="40" rx="12" ry="9" fill="#ffd166"/><ellipse cx="20" cy="46" rx="13" ry="9" fill="#ffd166"/><path d="M-70 50Q0 42 70 50V70H-70Z" fill="#ffcfae"/>
-  <g transform="translate(-36 -4) scale(.82)">${cell('h')}</g><g transform="translate(2 6) scale(1.05 .72)">${cell('o')}</g><g transform="translate(40 -4) scale(.82)">${cell('t')}</g></g>
-  <circle r="64" fill="none" stroke="#2a1136" stroke-width="7"/><path d="M44 46L70 72" stroke="#2a1136" stroke-width="14" stroke-linecap="round"/></g>
- <g transform="translate(320 120) scale(.9)">${pillow('n')}</g></g>`}
-
-function bind(){
- const go=$('go');if(go)go.onclick=()=>move(1);
- const h=$('hint');if(h)h.onclick=()=>{st.hint=!st.hint;SFX.tap();render(true)};
- document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;SFX.tap();
-  if(SCR[st.s]==='force'){st.A=BEDS[i].A;$('ar').value=st.A}else if(SCR[st.s]==='time'){st.P2=kPa(BEDS[i].A);st.done.time=false}else{st.b3=i}
-  document.querySelectorAll('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x===b));update()});
- const ar=$('ar');if(ar)ar.oninput=()=>{st.A=+ar.value;SFX.tick();document.querySelectorAll('[data-b]').forEach((x,i)=>x.setAttribute('aria-pressed',BEDS[i].A===st.A));update()};
- const tr=$('tr');if(tr)tr.oninput=()=>{st.t2=+tr.value;update()};
- const ir=$('ir');if(ir)ir.oninput=()=>{st.i3=+ir.value;SFX.tick();update()};
- if(SCR[st.s]==='start')$('heroArt').innerHTML=heroArt();
-}
-function prog(el){const p=(el.value-el.min)/(el.max-el.min);el.style.setProperty('--p',p)}
-let anim={A:null,t:null,P:null,t3:null,P3:null};
-function update(first){
- const s=SCR[st.s];
- if(s==='force'){const P=kPa(st.A);$('av').textContent=st.A+' cm²';$('fa').textContent=st.A+' cm²';$('fp').textContent=sv(P);$('fp').style.color=P>20?'#d63a58':P>12?'#c97a00':'#1c8a5d';prog($('ar'));
-  if(first)anim.A=st.A;if(!st.done.force&&P<=10.01)win('force')}
- if(s==='time'){const t=st.t2,P=st.P2,above=P>LINE(t)+.01;$('tv').textContent=sv(t)+' '+L('h','小時');prog($('tr'));
-  $('sta').className='stat '+(above?'bad':'ok');$('sta').innerHTML=(above?ICON.bad:ICON.ok)+`<span>${above?L('Above the line: in this study, muscle cells died.','越線了：在這份研究中，肌肉細胞死亡。'):L('Under the line: in this study, the cells survived.','在線下面：在這份研究中，細胞存活。')}</span>`;
-  if(first){anim.t=t;anim.P=P}if(!st.done.time&&above){SFX.over();win('time')}}
- if(s==='protect'){const P=kPa(BEDS[st.b3].A),t=st.i3,above=P>LINE(t)+.01;$('iv').textContent=L(`every ${t} h`,`每 ${t} 小時`);prog($('ir'));
-  $('sta').className='stat '+(above?'bad':'ok');$('sta').innerHTML=(above?ICON.bad:ICON.ok)+`<span>${above?(st.b3===2&&t>2?L('Foam moved the dot down, but one spot is still pressed too long.','泡棉讓圓點往下了，可是同一個地方還是被壓太久。'):L('Still above the line. Try the other tool too.','還在線的上面。試試另一個工具。')):L('Under the line. The tissue gets a rest in time.','回到線下面了，組織能及時休息。')}</span>`;
-  if(first){anim.t3=t;anim.P3=P}if(!st.done.protect&&!above)win('protect')}
-}
-function win(k){st.done[k]=true;setTimeout(()=>{SFX.win();confetti();render(true)},k==='time'?350:150)}
-// smooth drawing loop
+let cur=-1;
+function setScene(k,force){if(S.scene===k&&!force)return;S.scene=k;const a=$('art');a.style.opacity=0;setTimeout(()=>{a.innerHTML=SCN[k]();bindArt();redraw();a.style.opacity=1},force?0:220)}
+function redraw(){if(S.scene==='C'&&$('cdyn'))drawC();if(S.scene==='D'&&$('ddyn'))drawD();if(S.scene==='E'&&$('edyn'))drawE();if(S.scene==='F'&&$('fdyn'))drawF()}
+function bindArt(){document.querySelectorAll('[data-spot]').forEach(g=>g.onclick=()=>{S.spots[g.dataset.spot]=1;tone(660,880,.12);$('art').innerHTML=SCN.B();bindArt();if(S.spots.sac&&S.spots.heel)stamp('spots')})}
+function renderSteps(){$('steps').innerHTML=STEPS.map(stepHTML).join('');
+ const ar=$('ar');if(ar){const f=()=>{S.area=+ar.value;ar.style.setProperty('--p',((S.area-10)/40*100)+'%');$('ea').textContent=S.area;$('ep').textContent=Math.round(1000/S.area);if(S.scene==='C')drawC();if(S.area>=50)stamp('area')};ar.oninput=()=>{f();tick()};f()}
+ const tr=$('tr');if(tr){const f=()=>{S.time=+tr.value;tr.style.setProperty('--p',(S.time/6*100)+'%');$('tv').textContent=(Math.round(S.time*10)/10)+' '+L('h','小時');if(S.scene==='E')drawE();if(S.time>1.52)stamp('time')};tr.oninput=()=>{f();tick()};f()}
+ const bt=$('bt'),bf=$('bf');if(bt){const msg=()=>{$('fmsg').innerHTML=S.turn&&S.foam?L('Both help. Turning moved the clock; foam moved the pressure bar.','兩個都有幫助：翻身動到的是時鐘，泡棉動到的是壓力條。'):S.turn?L('Turning: the same spot is pressed for a shorter time.','翻身：同一個地方被壓的時間變短了。'):S.foam?L('Foam: the body sinks in, a bigger area shares the load, so the pressure drops.','泡棉：身體陷進去，更大的面積一起分擔，壓力就變低。'):''};
+  const both=()=>{if(S.tried.turn&&S.tried.foam)stamp('care')};
+  bt.onclick=()=>{S.turn=!S.turn;bt.classList.toggle('on',S.turn);S.tried.turn=1;tone(520,780,.14);msg();if(S.scene==='F')drawF();both()};
+  bf.onclick=()=>{S.foam=!S.foam;bf.classList.toggle('on',S.foam);S.tried.foam=1;tone(420,640,.14);msg();if(S.scene==='F')drawF();both()};msg()}
+ io.disconnect();document.querySelectorAll('.step').forEach(e=>io.observe(e));if(cur>=0)activate(cur,true)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)activate(+e.target.dataset.i)}),{rootMargin:matchMedia('(max-width:820px)').matches?'-46% 0px -50% 0px':'-40% 0px -40% 0px'});
+function activate(i,force){cur=i;document.querySelectorAll('.step').forEach(e=>e.classList.toggle('act',+e.dataset.i===i));const st=STEPS[i];
+ if(st.p!==undefined)S.pressT=st.p;setScene(st.s,force);if(st.k==='deep')setTimeout(()=>stamp('deep'),900)}
 let last=performance.now();
-function frame(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;const s=SCR[st.s],e=1-Math.exp(-dt*9);
- if(s==='force'&&$('tis')){anim.A+=(st.A-anim.A)*e;drawTissue(anim.A)}
- if(s==='time'&&$('c2')){anim.t+=(st.t2-anim.t)*e;anim.P+=(st.P2-anim.P)*e;const ab=drawDot('c2',anim.t,anim.P);
-  const r=$('row');if(r&&r.dataset.a!==String(ab)){r.dataset.a=ab;r.innerHTML=[0,1,2,3,4,5,6,7].map(i=>`<g transform="translate(${70+i*37} 0) scale(.8)" style="transition:opacity .3s ${i*.05}s">${ab?cell('x','#c9bfd4','#b2a6c0'):cell('h')}</g>`).join('')}}
- if(s==='protect'&&$('c3')){const P=kPa(BEDS[st.b3].A);anim.t3+=(st.i3-anim.t3)*e;anim.P3+=(P-anim.P3)*e;drawDot('c3',anim.t3,anim.P3);
-  const x0=CHX(4),y0=CHY(30),x1=CHX(anim.t3),y1=CHY(anim.P3);$('arw').setAttribute('d',Math.hypot(x1-x0,y1-y0)>8?`M${x0} ${y0}L${x1} ${y1}`:'')}
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;const e=1-Math.exp(-dt*4);
+ if(Math.abs(S.press-S.pressT)>.002){S.press+=(S.pressT-S.press)*e;if(S.scene==='D')drawD()}
+ const tk=S.turn?1:0,fk=S.foam?1:0;if(Math.abs(S.foamK-fk)>.01||Math.abs(S.turnK-tk)>.01){S.foamK+=(fk-S.foamK)*Math.min(1,e*2);S.turnK+=(tk-S.turnK)*Math.min(1,e*2);if(S.scene==='F')drawF()}
  requestAnimationFrame(frame)}
 
-function nav(){const s=st.s;$('bk').hidden=s===0;
- $('steps').innerHTML=[1,2,3].map(i=>`<button data-go="${i}" class="${s===i?'on':''} ${st.done[SCR[i]]?'ok':''}" aria-label="${L(...STEPN[i])}"><i>${st.done[SCR[i]]?'★':i}</i><span>${L(...STEPN[i])}</span></button>`).join('');
- document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{st.s=+b.dataset.go;st.hint=false;SFX.page();render()});
- const sm=innerWidth<820;$('nx').textContent=[L('Start','開始'),sm?L('Next','下一步'):L('Next: time','下一步：時間'),sm?L('Next','下一步'):L('Next: protect','下一步：保護'),L('Results','看結果'),sm?L('Again','重來'):L('Play again','重新開始')][s];
- $('nx').style.visibility=s===0?'hidden':'visible'}
-function move(d){if(st.s===4&&d>0){st={...st,s:0,A:10,P2:30,t2:0,b3:0,i3:4,done:{force:false,time:false,protect:false},hint:false}}else st.s=Math.max(0,Math.min(4,st.s+d));
- if(SCR[st.s]==='time'&&d>0&&st.t2===0){const P=kPa(st.A);st.P2=[30,20,10].reduce((a,b)=>Math.abs(b-P)<Math.abs(a-P)?b:a)}
- st.hint=false;SFX.page();render()}
-$('nx').onclick=()=>move(1);$('bk').onclick=()=>move(-1);
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft'&&st.s>0)move(-1)});
-addEventListener('hashchange',()=>{const i=SCR.indexOf(location.hash.slice(1));if(i>=0&&i!==st.s){st.s=i;render()}});
-
-// background shapes
-{const bg=$('bg');[[-6,8,230],[78,4,170],[86,62,250],[8,70,190],[44,86,140],[60,24,90]].forEach(([x,y,s],i)=>{const e=document.createElement('i');e.style.cssText=`left:${x}vw;top:${y}vh;width:${s}px;height:${s*.82}px;animation-delay:${-i*1.7}s`;bg.appendChild(e)})}
-$('logo').innerHTML=cell('h');
-function setLang(l){lang=l;localStorage.setItem('lie-lang',l);H.lang=l==='en'?'en':'zh-Hant';document.querySelectorAll('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
- document.querySelectorAll('[data-t]').forEach(e=>e.textContent=L('Why can lying hurt?','躺著也會受傷？'));document.title=L('Why Can Lying Hurt?','躺著也會受傷？');render()}
-document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>{SFX.tap();setLang(b.dataset.l)});
-{const i=SCR.indexOf(location.hash.slice(1));if(i>0)st.s=i}
-setLang(lang);requestAnimationFrame(frame);
-window.__lie={get st(){return st},render,move};
+let mute=localStorage.getItem('gb-mute')==='1',AC=null;
+function tone(f0,f1,d,type='triangle',v=.12,dl=0){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+let tk=0;function tick(){const n=performance.now();if(n-tk>70){tk=n;tone(900,900,.025,'sine',.03)}}
+function stamp(k){if(got[k])return;got[k]=1;tone(180,90,.18,'sine',.25);[523,659,784].forEach((f,i)=>tone(f,f,.18,'triangle',.08,.12+i*.08));tray(k);
+ const s=STAMPS.find(x=>x[0]===k),t=$('toast');t.textContent=L(`Stamp collected: ${s[1]}!`,`蓋到印章：${s[2]}！`);t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function tray(newK){$('tray').innerHTML=`<span class="t">${L('stamps','集章')}</span>`+STAMPS.map(([k])=>`<span class="${k===newK?'got':''}"><svg viewBox="0 0 50 50">${stampSVG(k,!!got[k])}</svg></span>`).join('')}
+function coverArt(){return `<path d="M20 30C110 14 300 20 400 22C410 120 406 240 402 312C300 322 110 318 22 314C12 220 14 120 20 30Z" fill="#c9d3ec" filter="url(#wash)" opacity=".6"/>
+ <path d="M60 60C150 50 280 54 370 52C376 150 372 230 368 290C260 298 140 294 64 290C56 200 58 120 60 60Z" fill="#f2d3c3" filter="url(#wash)" opacity=".45"/>
+ <g transform="translate(0 50)">${moonWin(300,-6)}${bed()}${sleeper()}${hot(206,182,22)}</g>
+ <g transform="translate(226 98)">${P('M0 0C20 -16 70 -12 76 10C82 32 54 46 26 42C4 40 -12 20 0 0Z','#fffaf0')}${O('M0 0C20 -16 70 -12 76 10C82 32 54 46 26 42C4 40 -12 20 0 0Z',2)}${O('M14 38L2 56L30 42',2)}<text x="37" y="20" text-anchor="middle" font-size="16" fill="${INK}">${L('ouch…','好痠…')}</text></g>`}
+function texts(){document.documentElement.lang=lang==='en'?'en':'zh-Hant';document.title=L("Grandma's Bed","阿嬤的床");
+ $('ttl').textContent=L("Grandma's Bed","阿嬤的床");$('h1').innerHTML=L('Why can lying<br>still hurt?','躺著，<br>為什麼也會受傷？');
+ $('lead').textContent=L("A small picture book about pressure injuries. Scroll down, read Grandma's story, play with the pictures, and collect five stamps.",'一本關於壓力性損傷的小繪本。往下捲動，讀阿嬤的故事，動手玩玩圖畫，收集五個印章。');
+ $('cue').textContent=L('Scroll to begin','往下捲動開始');
+ $('endH').textContent=L('Good night, and remember to turn over','晚安，記得翻身');
+ $('endP').textContent=L('Pressure, area and time all matter. Most of us move without thinking, but some patients cannot, so they need our help.','壓力、面積和時間都很重要。我們大多數人不用想就會動，可是有些病人不能，所以需要我們幫忙。');
+ $('endS').textContent=L('A teaching page. Example numbers are not body measurements; the line is from rat muscle, not a limit for people.','這是教學網頁。舉例的數字不是人體測量值；那條線來自大鼠肌肉，不是人的標準。');
+ $('again').textContent=L('Read again from the start','從頭再讀一次');
+ $('lz').classList.toggle('on',lang==='zh');$('le').classList.toggle('on',lang==='en');
+ $('coverArt').innerHTML=coverArt();$('endArt').innerHTML=sceneG();
+ $('allst').innerHTML=STAMPS.map(([k,e,z])=>`<div><svg viewBox="0 0 50 50">${stampSVG(k,true)}</svg><br>${L(e,z)}</div>`).join('');
+ tray();renderSteps();$('art').innerHTML=SCN[S.scene]();bindArt();redraw()}
+$('lz').onclick=()=>{lang='zh';localStorage.setItem('gb-lang',lang);texts()};$('le').onclick=()=>{lang='en';localStorage.setItem('gb-lang',lang);texts()};
+$('snd').onclick=()=>{mute=!mute;localStorage.setItem('gb-mute',mute?'1':'0');$('snd').style.opacity=mute?.4:1;tone(600,800,.1)};$('snd').style.opacity=mute?.4:1;
+$('again').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$('art').style.transition='opacity .25s';
+texts();requestAnimationFrame(frame);
+window.__gb={S,got,activate};
 }
 </script>
 </body></html>
