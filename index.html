@@ -3,304 +3,304 @@
 <title>Mochi's Night 麻糬的一夜</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" id="tc" content="#ffc9d9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='34' r='22' fill='%23fffaf5' stroke='%232b1a3d' stroke-width='3'/%3E%3Cpath d='M12 22q16-14 34-4 6-10 14-6-7 3-6 9' fill='%23ff9ab5' stroke='%232b1a3d' stroke-width='2.6'/%3E%3Cpath d='M20 36q3.5 3 7 0M33 36q3.5 3 7 0' stroke='%232b1a3d' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='34' r='22' fill='%23fffaf5' stroke='%232b1a3d' stroke-width='3'/%3E%3Cpath d='M12 22q16-14 34-4 6-10 14-6-7 3-6 9' fill='%238fa2ff' stroke='%232b1a3d' stroke-width='2.6'/%3E%3Cpath d='M20 36q3.5 3 7 0M33 36q3.5 3 7 0' stroke='%232b1a3d' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
-:root{--w:540px;--ink:#2b1a3d;--mut:#66557a;--gold:#ffb01f;--gd:#c97a00;--pink:#ff7aa2;--mint:#39c38b;--red:#ff4f64;--tint:#f6eefb;--bg:#ffc9d9;--fg:#2b1a3d;--sp:cubic-bezier(.34,1.56,.64,1);--drop:0 8px 0 #2b1a3d1f}
+:root{--ink:#2b1a3d;--mut:#66557a;--gold:#ffb01f;--gd:#c97a00;--pink:#ff7aa2;--red:#ff4f64;--mint:#2fb57e;--bg:#ffc9d9;--sp:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{overflow:hidden;height:100dvh;margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Huninn,"Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto;transition:background-color .6s,color .6s;-webkit-user-select:none;user-select:none}
-body[data-s=bed]{--bg:#bfe8d4}body[data-s=night]{--bg:#2d2b63;--fg:#fff}body[data-s=finish]{--bg:#d9ccf6}
-header,nav,main{padding-left:max(16px,env(safe-area-inset-left),calc(50% - var(--w)));padding-right:max(16px,env(safe-area-inset-right),calc(50% - var(--w)))}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:6px;position:relative;z-index:3}
-.logo{display:flex;align-items:center;gap:10px;font-size:21px;white-space:nowrap;-webkit-text-stroke:.028em}.logo svg{width:42px;flex:none;overflow:visible}
-main{overflow:hidden auto;display:flex;flex-direction:column;padding-top:8px;padding-bottom:16px;position:relative;z-index:2}#w{margin:auto 0;width:100%}
-nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding-top:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom));position:relative;z-index:3}
-h1{font-size:clamp(34px,5.4vw,56px);line-height:1.1;margin:0 0 12px;font-weight:400;-webkit-text-stroke:.034em;text-wrap:balance}
-h2{font-size:24px;line-height:1.2;margin:0 0 8px;font-weight:400;-webkit-text-stroke:.03em}
-p{margin:0 0 12px;text-wrap:pretty}b{font-weight:400;-webkit-text-stroke:.028em}small{font-size:14px}
-button{font:inherit;font-size:17px;min-height:48px;border:0;border-radius:16px;background:#fff;color:var(--ink);padding:9px 20px;cursor:pointer;touch-action:manipulation;--e:#2b1a3d33;box-shadow:0 5px 0 var(--e);transition:transform .16s var(--sp),box-shadow .16s var(--sp),background-color .25s,opacity .25s}
-button:active{transform:translateY(5px);box-shadow:0 0 0 var(--e)}
-@media(hover:hover){button:not([disabled]):hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--e)}button:not([disabled]):hover:active{transform:translateY(5px);box-shadow:0 0 0 var(--e)}}
-button[disabled]{opacity:.35;cursor:default}
-.go{background:var(--ink);color:#fff;--e:#12061c;-webkit-text-stroke:.028em}body[data-s=night] .go{background:var(--gold);color:var(--ink);--e:var(--gd)}
-.gold{background:var(--gold);--e:var(--gd);-webkit-text-stroke:.028em;font-size:21px;min-height:60px;padding:10px 30px;border-radius:20px}
-.hr{display:flex;gap:8px;align-items:center}.ic{width:46px;min-height:46px;padding:0;border-radius:50%;display:grid;place-items:center}.ic svg{width:22px}
-.lg{display:flex;background:#fff;border-radius:23px;padding:4px;box-shadow:0 5px 0 #2b1a3d33}.lg button,.lg button:hover,.lg button:active{min-height:38px;padding:0 12px;border-radius:19px;box-shadow:none;transform:none;background:none;font-size:15px}.lg .on{background:var(--ink);color:#fff}
-/* progress: a little moon travels along the dots */
-.st{position:relative;display:flex;justify-content:center;gap:22px;align-items:center}.st::before{content:"";position:absolute;left:50%;width:calc(var(--n)*34px - 34px);transform:translateX(-50%);height:6px;border-radius:3px;background:#2b1a3d22}body[data-s=night] .st::before{background:#ffffff33}
-.st i{position:relative;width:12px;height:12px;border-radius:50%;background:#2b1a3d33;transition:background .3s}.st i.d{background:var(--ink)}body[data-s=night] .st i{background:#ffffff44}body[data-s=night] .st i.d{background:#fff}
-.st i.c,body[data-s=night] .st i.c{width:30px;height:30px;margin:-9px;background:var(--gold);box-shadow:0 3px 0 var(--gd);animation:pop .45s var(--sp)}
-#bk{width:54px;min-height:54px;padding:0;border-radius:50%;display:grid;place-items:center}#bk svg{width:22px}
-#nx{white-space:nowrap}
-.pop{animation:pop .45s var(--sp) both}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}}
-/* drifting background */
-.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.bg i{position:absolute;border-radius:50%;background:#ffffff40;animation:fl 9s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-18px) scale(1.05)}}
-body[data-s=night] .bg i{background:#fff;width:4px!important;height:4px!important;animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
-/* hero */
-.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(16px,4vw,56px);align-items:center}.hero p{font-size:18px;max-width:30ch}
-.scene{width:100%;max-width:min(480px,60vh);justify-self:center}.scene svg{width:100%;display:block;overflow:visible}
-.wob{transform-origin:200px 210px;animation:wob 3.2s ease-in-out infinite}@keyframes wob{0%,100%{transform:scale(1,.97)}50%{transform:scale(1,1.03) translateY(-3px)}}
-.z{animation:z 2.6s ease-in-out infinite;opacity:0}.z2{animation-delay:.9s}.z3{animation-delay:1.8s}@keyframes z{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(26px,-46px)}}
-/* host + speech bubble */
-.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3.6vw,48px);align-items:center}
-.talk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
-.host{width:96px;display:block;overflow:visible}.host .bd{transform-origin:50% 80%;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
-.tlk .host .bd{animation:nod .3s ease-in-out infinite alternate}@keyframes nod{to{transform:rotate(4deg) translateY(-2px)}}
-.host .m{display:none}.host .m0{display:block}.happy .host .m0,.sad .host .m0{display:none}.happy .host .m1{display:block}.sad .host .m2{display:block}
-.bub{position:relative;background:#fff;color:var(--ink);border-radius:26px;padding:16px 20px;box-shadow:var(--drop);animation:bub .45s var(--sp)}@keyframes bub{from{transform:scale(.6);opacity:0;transform-origin:0 40%}}
-.bub::before{content:"";position:absolute;left:-12px;top:30px;border:12px solid transparent;border-right-color:#fff;border-left:0}
-.bub p:last-child{margin:0}.bub .h{font-size:21px;line-height:1.3;display:block;margin-bottom:6px;-webkit-text-stroke:.03em}
-.stage{background:#fff;color:var(--ink);border-radius:28px;box-shadow:var(--drop);padding:16px}
-/* bed step */
-.beds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-button.card{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:12px 12px 14px;border-radius:24px;background:var(--tint);--e:#2b1a3d26;box-shadow:0 7px 0 var(--e);gap:4px;min-height:0}
-button.card.sel{background:#fff3cf;outline:4px solid var(--gold);outline-offset:-4px}
-.card .nm{font-size:19px;-webkit-text-stroke:.03em;display:block;white-space:nowrap;position:relative}
-.card .nm em{position:absolute;right:-4px;top:-22px;font-style:normal;font-size:12.5px;white-space:nowrap;box-shadow:0 3px 0 var(--gd);background:var(--gold);border-radius:10px;padding:1px 8px;-webkit-text-stroke:0;visibility:hidden}.card.sel .nm em{visibility:visible;animation:pop .4s var(--sp)}
-.card svg{width:100%;display:block;overflow:visible}
-.mb{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;font-size:13.5px;margin-top:4px;opacity:.25;transition:opacity .4s}.card.dn .mb{opacity:1}
-.mt{height:14px;border-radius:7px;background:#2b1a3d14;overflow:hidden}.mt i{display:block;height:100%;width:100%;border-radius:7px;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s}
-.tap{font-size:14px;color:var(--mut);text-align:center;margin-top:2px}.card.dn .tap{visibility:hidden}
-.mochi{transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
-/* night step */
-.nt{background:#3d3a7a;color:#fff;padding:12px 14px 14px}
-.hud{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:8px}
-.clk{font-size:24px;-webkit-text-stroke:.03em;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.clk svg{width:24px}
-.prog{height:10px;border-radius:5px;background:#ffffff2a;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd36b,#ffb3c7);border-radius:5px}
-.slp{display:flex;align-items:center;gap:6px;font-size:14px}.slp .bar{width:70px;height:12px;border-radius:6px;background:#ffffff2a;overflow:hidden}.slp .bar i{display:block;height:100%;background:#9fe3ff;border-radius:6px;transition:width .3s}
-.room{position:relative;border-radius:22px;background:#4a4790;overflow:hidden}.room svg{display:block;width:100%;max-height:max(300px,calc(100dvh - 330px));margin:0 auto}
-#mo{transition:transform .55s var(--sp)}
-.ring{transition:stroke .3s}.hot .ring{animation:hw .45s ease-in-out infinite alternate}@keyframes hw{to{stroke-width:12}}.hot>circle:first-child{fill:#ffe1e5}
-.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.ctl button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px 8px;font-size:15px;line-height:1.2;border-radius:18px}
-.ctl button svg{width:52px;height:30px}.ctl button.on{background:var(--gold);--e:var(--gd)}
-.spl{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:#2d2b63cc;z-index:3;border-radius:22px}
-.spl b{display:grid;place-items:center;width:150px;aspect-ratio:1;border-radius:50%;background:var(--gold);color:var(--ink);box-shadow:0 10px 0 var(--gd);font-size:84px;line-height:1;animation:pop .4s var(--sp)}
-.spl .gold{font-size:22px}.spl small{color:#fff;opacity:.85;margin-top:14px;max-width:26ch}
-.fx{position:absolute;pointer-events:none;font-size:22px;-webkit-text-stroke:.03em;color:#fff;animation:up 1.1s ease-out forwards;white-space:nowrap;text-shadow:0 2px 0 #0004}@keyframes up{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-44px)}}
-.shake{animation:sh .45s}@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-/* finish */
-.fin{text-align:center}.stars{display:flex;gap:12px;justify-content:center;margin:2px 0 8px}.stars svg{width:clamp(58px,13vw,86px);overflow:visible}
-.stars .on{animation:star .7s both var(--sp)}@keyframes star{from{transform:scale(0) rotate(-40deg)}}
-.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}.cnt>div{background:#fff;border-radius:20px;padding:10px 6px;box-shadow:var(--drop)}.cnt b{display:block;font-size:30px;line-height:1.1}.cnt small{color:var(--mut)}
-.les{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-bottom:14px}.les>div{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:var(--drop);display:flex;gap:12px;align-items:center}.les svg{width:46px;flex:none}.les b{display:block;font-size:19px;line-height:1.25}.les small{display:block;color:var(--mut);line-height:1.35;margin-top:2px}
-.cue{display:inline-block;background:var(--ink);color:#fff;border-radius:16px;padding:8px 16px;margin-bottom:12px}
-.fine{font-size:12.5px;color:var(--mut);margin-top:12px}
-#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
-/* upright screens: one column */
-@media(orientation:portrait),(max-width:760px){.hero,.lay{grid-template-columns:minmax(0,1fr);gap:12px}.hero{text-align:center}.hero p{margin-left:auto;margin-right:auto}.scene{max-width:min(330px,40vh)}
-.talk{grid-template-columns:64px minmax(0,1fr);gap:10px}.host{width:64px}.bub{padding:12px 16px;font-size:15.5px}.bub .h{font-size:18px}.bub::before{top:18px}.logo span{display:none}h1{font-size:34px}}
-@media(max-width:560px){.les{grid-template-columns:1fr;gap:10px}.les>div{padding:10px 14px}.cnt b{font-size:26px}.stars svg{width:62px}}
-@media(max-width:380px){body{font-size:16px}.card .nm{font-size:16px}.ctl button{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style></head><body data-s="start">
-<div class="bg" id="bg" aria-hidden="true"></div>
-<canvas id="cf"></canvas>
-<header><span class="logo"><svg viewBox="0 0 60 60" aria-hidden="true" id="lo"></svg><span id="nm"></span></span>
-<span class="hr"><span class="lg" role="group" aria-label="Language 語言"><button id="lz" lang="zh-Hant">中文</button><button id="le" lang="en">EN</button></span><button class="ic" id="snd"></button></span></header>
-<main id="m"><div id="w"></div></main>
-<nav><button id="bk" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#2b1a3d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="st" id="st"></div><button id="nx" class="go"></button></nav>
+body{margin:0;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.5 Huninn,"Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr;transition:background-color .7s;-webkit-user-select:none;user-select:none}
+body[data-s=play]{--bg:#cfc6f7}body[data-s=end]{--bg:#bfe8d4}
+b,h1,h2{font-weight:400;-webkit-text-stroke:.03em}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:0 0 10px;-webkit-text-stroke:.036em;text-wrap:balance}
+p{margin:0 0 12px;text-wrap:pretty}small{font-size:14px}
+button{font:inherit;font-size:17px;min-height:48px;border:0;border-radius:16px;background:#fff;color:var(--ink);padding:9px 20px;cursor:pointer;touch-action:manipulation;--e:#2b1a3d33;box-shadow:0 5px 0 var(--e);transition:transform .16s var(--sp),box-shadow .16s var(--sp),background-color .25s}
+button:active,button.hit{transform:translateY(5px);box-shadow:0 0 0 var(--e)}
+@media(hover:hover){button:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--e)}button:hover:active{transform:translateY(5px);box-shadow:0 0 0 var(--e)}}
+.gold{background:var(--gold);--e:var(--gd);-webkit-text-stroke:.03em;font-size:21px;min-height:60px;padding:10px 34px;border-radius:20px}
+.ghost{background:#f6eefb;font-size:16px}
+/* header */
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left))}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;white-space:nowrap;-webkit-text-stroke:.03em}.logo svg{width:40px;overflow:visible;flex:none}
+.hr{display:flex;gap:8px;align-items:center}
+.ic{width:46px;min-height:46px;padding:0;border-radius:50%;display:grid;place-items:center}.ic svg{width:22px}
+.lg{display:flex;background:#fff;border-radius:23px;padding:4px;box-shadow:0 5px 0 #2b1a3d33}.lg button,.lg button:hover,.lg button:active{min-height:38px;padding:0 13px;border-radius:19px;box-shadow:none;transform:none;background:none;font-size:15px}.lg .on,.lg .on:hover{background:var(--ink);color:#fff}
+/* play area: one screen, one level */
+main{display:grid;gap:12px;padding:6px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));grid-template-columns:minmax(0,1fr);grid-template-areas:"hud" "stage" "chips" "ctl";align-content:center;justify-items:center;overflow:hidden}
+.hud{grid-area:hud;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px}
+.pill{display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:7px 12px;box-shadow:0 5px 0 #2b1a3d22;font-size:15px;white-space:nowrap}
+.pill svg{width:24px;flex:none}.pill b{font-size:19px;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:12px;border-radius:6px;background:#2b1a3d14;overflow:hidden;position:relative}.bar i{position:absolute;inset:0;border-radius:6px;transform-origin:0 50%;background:#8fa2ff;transform:scaleX(0)}
+#sbar{background:var(--mint);transition:background-color .3s}#sbar.low{background:var(--red)}
+.stage{grid-area:stage;position:relative;width:min(100%,560px,calc((100dvh - 340px)*1.25));border-radius:30px;overflow:hidden;box-shadow:0 10px 0 #2b1a3d2e;touch-action:manipulation;cursor:pointer}
+.stage svg{display:block;width:100%;height:auto}
+.stage.shake{animation:shake .45s}@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.toast{position:absolute;left:50%;top:12px;transform:translate(-50%,-20px) scale(.8);opacity:0;background:#fff;border-radius:18px;padding:8px 16px;font-size:16px;line-height:1.35;box-shadow:0 5px 0 #2b1a3d33;width:max-content;max-width:88%;text-align:center;pointer-events:none;transition:transform .4s var(--sp),opacity .25s}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}.toast.bad{background:#ffe0e5}.toast.good{background:#fff3cf}
+.chips{grid-area:chips;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:560px;padding-top:6px}
+.chip{position:relative;background:#fff;border-radius:18px;padding:8px 10px 10px;box-shadow:0 5px 0 #2b1a3d22;display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;transition:transform .3s var(--sp),box-shadow .3s,background-color .3s}
+.chip svg{width:26px;grid-row:span 2}.chip b{font-size:16px;line-height:1.2}.chip small{color:var(--mut);font-size:12px;line-height:1.2}
+.chip .bar{grid-column:1/-1;margin-top:7px;height:10px}
+.chip.on{transform:translateY(-4px);box-shadow:0 9px 0 #2b1a3d33,inset 0 0 0 3px var(--ink)}
+.chip.on::after,.chip.hurt::after{content:attr(data-on);position:absolute;right:8px;top:-11px;background:var(--ink);color:#fff;font-size:12px;line-height:1.6;border-radius:10px;padding:0 8px}
+.chip.hurt{background:#ffe0e5}.chip.hurt::after{content:attr(data-hurt);background:var(--red)}
+.chip.warn .bar{animation:blink .5s steps(2) infinite}@keyframes blink{50%{opacity:.35}}
+.ctl{grid-area:ctl;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:560px}
+.roll{white-space:nowrap;padding:9px 12px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);--e:var(--gd);font-size:19px;min-height:58px;border-radius:20px;-webkit-text-stroke:.03em}.roll svg{width:24px;flex:none}
+@media (min-width:900px) and (min-aspect-ratio:4/3){
+ main{grid-template-columns:auto 310px;grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:"stage ." "stage hud" "stage chips" "stage ctl" "stage .";justify-content:center;align-content:center;align-items:center;column-gap:26px;row-gap:16px}
+ .stage{width:min(calc(100vw - 380px),calc((100dvh - 100px)*1.25),780px)}
+ .hud,.chips{grid-template-columns:1fr;max-width:none}.chips{gap:14px;padding-top:4px}.ctl{max-width:none}
+}
+/* overlay card for start and end */
+.ov{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 84%,transparent);overflow:auto;transition:opacity .35s}
+.ov[hidden]{display:grid;opacity:0;pointer-events:none}
+.card{background:#fff;border-radius:32px;box-shadow:0 10px 0 #2b1a3d26;padding:clamp(20px,4vw,34px);width:min(100%,720px);animation:pop .5s var(--sp)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.9)}}
+.intro{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,3vw,30px);align-items:center}
+.intro .art svg{width:100%;display:block;overflow:visible}
+.how{display:grid;gap:8px;margin:4px 0 18px}.how div{display:flex;gap:10px;align-items:center;background:#f6eefb;border-radius:14px;padding:7px 12px;font-size:15px;line-height:1.35}.how svg{width:28px;flex:none}
+.stars{display:flex;justify-content:center;gap:8px;margin:-4px 0 6px}.stars svg{width:clamp(54px,10vw,72px);overflow:visible;animation:star .6s var(--sp) both}.stars svg:nth-child(2){animation-delay:.18s}.stars svg:nth-child(3){animation-delay:.36s}
+@keyframes star{from{transform:scale(0) rotate(-40deg)}}
+.end{text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}.stats div{background:#f6eefb;border-radius:18px;padding:8px 6px}.stats b{display:block;font-size:28px;line-height:1.2}.stats small{color:var(--mut)}
+.think{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;text-align:left}.think div{display:flex;gap:10px;align-items:center;background:#fff3cf;border-radius:18px;padding:10px 12px;font-size:15px;line-height:1.4}.think svg{width:44px;flex:none}
+.goq{font-size:20px;-webkit-text-stroke:.03em;margin:0 0 14px}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.note{display:block;margin-top:12px;color:var(--mut);font-size:13px}
+@media (max-width:620px){.intro{grid-template-columns:1fr}.intro .art{max-width:200px;margin:0 auto -8px}.think{grid-template-columns:1fr}.card h1{font-size:30px}.logo{font-size:19px}}
+@media (max-height:640px){.intro .art{max-width:150px}}
+/* svg bits */
+.tw{animation:tw 2.6s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+.zz{font-family:Huninn,"Arial Rounded MT Bold",sans-serif;font-size:22px;fill:#fff;stroke:#2b1a3d;stroke-width:1.2px;paint-order:stroke;animation:zz 2.4s ease-out forwards}@keyframes zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(26px,-52px)}}
+.cloud{animation:drift 26s linear infinite}@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(460px)}}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body data-s="start">
+<header>
+ <div class="logo"><svg viewBox="-80 -100 168 170" id="logoArt"></svg><span data-t="ttl"></span></div>
+ <div class="hr">
+  <button class="ic" id="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1a3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2b1a3d"/><path id="sw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="sx" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  <div class="lg"><button data-l="zh">中</button><button data-l="en">EN</button></div>
+ </div>
+</header>
+<main>
+ <div class="hud">
+  <div class="pill"><svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 13A7.5 7.5 0 0 1 15 3z" fill="#ffd45a" stroke="#2b1a3d" stroke-width="2" stroke-linejoin="round"/></svg><b id="clk">22:00</b><span class="bar"><i id="tbar"></i></span></div>
+  <div class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#bfe8d4" stroke="#2b1a3d" stroke-width="2"/><text x="5" y="17" font-size="11" fill="#2b1a3d" font-family="Huninn,sans-serif">Zz</text></svg><span data-t="sleep"></span><span class="bar"><i id="sbar"></i></span></div>
+ </div>
+ <div class="stage" id="stage">
+  <svg id="sv" viewBox="0 0 400 320" role="img" aria-label="Mochi on the bed">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk0" offset="0" stop-color="#262560"/><stop id="sk1" offset="1" stop-color="#4a3f8f"/></linearGradient>
+    <radialGradient id="mb" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#fff6f1"/><stop offset="1" stop-color="#f6dfe6"/></radialGradient>
+    <clipPath id="fc"><path id="foamClip"/></clipPath>
+   </defs>
+   <rect width="400" height="320" fill="url(#sky)"/>
+   <g id="stars"></g>
+   <g class="cloud" style="animation-delay:-6s"><path d="M0 64a14 14 0 0 1 24-10 18 18 0 0 1 32 4 12 12 0 0 1 4 22H2a12 12 0 0 1-2-16z" fill="#ffffff24"/></g>
+   <g class="cloud" style="animation-delay:-19s;animation-duration:34s"><path d="M0 102a12 12 0 0 1 20-8 15 15 0 0 1 27 3 10 10 0 0 1 3 19H2a10 10 0 0 1-2-14z" fill="#ffffff1c"/></g>
+   <g id="moon"><circle r="17" fill="#ffe27a" stroke="#2b1a3d" stroke-width="3"/><circle cx="7" cy="-8" r="3" fill="#f5c74a"/><path d="M-9 0q3 3 6 0M3 0q3 3 6 0" stroke="#2b1a3d" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="-10" cy="6" rx="3" ry="2" fill="#ff9ab5"/><ellipse cx="10" cy="6" rx="3" ry="2" fill="#ff9ab5"/></g>
+   <rect y="292" width="400" height="28" fill="#3a2f78"/><ellipse cx="200" cy="305" rx="160" ry="11" fill="#5c4bb0"/>
+   <path d="M62 262V150Q62 106 110 104Q200 70 290 104Q338 106 338 150V262Z" fill="#f6b98a" stroke="#2b1a3d" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M84 150Q86 124 116 122Q200 94 284 122Q314 124 316 150V166H84Z" fill="#f9cba3"/>
+   <path d="M200 112c-6-8-19-4-15 6 3 6 15 13 15 13s12-7 15-13c4-10-9-14-15-6z" fill="#ff9ab5" stroke="#2b1a3d" stroke-width="3"/>
+   <rect x="44" y="132" width="20" height="150" rx="8" fill="#e79a62" stroke="#2b1a3d" stroke-width="4"/><rect x="336" y="132" width="20" height="150" rx="8" fill="#e79a62" stroke="#2b1a3d" stroke-width="4"/>
+   <circle cx="54" cy="124" r="11" fill="#ffb01f" stroke="#2b1a3d" stroke-width="4"/><circle cx="346" cy="124" r="11" fill="#ffb01f" stroke="#2b1a3d" stroke-width="4"/>
+   <path d="M96 232Q92 186 128 180H272Q308 186 304 232Z" fill="#fff" stroke="#2b1a3d" stroke-width="4" stroke-linejoin="round"/><path d="M118 196Q122 188 134 187" stroke="#e8e0f4" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <rect x="66" y="282" width="16" height="14" rx="4" fill="#d98a52" stroke="#2b1a3d" stroke-width="4"/><rect x="318" y="282" width="16" height="14" rx="4" fill="#d98a52" stroke="#2b1a3d" stroke-width="4"/>
+   <rect x="44" y="256" width="312" height="30" rx="12" fill="#e79a62" stroke="#2b1a3d" stroke-width="4"/>
+   <g id="board"><rect x="50" y="230" width="300" height="32" rx="8" fill="#d9e0f2" stroke="#2b1a3d" stroke-width="4"/><path d="M110 236v20M170 236v20M230 236v20M290 236v20" stroke="#aab4d4" stroke-width="3" stroke-linecap="round"/></g>
+   <g id="foam" opacity="0"><path id="foamP" fill="#ffe48a" stroke="#2b1a3d" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#fc)" fill="#f5c94e"><circle cx="80" cy="250" r="5"/><circle cx="116" cy="256" r="3.5"/><circle cx="148" cy="248" r="3"/><circle cx="252" cy="255" r="4.5"/><circle cx="288" cy="247" r="3.5"/><circle cx="322" cy="254" r="4"/><circle cx="200" cy="258" r="3.5"/></g></g>
+   <ellipse id="glow" cx="200" cy="230" rx="16" ry="6" fill="#ff4f64" opacity="0"/>
+   <g id="mw"><g id="ms"><g id="mr"></g></g></g>
+   <g id="fx"></g>
+   <g id="parcel" style="display:none;cursor:pointer">
+    <g class="bob"><circle r="58" cy="0" fill="#fff" opacity="0"/><path d="M-30 -36a30 26 0 0 1 60 0z" fill="#ff9ab5" stroke="#2b1a3d" stroke-width="3.5" stroke-linejoin="round"/><path d="M-10 -36a10 26 0 0 1 20 0" fill="#ffc3d3" stroke="#2b1a3d" stroke-width="2.5"/><path d="M-28 -36L-18 0M28 -36L18 0M0 -36V0" stroke="#2b1a3d" stroke-width="2"/>
+    <rect x="-28" y="0" width="56" height="38" rx="8" fill="#ffe48a" stroke="#2b1a3d" stroke-width="3.5"/><text id="ptx" x="0" y="25" text-anchor="middle" font-size="14" font-family="Huninn,sans-serif" fill="#2b1a3d"></text></g>
+   </g>
+  </svg>
+  <div class="toast" id="toast"></div>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div class="ctl">
+  <button class="roll" id="rl"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span data-t="rl"></span></button>
+  <button class="roll" id="rr"><span data-t="rr"></span><svg viewBox="0 0 24 24" fill="none" stroke="#2b1a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+ </div>
+</main>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
 <script>
-'use strict';
-const $=s=>document.querySelector(s),W=$('#w');
-const Q=new URLSearchParams(location.search);
-let LANG=Q.get('lang')==='en'?'en':'zh',SOUND=true;
-const L=(zh,en)=>LANG==='zh'?zh:en,INK='#2b1a3d';
-const STEPS=['start','bed','night','finish'];
-const X=()=>({s:0,bed:null,dropped:{board:0,foam:0},night:null,res:null,mood:'',say:null});let x=X();
+{
+const $=i=>document.getElementById(i),H=document.documentElement,NS='http://www.w3.org/2000/svg';
+let lang=localStorage.getItem('mochi-lang')||'zh';const L=(e,z)=>lang==='en'?e:z;
+const TX={ttl:["Mochi's Night","麻糬的一夜"],sleep:['Sleep','睡眠'],rl:['Roll left','往左滾'],rr:['Roll right','往右滾'],box:['FOAM','泡棉']};
+// tuning for a teaching model (simplified): seconds for a spot to go from pink to red
+const DUR=40,FOAM_AT=13,FOAM_AUTO=7,FILL_BOARD=4.6,FILL_FOAM=11,REC=3.2,REGEN=3,ROLL_COST=12,RUSH_COST=8;
+const PARTS=[{e:'Left side',z:'左側',se:'hip',sz:'髖部'},{e:'Bottom',z:'屁屁',se:'tailbone',sz:'薦骨'},{e:'Right side',z:'右側',se:'hip',sz:'髖部'}];
+const ANG=[125,90,55],PR=52; // spot positions on Mochi, degrees before rolling
 
-/* ---------- sound ---------- */
-let AC=null;const ac=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
-function tone(f,d=.12,type='triangle',v=.07,f2=null,dl=0){if(!SOUND)return;const a=ac();if(!a)return;const t=a.currentTime+dl,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
-const play=k=>({tap:()=>tone(620,.07),drop:()=>tone(700,.35,'sine',.07,160),land:()=>{tone(150,.18,'sine',.12,90);tone(420,.12,'triangle',.04,null,.05)},boing:()=>tone(220,.35,'sine',.09,520),
-roll:()=>tone(300,.22,'sine',.06,600),ouch:()=>{tone(520,.12,'square',.04,300);tone(300,.2,'square',.04,180,.1)},tick:()=>tone(1200,.03,'sine',.03),go:()=>tone(880,.25,'triangle',.07),cnt:()=>tone(520,.12,'triangle',.07),
-win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.07,null,i*.11)),star:()=>tone(990,.18,'triangle',.06),warn:()=>tone(760,.08,'sine',.04)}[k]||(()=>{}))();
-const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+function mochi(o={}){
+ const f=o.face||'S',hd=k=>f!==k?' display="none"':'';
+ let s=`<circle r="64" fill="url(#mb)" stroke="#2b1a3d" stroke-width="4"/><path d="M-42 -36a52 52 0 0 1 26-22" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <ellipse cx="-31" cy="6" rx="10" ry="6" fill="#ff9ab5" opacity=".75"/><ellipse cx="31" cy="6" rx="10" ry="6" fill="#ff9ab5" opacity=".75"/>
+ <g class="fS"${hd('S')}><path d="M-30 -8q8 7 16 0M14 -8q8 7 16 0M-5 12q5 4 10 0" stroke="#2b1a3d" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ <g class="fA"${hd('A')}><circle cx="-21" cy="-7" r="6" fill="#2b1a3d"/><circle cx="21" cy="-7" r="6" fill="#2b1a3d"/><circle cx="-19" cy="-9" r="2" fill="#fff"/><circle cx="23" cy="-9" r="2" fill="#fff"/><path d="M-6 14q6-5 12 0" stroke="#2b1a3d" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ <g class="fO"${hd('O')}><path d="M-31 -14l13 6-13 6M31 -14l-13 6 13 6M-9 16q4.5-6 9 0q4.5 6 9 0" stroke="#2b1a3d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g class="fH"${hd('H')}><path d="M-30 -4q8-9 16 0M14 -4q8-9 16 0" stroke="#2b1a3d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-10 8q10 14 20 0z" fill="#ff7aa2" stroke="#2b1a3d" stroke-width="3.5" stroke-linejoin="round"/></g>`;
+ if(o.spots)ANG.forEach(a=>{const x=PR*Math.cos(a*Math.PI/180),y=PR*Math.sin(a*Math.PI/180);
+  s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="sp" r="11" fill="#ffd3df" stroke="#2b1a3d" stroke-width="3"/><g class="bd" display="none" transform="rotate(${a-90})"><rect x="-17" y="-7" width="34" height="14" rx="6" fill="#ffe2b8" stroke="#2b1a3d" stroke-width="2.5"/><rect x="-6" y="-5.8" width="12" height="11.6" fill="#f7c98f"/><circle cx="-11" cy="0" r="1.4" fill="#c98a4a"/><circle cx="11" cy="0" r="1.4" fill="#c98a4a"/></g></g>`});
+ s+=`<path d="M-56 -30C-52 -84 18 -100 52 -72C70 -58 80 -40 84 -22" fill="#8fa2ff" stroke="#2b1a3d" stroke-width="4" stroke-linejoin="round"/><path d="M-8 -82q10 2 16 16M24 -78q8 6 12 18" stroke="#b7c3ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M-58 -28Q0 -60 58 -38" stroke="#2b1a3d" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M-58 -28Q0 -60 58 -38" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <circle cx="84" cy="-20" r="11" fill="#fff" stroke="#2b1a3d" stroke-width="3.5"/>`;
+ return s;
+}
+const MR=$('mr');MR.innerHTML=mochi({spots:true});$('logoArt').innerHTML=mochi();
+const SP=[...MR.querySelectorAll('.sp')],BD=[...MR.querySelectorAll('.bd')],FACE={S:MR.querySelector('.fS'),A:MR.querySelector('.fA'),O:MR.querySelector('.fO'),H:MR.querySelector('.fH')};
+{const g=$('stars');for(let i=0;i<26;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',(Math.random()*400).toFixed(0));c.setAttribute('cy',(Math.random()*190).toFixed(0));c.setAttribute('r',(Math.random()*1.6+.8).toFixed(1));c.setAttribute('fill','#fff');c.setAttribute('class','tw');c.style.animationDelay=(-Math.random()*3).toFixed(2)+'s';g.appendChild(c)}}
+$('chips').innerHTML=PARTS.map((p,i)=>`<div class="chip" id="c${i}"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="#ffd3df" stroke="#2b1a3d" stroke-width="3"/></svg><b data-p="${i}"></b><small data-q="${i}"></small><span class="bar"><i></i></span></div>`).join('');
+const CH=PARTS.map((_,i)=>$('c'+i)),CB=CH.map(c=>c.querySelector('.bar i')),CD=CH.map(c=>c.querySelector('circle'));
 
-/* ---------- art ---------- */
-// host: a sleepy moon in a nightcap
-const HOST=`<svg class="host" viewBox="0 0 96 96" aria-hidden="true"><g class="bd"><path d="M22 34Q30 4 66 12q10 3 14 12-28-6-58 10z" fill="#7c6cf0"/><circle cx="83" cy="25" r="7" fill="#fff"/><circle cx="48" cy="56" r="34" fill="#ffd95c"/><circle cx="48" cy="56" r="34" fill="none" stroke="#f0b72f" stroke-width="3"/><circle cx="31" cy="73" r="5" fill="#f0b72f" opacity=".5"/><circle cx="66" cy="40" r="3.5" fill="#f0b72f" opacity=".5"/><path d="M18 40Q48 22 78 40" fill="none" stroke="#5b4bd6" stroke-width="7" stroke-linecap="round"/>
-<g fill="${INK}"><ellipse cx="37" cy="56" rx="3.6" ry="4.4"/><ellipse cx="59" cy="56" rx="3.6" ry="4.4"/></g><g fill="#ff8fa8" opacity=".7"><ellipse cx="28" cy="64" rx="5" ry="3"/><ellipse cx="68" cy="64" rx="5" ry="3"/></g>
-<g fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"><path class="m m0" d="M43 66q5 4 10 0"/><path class="m m1" d="M40 64q8 10 16 0"/><path class="m m2" d="M42 70q6-5 12 0"/></g></g></svg>`;
-// Mochi seen from the side (bed step and title)
-const mochiSide=(face='sleep')=>`<ellipse cx="0" cy="0" rx="46" ry="34" fill="#fffaf5" stroke="${INK}" stroke-width="3.5"/><path d="M-30-26q22-16 52-4 8-16 22-12-10 4-9 14" fill="#ff9ab5" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="46" cy="-22" r="6" fill="#fff" stroke="${INK}" stroke-width="2.5"/>
-${face==='sleep'?`<path d="M-18-2q5 4 10 0M8-2q5 4 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="10" rx="3" ry="2.4" fill="${INK}"/>`:face==='ouch'?`<path d="M-18-6l8 4-8 4M18-6l-8 4 8 4" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6 12q6-6 12 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<path d="M-18 0q5-6 10 0M8 0q5-6 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-6 8q6 7 12 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`}
-<g fill="#ff8fa8" opacity=".65"><ellipse cx="-26" cy="8" rx="6" ry="3.5"/><ellipse cx="26" cy="8" rx="6" ry="3.5"/></g>`;
-const LOGO=`<circle cx="30" cy="34" r="22" fill="#fffaf5" stroke="${INK}" stroke-width="3"/><path d="M12 22q16-14 34-4 6-10 14-6-7 3-6 9" fill="#ff9ab5" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 36q3.5 3 7 0M33 36q3.5 3 7 0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/><g fill="#ff8fa8" opacity=".7"><ellipse cx="17" cy="42" rx="4" ry="2.4"/><ellipse cx="43" cy="42" rx="4" ry="2.4"/></g>`;
-const STAR=on=>`<svg viewBox="0 0 24 24" class="${on?'on':''}"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="${on?'#ffb01f':'#ffffff80'}" stroke="${on?'#c97a00':'#2b1a3d33'}" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
-const SND=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="${INK}"/>${on?`<path d="M16 8.5q2.5 3.5 0 7M18.5 6q4.5 6 0 12" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<path d="M16 9l5 6M21 9l-5 6" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`}</svg>`;
+const STOPS=[[0,[255,211,223]],[.45,[255,150,170]],[.75,[255,79,100]],[1,[176,33,63]]];
+function col(v){v=Math.max(0,Math.min(1,v));for(let i=1;i<STOPS.length;i++)if(v<=STOPS[i][0]){const[a,ca]=STOPS[i-1],[b,cb]=STOPS[i],t=(v-a)/(b-a);return`rgb(${ca.map((x,j)=>Math.round(x+(cb[j]-x)*t)).join(',')})`}return'rgb(176,33,63)'}
+const mix=(a,b,t)=>'#'+a.match(/\w\w/g).map((h,i)=>Math.round(parseInt(h,16)+(parseInt(b.match(/\w\w/g)[i],16)-parseInt(h,16))*t).toString(16).padStart(2,'0')).join('');
 
-/* ---------- shell ---------- */
-function bg(){const b=$('#bg');b.innerHTML=Array.from({length:16},(_,i)=>{const s=30+(i*37)%90;return`<i style="left:${(i*61)%100}%;top:${(i*43+7)%100}%;width:${s}px;height:${s}px;animation-delay:${-(i*.7)}s"></i>`}).join('')}
-function shell(){
-  const s=STEPS[x.s];document.body.dataset.s=s;$('#tc').content=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#ffc9d9';
-  $('#nm').textContent=L('麻糬的一夜','Mochi’s Night');$('#lo').innerHTML=LOGO;
-  $('#lz').className=LANG==='zh'?'on':'';$('#le').className=LANG==='en'?'on':'';$('#snd').innerHTML=SND(SOUND);$('#snd').setAttribute('aria-label',L('音效','Sound'));
-  $('#st').style.setProperty('--n',STEPS.length);$('#st').innerHTML=STEPS.map((_,i)=>`<i class="${i<x.s?'d':i===x.s?'c':''}"></i>`).join('');
-  $('#bk').style.visibility=x.s===0||x.s===3?'hidden':'visible';
-  const nx=$('#nx');nx.style.visibility=x.s===3?'hidden':'visible';
-  nx.textContent=x.s===0?L('開始玩','Play'):x.s===2&&x.night&&x.night.done?L('看結果','See result'):L('下一步','Next');
-  nx.disabled=(x.s===1&&!x.bed)||(x.s===2&&!(x.night&&x.night.done));
-}
-function talk(head,body,mood=''){return`<div class="talk ${mood}" id="tk">${HOST}<div class="bub" id="bb"><b class="h">${head}</b>${body?`<p>${body}</p>`:''}</div></div>`}
-function say(head,body,mood=''){const tk=$('#tk');if(!tk)return;tk.className='talk '+mood+' tlk';const bb=$('#bb');bb.innerHTML=`<b class="h">${head}</b>${body?`<p>${body}</p>`:''}`;bb.style.animation='none';void bb.offsetWidth;bb.style.animation='';clearTimeout(say.t);say.t=setTimeout(()=>tk.classList.remove('tlk'),1400)}
-function go(n){if(x.night&&x.night.raf)cancelAnimationFrame(x.night.raf);if(n===2&&x.night&&!x.night.done)x.night=null;x.s=n;render();$('#m').scrollTop=0}
-function render(){shell();[start,bed,night,finish][x.s]()}
+let AC=null,mute=localStorage.getItem('mochi-mute')==='1';
+function tone(f0,f1,d,type='sine',vol=.18,delay=0){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const SFX={roll:()=>{tone(260,520,.16,'sine',.2);tone(520,780,.1,'triangle',.08,.08)},no:()=>tone(200,150,.12,'square',.05),warn:()=>{tone(880,880,.07,'triangle',.12);tone(880,880,.07,'triangle',.12,.12)},hurt:()=>tone(330,110,.35,'sawtooth',.1),poof:()=>{tone(900,300,.25,'triangle',.15);tone(500,1000,.2,'sine',.1,.1)},drop:()=>tone(700,900,.12,'sine',.1),star:i=>tone([660,880,1100][i],[666,889,1111][i],.3,'sine',.18),win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,f,.22,'triangle',.12,i*.1))};
+function setMute(m){mute=m;localStorage.setItem('mochi-mute',m?'1':'0');$('sw').style.display=m?'none':'';$('sx').style.display=m?'':'none'}
+$('snd').onclick=()=>{setMute(!mute);SFX.roll()};setMute(mute);
 
-/* ---------- 0 start ---------- */
-function start(){
-  W.innerHTML=`<div class="hero pop"><div><h1>${L('麻糬的一夜','Mochi’s Night')}</h1><p>${L('麻糬今晚生病了，睡著後不會自己翻身。<br>你能陪他平安睡到天亮嗎？','Mochi is ill tonight and cannot turn over in sleep.<br>Can you help Mochi sleep safely until morning?')}</p><p><small>${L('約 90 秒 · 只玩一次 · 不收集任何資料','About 90 seconds · one round · no data collected')}</small></p></div>
-  <div class="scene"><svg viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="268" rx="170" ry="18" fill="#2b1a3d18"/><rect x="40" y="200" width="320" height="58" rx="22" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M40 222h320" stroke="#ffd0dc" stroke-width="10"/><rect x="52" y="152" width="96" height="52" rx="24" fill="#cfe9ff" stroke="${INK}" stroke-width="4"/>
-  <g class="wob"><g transform="translate(200 150) scale(1.9)">${mochiSide('sleep')}</g></g><path d="M100 214q100-34 230-8v40H100z" fill="#9fd0ff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><g fill="#fff" opacity=".8"><circle cx="150" cy="226" r="6"/><circle cx="210" cy="218" r="6"/><circle cx="270" cy="226" r="6"/><circle cx="310" cy="216" r="5"/></g>
-  <g fill="${INK}" font-size="30" font-family="Huninn,Arial Rounded MT Bold,sans-serif"><text class="z" x="290" y="80">z</text><text class="z z2" x="300" y="70" font-size="24">z</text><text class="z z3" x="310" y="62" font-size="18">z</text></g></svg></div></div>`;
-}
+let G,A={},foamK=0,face='S',parts=[],hintDone={};
+function reset(){G={run:false,t:0,p:0,v:[0,0,0],inj:[false,false,false],sleep:85,sum:0,rolls:0,last:-9,foam:false,parcel:null,wake:0,ouch:0,warned:-1,zt:.5};foamK=0;face='S';
+ Object.assign(A,{x:200,a:0,y:166,s:0,vx:0,va:0,vy:0,vs:0});hintDone={};parts.forEach(q=>q.el.remove());parts=[];$('fx').innerHTML='';
+ BD.forEach(b=>b.setAttribute('display','none'));CH.forEach(c=>c.classList.remove('hurt','on','warn'));$('parcel').style.display='none'}
+const ld=()=>G.p+1;
 
-/* ---------- 1 pick a bed ---------- */
-const BEDS={board:{zh:'硬板床',en:'Hard board',area:.22,pres:.92,col:'#ff4f64'},foam:{zh:'泡棉床',en:'Foam bed',area:.82,pres:.34,col:'#39c38b'}};
-function bedSvg(k){
-  const foam=k==='foam';
-  return`<svg viewBox="0 -36 200 186" aria-hidden="true"><ellipse cx="100" cy="140" rx="86" ry="7" fill="#2b1a3d14"/>
-  ${foam?`<path id="fs-${k}" d="${foamPath(0)}" fill="#ffe08a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><g fill="#f5c84a" id="fd-${k}">${[34,62,138,166].map(c=>`<circle cx="${c}" cy="116" r="4"/>`).join('')}</g>`
-  :`<rect x="14" y="96" width="172" height="36" rx="8" fill="#c99a6b" stroke="${INK}" stroke-width="3"/><path d="M26 108h40M80 118h50M140 106h32" stroke="#a87a4d" stroke-width="3" stroke-linecap="round"/>`}
-  <g class="mochi" id="mc-${k}" style="transform:translateY(-36px)"><g id="mq-${k}" transform="translate(100 ${foam?70:62})">${mochiSide('sleep')}</g></g>
-  <path id="ct-${k}" d="" fill="none" stroke="${BEDS[k].col}" stroke-width="6" stroke-linecap="round" opacity="0"/></svg>`;
-}
-const foamPath=d=>{let s='M14 132 L14 96 ';for(let i=0;i<=40;i++){const X0=14+172*i/40,y=96+d*Math.exp(-Math.pow((X0-100)/44,2));s+=`L${X0.toFixed(1)} ${y.toFixed(1)} `}return s+'L186 132 Z'};
-function bed(){
-  W.innerHTML=`<div class="lay"><div>${talk(L('先幫麻糬挑一張床！','First, pick a bed for Mochi!'),L('點一下床，讓麻糬躺上去。兩張都可以試試看。','Tap a bed to drop Mochi on it. Try both!'))}</div>
-  <div class="stage pop"><div class="beds">${['board','foam'].map(k=>`<button class="card ${x.bed===k?'sel':''} ${x.dropped[k]?'dn':''}" id="bd-${k}"><span class="nm">${L(BEDS[k].zh,BEDS[k].en)}<em>${L('今晚睡這張','Tonight')}</em></span>${bedSvg(k)}
-  <span class="mb"><span>${L('接觸面積','Contact area')}</span><span class="mt"><i style="background:#7fb8ff"></i></span><span>${L('壓力','Pressure')}</span><span class="mt"><i style="background:${BEDS[k].col}"></i></span></span><span class="tap">${L('👆 點我放下麻糬','👆 Tap to drop Mochi')}</span></button>`).join('')}</div></div></div>`;
-  ['board','foam'].forEach(k=>{$('#bd-'+k).onclick=()=>drop(k);if(x.dropped[k])land(k,true)});
-}
-function land(k,instant){
-  const foam=k==='foam',mc=$('#mc-'+k),mq=$('#mq-'+k),ct=$('#ct-'+k),card=$('#bd-'+k);
-  mc.style.transition=instant?'none':'';mc.style.transform='translateY(0)';card.classList.add('dn');
-  const bars=card.querySelectorAll('.mt i');bars[0].style.transform=`scaleX(${BEDS[k].area})`;bars[1].style.transform=`scaleX(${BEDS[k].pres})`;
-  const finish=()=>{if(foam){mq.setAttribute('transform','translate(100 84)');ct.setAttribute('d','M60 104 Q100 128 140 104')}else{mq.setAttribute('transform','translate(100 64) scale(1.06 .94)');ct.setAttribute('d','M84 96 L116 96')}ct.style.opacity=1;ct.style.transition='opacity .4s'};
-  if(instant){if(foam)$('#fs-'+k).setAttribute('d',foamPath(20));finish();return}
-  setTimeout(()=>{play(foam?'land':'boing');buzz(foam?20:40);let t0=null;
-    const step=ts=>{t0=t0||ts;const u=Math.min(1,(ts-t0)/500),e=1-Math.pow(1-u,3);
-      if(foam){$('#fs-'+k).setAttribute('d',foamPath(20*e));mq.setAttribute('transform',`translate(100 ${70+14*e})`)}
-      else{const sq=Math.sin(u*Math.PI)*.12;mq.setAttribute('transform',`translate(100 ${62+2*u}) scale(${1+sq} ${1-sq})`)}
-      if(u<1)requestAnimationFrame(step);else finish()};requestAnimationFrame(step)},380);
-}
-function drop(k){
-  ac();x.bed=k;const first=!x.dropped[k];x.dropped[k]=1;
-  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.id==='bd-'+k));shell();
-  if(first){play('drop');land(k)}else play('tap');
-  const both=x.dropped.board&&x.dropped.foam;
-  setTimeout(()=>{
-    if(k==='board')say(L('硬板床：只有一小塊碰到床！','Hard board: only a small patch touches!'),L('重量全擠在那一小塊，壓力很大。','All the weight squeezes into that patch, so the pressure is high.')+(both?' '+L('今晚要睡哪張？選好就按「下一步」。','Which bed tonight? Pick one, then tap Next.'):' '+L('試試另一張？','Try the other one?')),'sad');
-    else say(L('泡棉床：麻糬陷下去了！','Foam: Mochi sinks in!'),L('碰到床的面積變大，同樣的重量分散開來，壓力就變小。','A bigger area touches the bed, so the same weight spreads out and the pressure drops.')+(both?' '+L('今晚要睡哪張？選好就按「下一步」。','Which bed tonight? Pick one, then tap Next.'):' '+L('也試試硬板床？','Try the board too?')),'happy');
-  },first?950:50);
-}
+let toastT=0;
+function toast(e,z,kind=''){const t=$('toast');t.textContent=L(e,z);t.className='toast show '+kind;clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',2800)}
+function once(k,e,z,kind){if(hintDone[k])return;hintDone[k]=1;toast(e,z,kind)}
 
-/* ---------- 2 the night ---------- */
-// teaching numbers: seconds of play for a spot to fill up, by bed
-const NIGHT=34,FILL={board:{S:3.6,H:4.6},foam:{S:8.5,H:10.5}},REST=7,TURN_COST=8,SORE_COST=12;
-const SPOTS={R:{x:120,y:200,zh:'右髖',en:'R hip'},S:{x:160,y:236,zh:'薦骨',en:'Sacrum'},L:{x:200,y:200,zh:'左髖',en:'L hip'}};
-const LOADS={R:'R',B:'S',L:'L'};
-function poseIcon(p){const r=p==='R'?-28:p==='L'?28:0;return`<svg viewBox="-30 -18 60 36" aria-hidden="true"><rect x="-28" y="9" width="56" height="6" rx="3" fill="#cfe9ff" stroke="${INK}" stroke-width="2"/>${p!=='B'?`<path d="M${p==='R'?6:-6} 9 L${p==='R'?24:-24} 9 L${p==='R'?14:-14} -4Z" fill="#ffd95c" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`:''}<g transform="translate(0 ${p==='B'?-1:-3}) rotate(${r})"><ellipse rx="17" ry="10" fill="#fffaf5" stroke="${INK}" stroke-width="2.4"/><circle cx="${p==='R'?-9:p==='L'?9:0}" cy="${p==='B'?6:5}" r="3.2" fill="#ff4f64"/></g></svg>`}
-function room(){
-  const gauges=Object.entries(SPOTS).map(([k,s])=>`<g class="gz" id="g${k}" transform="translate(${s.x} ${s.y})"><circle r="19" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle class="ring" id="r${k}" r="13" fill="none" stroke="#39c38b" stroke-width="8" stroke-dasharray="0 82" transform="rotate(-90)"/><text y="36" text-anchor="middle" font-size="13" fill="${INK}" font-family="Huninn,Arial Rounded MT Bold,sans-serif" stroke="#fff" stroke-width="4" paint-order="stroke">${L(s.zh,s.en)}</text><g id="sr${k}" opacity="0"><rect x="-13" y="-5" width="26" height="10" rx="5" fill="#ffc0cf" stroke="${INK}" stroke-width="2" transform="rotate(-35)"/><rect x="-13" y="-5" width="26" height="10" rx="5" fill="#ffc0cf" stroke="${INK}" stroke-width="2" transform="rotate(35)"/></g></g>`).join('');
-  return`<svg viewBox="0 0 320 330" aria-hidden="true"><defs><clipPath id="win"><rect x="214" y="16" width="84" height="64" rx="12"/></clipPath></defs>
-  <rect x="214" y="16" width="84" height="64" rx="12" fill="#1f1d4a" stroke="#ffffff55" stroke-width="3"/><g clip-path="url(#win)"><circle id="sky" cx="256" cy="48" r="13" fill="#ffd95c"/></g><path d="M256 16v64M214 48h84" stroke="#ffffff55" stroke-width="3"/>
-  <rect x="58" y="30" width="204" height="290" rx="26" fill="#d99c6a" stroke="${INK}" stroke-width="4"/><rect x="70" y="44" width="180" height="264" rx="18" fill="${x.bed==='foam'?'#ffe08a':'#e8d2b8'}" stroke="${INK}" stroke-width="3"/>
-  ${x.bed==='foam'?`<g fill="#f5c84a" opacity=".8">${Array.from({length:24},(_,i)=>`<circle cx="${84+(i%6)*30}" cy="${60+Math.floor(i/6)*68+(i%2)*20}" r="5"/>`).join('')}</g>`:`<path d="M80 110h160M80 180h160M80 250h160" stroke="#cdb08f" stroke-width="3"/>`}
-  <rect x="112" y="56" width="96" height="40" rx="18" fill="#fff" stroke="${INK}" stroke-width="3"/>
-  <g id="mo"><path id="wdg" d="" fill="#ffd95c" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-   <g id="hd" transform="translate(160 86)"><circle r="30" fill="#fffaf5" stroke="${INK}" stroke-width="3.5"/><path d="M-26-12q20-24 50-6 8-12 18-8-9 4-8 12" fill="#ff9ab5" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><g id="fc"></g><g fill="#ff8fa8" opacity=".65"><ellipse cx="-17" cy="12" rx="5" ry="3"/><ellipse cx="17" cy="12" rx="5" ry="3"/></g></g>
-   <path d="M96 128q64-20 128 0v150q0 22-22 22h-84q-22 0-22-22z" fill="#9fd0ff" stroke="${INK}" stroke-width="3.5"/><path d="M96 150q64-18 128 0" stroke="#fff" stroke-width="8" fill="none" opacity=".7"/><g fill="#fff" opacity=".75"><circle cx="120" cy="180" r="5"/><circle cx="200" cy="176" r="5"/><circle cx="160" cy="270" r="5"/><circle cx="118" cy="272" r="4"/><circle cx="204" cy="280" r="4"/></g>
-   ${gauges}</g>
-  <g id="zz" fill="#fff" font-size="22" font-family="Huninn,Arial Rounded MT Bold,sans-serif"><text class="z" x="196" y="64">z</text><text class="z z2" x="206" y="54" font-size="17">z</text></g></svg>`;
+function roll(d){
+ if(!G.run)return;
+ const b=$(d<0?'rl':'rr');b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),120);
+ const np=Math.max(-1,Math.min(1,G.p+d));
+ if(np===G.p){A.va+=d*130;SFX.no();once('edge',"Mochi can't roll any further that way!",'這邊已經滾到底囉！');return}
+ const off=ld();if(G.v[off]>.3&&!G.inj[off])sparkle(off);
+ G.p=np;G.rolls++;
+ const rush=G.t-G.last<1.3;G.sleep=Math.max(0,G.sleep-ROLL_COST-(rush?RUSH_COST:0));G.last=G.t;G.wake=.8;G.warned=-1;
+ A.vs-=2.2;SFX.roll();
+ if(rush&&G.sleep<45)once('rush','Too many rolls! Mochi keeps waking up.','翻太勤了！麻糬一直被吵醒。','bad');
 }
-function faceSvg(m,p){const dx=p==='R'?-6:p==='L'?6:0;return m==='ouch'?`<path d="M${-14+dx}-2l7 4-7 4M${14+dx}-2l-7 4 7 4" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${-5+dx} 14q5-5 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`
- :m==='wake'?`<circle cx="${-10+dx}" cy="2" r="3.4" fill="${INK}"/><circle cx="${10+dx}" cy="2" r="3.4" fill="${INK}"/><path d="M${-4+dx} 13h8" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`
- :m==='meh'?`<path d="M${-15+dx} 2h9M${6+dx} 2h9" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M${-5+dx} 14q5-4 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`
- :m==='happy'?`<path d="M${-15+dx} 3q4.5-6 9 0M${6+dx} 3q4.5-6 9 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${-6+dx} 11q6 7 12 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`
- :`<path d="M${-15+dx} 1q4.5 4 9 0M${6+dx} 1q4.5 4 9 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="${dx}" cy="13" rx="2.6" ry="2.2" fill="${INK}"/>`}
-const NEW=()=>({t:0,pose:'B',g:{R:0,S:0,L:0},sore:{R:0,S:0,L:0},sores:0,sleep:100,turns:0,run:false,done:false,raf:0,last:0,face:'sleep',faceT:0,warned:{},sayT:0});
-function night(){
-  if(!x.night)x.night=NEW();const n=x.night;
-  W.innerHTML=`<div class="lay"><div>${talk(L('麻糬睡著了，不會自己翻身。','Mochi is asleep and cannot turn over.'),L('圈圈是骨頭附近的組織。壓太久會變紅；滿了就受傷。<br>快滿的時候幫他換姿勢，但每翻一次都會吵醒他一點。','Each ring is the tissue near a bone. Pressed too long, it turns red; full means injured.<br>Change his position before it fills, but every turn wakes him a little.'))}</div>
-  <div class="stage nt pop"><div class="hud"><span class="clk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff"/><path d="M12 7v5l3 2" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span id="ck">22:00</span></span><span class="prog"><i id="pg"></i></span><span class="slp">💤<span class="bar"><i id="sl" style="width:100%"></i></span></span></div>
-  <div class="room" id="rm">${room()}<div class="spl" id="spl"><button class="gold" id="lo2">${L('關燈，開始！','Lights out!')}</button><small>${L('紅圈快滿時，按下面的姿勢按鈕。','When a ring is nearly full, tap a position below.')}</small></div></div>
-  <div class="ctl">${['R','B','L'].map(p=>`<button id="p${p}" class="${n.pose===p?'on':''}">${poseIcon(p)}<span>${L({R:'右側躺',B:'平躺',L:'左側躺'}[p],{R:'Right side',B:'On back',L:'Left side'}[p])}</span></button>`).join('')}</div></div></div>`;
-  ['R','B','L'].forEach(p=>$('#p'+p).onclick=()=>turn(p));
-  $('#lo2').onclick=countdown;drawNight();
-  if(n.done){$('#spl').remove();endScene()}
-}
-function drawNight(){
-  const n=x.night;if(!n||!$('#rm'))return;
-  for(const k in SPOTS){const v=Math.min(100,n.g[k]),r=$('#r'+k),col=v<55?'#39c38b':v<80?'#ffb01f':'#ff4f64';r.setAttribute('stroke-dasharray',`${(v/100*81.7).toFixed(1)} 82`);r.setAttribute('stroke',col);$('#g'+k).classList.toggle('hot',v>=80);$('#sr'+k).setAttribute('opacity',n.sore[k]?1:0)}
-  const p=n.pose,mo=$('#mo');mo.style.transformOrigin='160px 200px';mo.style.transform=p==='R'?'translateX(-16px) rotate(-7deg) scaleX(.92)':p==='L'?'translateX(16px) rotate(7deg) scaleX(.92)':'none';
-  $('#wdg').setAttribute('d',p==='R'?'M222 140 L250 150 L248 280 L222 290Z':p==='L'?'M98 140 L70 150 L72 280 L98 290Z':'');
-  $('#fc').innerHTML=faceSvg(n.face,p);$('#zz').style.opacity=n.face==='sleep'&&n.run?1:0;
-  const h=22+n.t/NIGHT*8,hh=Math.floor(h)%24,mm=Math.floor((h%1)*60/15)*15;$('#ck').textContent=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
-  $('#pg').style.width=(n.t/NIGHT*100)+'%';$('#sl').style.width=n.sleep+'%';
-  const sky=$('#sky'),u=n.t/NIGHT;sky.setAttribute('cy',(48+u*44).toFixed(1));if(n.done){sky.setAttribute('fill','#ffb347');sky.setAttribute('cy',52)}
-  ['R','B','L'].forEach(q=>$('#p'+q).classList.toggle('on',q===p));
-}
-function countdown(){
-  ac();const spl=$('#spl');let c=3;spl.innerHTML=`<b>3</b>`;play('cnt');
-  const tick=()=>{c--;if(c>0){spl.innerHTML=`<b>${c}</b>`;play('cnt')}else{spl.remove();play('go');startNight();return}setTimeout(tick,650)};setTimeout(tick,650);
-}
-function startNight(){const n=x.night;n.run=true;n.last=performance.now();say(L('晚安，麻糬！','Good night, Mochi!'),L('盯著圈圈，紅了就換姿勢。','Watch the rings and turn him when one turns red.'));n.raf=requestAnimationFrame(loop)}
-function fx(t,k,col){const rm=$('#rm');if(!rm)return;const s=SPOTS[k]||{x:160,y:120},e=document.createElement('div');e.className='fx';e.textContent=t;if(col)e.style.color=col;e.style.left=(s.x/320*100)+'%';e.style.top=(s.y/330*100-6)+'%';rm.appendChild(e);setTimeout(()=>e.remove(),1100)}
-function loop(ts){
-  const n=x.night;if(!n||!n.run)return;const dt=Math.min(.1,(ts-n.last)/1000);n.last=ts;n.t+=dt;
-  const loaded=LOADS[n.pose],f=FILL[x.bed||'foam'];
-  for(const k in n.g){if(k===loaded){n.g[k]+=100/(k==='S'?f.S:f.H)*dt}else n.g[k]=Math.max(0,n.g[k]-100/REST*dt)}
-  const v=n.g[loaded];
-  if(v>=80&&!n.warned[loaded]){n.warned[loaded]=1;play('warn');n.face='meh';say(L(`${SPOTS[loaded].zh}快撐不住了！`,`The ${SPOTS[loaded].en.toLowerCase()} is nearly full!`),L('換個姿勢，讓它休息一下。','Change position so it can rest.'),'sad')}
-  if(v>=100){if(!n.sore[loaded])n.sores++;n.sore[loaded]=1;n.g[loaded]=60;n.warned[loaded]=0;n.sleep=Math.max(0,n.sleep-SORE_COST);n.face='ouch';n.faceT=1.2;play('ouch');buzz([60,40,60]);fx(L('好痛！','Ouch!'),loaded,'#ffd0d8');const rm=$('#rm');rm.classList.remove('shake');void rm.offsetWidth;rm.classList.add('shake');say(L('哎呀，壓太久了…','Oh no, pressed too long...'),L('那裡受傷了。下次早一點翻身。','That spot is hurt. Turn a little earlier next time.'),'sad')}
-  if(n.faceT>0){n.faceT-=dt;if(n.faceT<=0)n.face=n.g[LOADS[n.pose]]>=80?'meh':'sleep'}else if(n.face==='meh'&&n.g[LOADS[n.pose]]<80)n.face='sleep';
-  if(Math.floor(n.t*1.2)!==Math.floor((n.t-dt)*1.2))play('tick');
-  if(n.t>=NIGHT){n.t=NIGHT;n.run=false;n.done=true;n.face='happy';drawNight();endScene();return}
-  drawNight();n.raf=requestAnimationFrame(loop);
-}
-function turn(p){
-  const n=x.night;if(!n)return;ac();
-  if(!n.run){if(!n.done){play('tap');const spl=$('#spl');if(spl){spl.querySelector('.gold')&&spl.querySelector('.gold').animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:300})}}return}
-  if(p===n.pose)return;const was=LOADS[n.pose];n.pose=p;n.turns++;n.sleep=Math.max(0,n.sleep-TURN_COST);n.face='wake';n.faceT=.7;play('roll');buzz(15);
-  if(n.g[was]>=55)fx(L('呼～','Phew!'),was);else fx(L('被吵醒了','Woken up'),'S','#cfe9ff');
-  if(n.g[was]>=55)say(L('很好！讓那裡休息一下。','Nice! That spot gets a rest.'),'','happy');else say(L('還沒紅就翻？','Turning so soon?'),L('翻太勤會吵醒麻糬，睡不好。','Turning too often keeps waking Mochi up.'));
-  drawNight();
-}
-function endScene(){
-  const n=x.night;play('win');x.res=score();shell();
-  say(L('天亮了！','Good morning!'),L('麻糬醒來了。按「看結果」看看他睡得怎麼樣。','Mochi is awake. Tap “See result” to see how the night went.'),'happy');
-}
-function score(){const n=x.night;let s=n.sores===0?3:n.sores===1?2:1;if(n.sleep<35)s=Math.max(1,s-1);return{stars:s,sores:n.sores,turns:n.turns,sleep:Math.round(n.sleep)}}
+function spotWorld(i){const r=(ANG[i]+A.a)*Math.PI/180;return[A.x+PR*Math.cos(r),A.y+PR*Math.sin(r)]}
+function particle(x,y,o){const el=document.createElementNS(NS,o.d?'path':'circle');if(o.d)el.setAttribute('d',o.d);el.setAttribute('fill',o.fill);$('fx').appendChild(el);parts.push({el,x,y,vx:o.vx||0,vy:o.vy||0,g:o.g||0,life:0,max:o.max||.8,r0:o.r0??4,r1:o.r1??0,path:!!o.d})}
+function sparkle(i){const[x,y]=spotWorld(i);for(let k=0;k<7;k++){const a=Math.random()*Math.PI*2;particle(x,y,{d:'M0-6l2 4 4 2-4 2-2 4-2-4-4-2 4-2z',fill:k%2?'#fff':'#bfe8d4',vx:Math.cos(a)*80,vy:Math.sin(a)*80-50,max:.75,r0:1.3,r1:.2})}}
+function poof(x,y,n,fill){for(let k=0;k<n;k++){const a=k/n*Math.PI*2;particle(x,y,{fill,vx:Math.cos(a)*100,vy:Math.sin(a)*70,r0:10,r1:0,max:.55})}}
 
-/* ---------- 3 finish ---------- */
-function finish(){
-  const r=x.res||{stars:1,sores:0,turns:0,sleep:0},foam=x.bed==='foam';
-  const head=r.stars===3?L('完美的一夜！','A perfect night!'):r.sores?L('麻糬受了一點傷','Mochi got a little hurt'):L('沒有受傷，但睡不太好','No injury, but poor sleep');
-  W.innerHTML=`<div class="fin pop"><h1 style="margin-bottom:4px">${head}</h1><div class="stars">${[0,1,2].map(i=>STAR(i<r.stars)).join('')}</div>
-  <div class="cnt"><div><b>${r.turns}</b><small>${L('翻身次數','turns')}</small></div><div><b>${r.sores}</b><small>${L('受傷的地方','injured spots')}</small></div><div><b>${r.sleep}%</b><small>${L('睡眠','sleep')}</small></div></div>
-  <div class="les"><div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#ffd95c" stroke="${INK}" stroke-width="3"/><path d="M24 12v13l8 5" stroke="${INK}" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg><div><b>${L('翻身改變「時間」','Turning changes the time')}</b><small>${L('每個地方輪流休息，被壓的時間變短。','Each spot takes turns resting, so it is pressed for less time.')}</small></div></div>
-  <div><svg viewBox="0 0 48 48"><rect x="3" y="20" width="42" height="20" rx="6" fill="#ffe08a" stroke="${INK}" stroke-width="3"/><path d="M8 20q16 12 32 0" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="24" cy="14" r="9" fill="#fffaf5" stroke="${INK}" stroke-width="3"/></svg><div><b>${L('泡棉改變「面積」','Foam changes the area')}</b><small>${foam?L('你選了泡棉：重量分散，紅得比較慢。','You chose foam: the weight spread out, so rings filled slowly.'):L('你選了硬板床：面積小，紅得特別快。','You chose the board: small area, so rings filled fast.')}</small></div></div></div>
-  <div class="cue">${L('👀 回到投影片，回答第 6 題！','👀 Back to the slides for Question 6!')}</div><br>
-  <button class="go" id="again">${L('再玩一次','Play again')}</button>
-  <p class="fine">${L('遊戲數字是教學示意，不是真正的翻身時間或醫療建議。','Game numbers are for teaching only, not real turning times or medical advice.')}</p></div>`;
-  $('#again').onclick=()=>{play('tap');x=X();render()};
-  setTimeout(()=>{document.querySelectorAll('.stars .on').forEach((s,i)=>{s.style.animationDelay=(i*.25)+'s';setTimeout(()=>play('star'),i*250)});if(r.stars===3)confetti(140)},200);
+function hurt(i){G.inj[i]=true;G.v[i]=1;BD[i].setAttribute('display','');CH[i].classList.add('hurt');G.sleep=Math.max(0,G.sleep-15);G.ouch=1.3;SFX.hurt();
+ const st=$('stage');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');
+ const[x,y]=spotWorld(i);for(let k=0;k<8;k++){const a=Math.random()*Math.PI*2;particle(x,y,{fill:'#ff4f64',vx:Math.cos(a)*80,vy:Math.sin(a)*80-40,g:220,r0:4,r1:1,max:.7})}
+ toast('Ouch! Pressed too long, the skin got hurt.','好痛！壓太久，皮膚受傷了。','bad')}
+
+function spawnParcel(){G.parcel={t:0,y:-70};$('parcel').style.display='';$('parcel').setAttribute('transform','translate(330 -70)');SFX.drop();toast('A foam mattress is here! Tap the box.','泡棉床墊送到了！點一下箱子。','good')}
+function installFoam(){if(G.foam||!G.parcel)return;G.foam=true;const y=G.parcel.y;G.parcel=null;$('parcel').style.display='none';poof(330,y,12,'#ffe48a');SFX.poof();A.vs-=3;
+ setTimeout(()=>{if(G.run)toast('Mochi sinks in: more area touches the bed, so less pressure.','麻糬陷進去了：接觸面積變大，壓力變小。','good')},700)}
+$('parcel').addEventListener('pointerdown',e=>{e.stopPropagation();installFoam()});
+
+function step(dt){
+ G.t+=dt;
+ if(!G.parcel&&!G.foam&&G.t>=FOAM_AT)spawnParcel();
+ if(G.parcel){G.parcel.t+=dt;if(G.parcel.t>FOAM_AUTO)installFoam()}
+ const fill=1/(FILL_BOARD+(FILL_FOAM-FILL_BOARD)*foamK),l=ld();
+ for(let i=0;i<3;i++){if(G.inj[i])continue;if(i===l)G.v[i]=Math.min(1,G.v[i]+fill*dt);else G.v[i]=Math.max(0,G.v[i]-dt/REC)}
+ if(!G.inj[l]){if(G.v[l]>=1)hurt(l);else if(G.v[l]>.72&&G.warned!==l){G.warned=l;SFX.warn();once('warn','That spot is turning red. Roll Mochi!','這塊快紅了，幫麻糬翻身！','bad')}}
+ if(G.t-G.last>.9)G.sleep=Math.min(100,G.sleep+REGEN*dt);
+ G.sum+=G.sleep*dt;G.wake-=dt;G.ouch-=dt;
+ face=G.ouch>0?'O':(G.wake>0||G.sleep<25)?'A':(!G.inj[l]&&G.v[l]>.82)?'O':'S';
+ if(face==='S'){G.zt-=dt;if(G.zt<=0){G.zt=1.1;zzz()}}
+ if(G.sleep<25)once('tired','Mochi is too tired. Let him rest a bit.','麻糬太累了，讓他休息一下。','bad');
+ if(G.t>=DUR)finish();
 }
+function zzz(){const t=document.createElementNS(NS,'text');t.setAttribute('class','zz');t.setAttribute('x',(A.x+50).toFixed(0));t.setAttribute('y',(A.y-72).toFixed(0));t.textContent='z';t.style.fontSize=(16+Math.random()*10).toFixed(0)+'px';$('fx').appendChild(t);setTimeout(()=>t.remove(),2500)}
 
-/* ---------- confetti ---------- */
-function confetti(nn){const cv=$('#cf'),rc=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=rc.width*d;cv.height=rc.height*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);const Wd=rc.width,H=rc.height,cols=['#ffb01f','#ff7aa2','#39c38b','#7c6cf0','#9fd0ff','#fff'],P=[];
- for(let k=0;k<nn;k++)P.push({x:Wd/2+(Math.random()-.5)*120,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,a:Math.random()*6,s:6+Math.random()*7,c:cols[k%6]});
- let f=0;(function st(){c.clearRect(0,0,Wd,H);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});if(++f<160)requestAnimationFrame(st);else c.clearRect(0,0,Wd,H)})()}
+function spring(k,t,dt){const K=190,C=14;A['v'+k]+=((t-A[k])*K-A['v'+k]*C)*dt;A[k]+=A['v'+k]*dt}
+function draw(dt){
+ const p=G.p;foamK+=((G.foam?1:0)-foamK)*Math.min(1,dt*5);
+ spring('x',200+p*40,dt);spring('a',p*35,dt);spring('y',166+21*foamK,dt);spring('s',0,dt);
+ const sq=Math.max(-.12,Math.min(.12,A.s*.05));
+ $('mw').setAttribute('transform',`translate(${A.x.toFixed(2)} ${A.y.toFixed(2)})`);
+ $('ms').setAttribute('transform',`translate(0 64) scale(${(1-sq).toFixed(3)} ${(1+sq).toFixed(3)}) translate(0 -64)`);
+ MR.setAttribute('transform',`rotate(${A.a.toFixed(2)})`);
+ $('foam').setAttribute('opacity',foamK.toFixed(3));$('board').setAttribute('opacity',(1-foamK).toFixed(3));
+ // the foam surface dips around Mochi
+ const d=21*foamK,mx=A.x,top=230,R=66,y0=top+d*.75;let fp;
+ if(foamK<.02)fp='M50 230H350V262H50Z';else{const hx=Math.sqrt(Math.max(1,R*R-(y0-A.y)**2)),f=n=>n.toFixed(1);fp=`M50 ${top+8}Q50 ${top} 58 ${top}L${f(mx-hx-26)} ${top}Q${f(mx-hx-6)} ${top} ${f(mx-hx)} ${f(y0)}A${R} ${R} 0 0 0 ${f(mx+hx)} ${f(y0)}Q${f(mx+hx+6)} ${top} ${f(mx+hx+26)} ${top}L342 ${top}Q350 ${top} 350 ${top+8}V262H50Z`}
+ $('foamP').setAttribute('d',fp);$('foamClip').setAttribute('d',fp);
+ // contact patch: narrow on the board, wide on foam
+ const l=ld(),v=G.v[l],gl=$('glow');gl.setAttribute('cx',A.x.toFixed(1));gl.setAttribute('cy',(230+d*.95).toFixed(1));gl.setAttribute('rx',(16+30*foamK).toFixed(1));gl.setAttribute('ry',(5+3*foamK).toFixed(1));gl.setAttribute('fill',col(v));gl.setAttribute('opacity',G.run?(.35+.6*v).toFixed(2):0);
+ const now=performance.now()/1000;
+ for(let i=0;i<3;i++){const c=col(G.v[i]),w=G.run&&!G.inj[i]&&i===l&&G.v[i]>.72;SP[i].setAttribute('fill',c);SP[i].setAttribute('r',w?(11+2.4*Math.sin(now*14)).toFixed(2):11);CD[i].setAttribute('fill',c);CB[i].style.transform=`scaleX(${G.v[i].toFixed(3)})`;CB[i].style.background=c;CH[i].classList.toggle('on',G.run&&i===l&&!G.inj[i]);CH[i].classList.toggle('warn',w)}
+ for(const k in FACE)FACE[k].setAttribute('display',k===face?'':'none');
+ const f=Math.min(1,G.t/DUR),dawn=Math.max(0,(f-.78)/.22);
+ $('moon').setAttribute('transform',`translate(${(36+328*f).toFixed(1)} ${(84-Math.sin(Math.PI*f)*54).toFixed(1)})`);
+ $('sk0').setAttribute('stop-color',mix('262560','7d76d4',dawn));$('sk1').setAttribute('stop-color',mix('4a3f8f','ffb6a3',dawn));$('stars').setAttribute('opacity',(1-dawn).toFixed(2));
+ const mins=Math.floor(f*480/10)*10;$('clk').textContent=String((22+Math.floor(mins/60))%24).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');
+ $('tbar').style.transform=`scaleX(${f.toFixed(3)})`;
+ const sb=$('sbar');sb.style.transform=`scaleX(${(G.sleep/100).toFixed(3)})`;sb.classList.toggle('low',G.sleep<35);
+ if(G.parcel){const P=G.parcel;P.y+=(98-P.y)*Math.min(1,dt*2.6);$('parcel').setAttribute('transform',`translate(330 ${P.y.toFixed(1)})`)}
+ parts=parts.filter(q=>{q.life+=dt;const k=q.life/q.max;if(k>=1){q.el.remove();return false}q.vy+=q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;const r=Math.max(0,q.r0+(q.r1-q.r0)*k);
+  if(q.path)q.el.setAttribute('transform',`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${r.toFixed(2)})`);else{q.el.setAttribute('cx',q.x.toFixed(1));q.el.setAttribute('cy',q.y.toFixed(1));q.el.setAttribute('r',r.toFixed(2))}q.el.setAttribute('opacity',(1-k).toFixed(2));return true});
+}
+let last=performance.now();
+function frame(ts){const dt=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;if(G.run)step(dt);draw(dt);requestAnimationFrame(frame)}
 
-/* ---------- wiring ---------- */
-$('#nx').onclick=()=>{ac();play('tap');if(x.s===0)return go(1);if(x.s===1&&x.bed)return go(2);if(x.s===2&&x.night&&x.night.done)return go(3)};
-$('#bk').onclick=()=>{play('tap');if(x.s>0&&x.s<3)go(x.s-1)};
-$('#lz').onclick=()=>{LANG='zh';document.documentElement.lang='zh-Hant';relang()};$('#le').onclick=()=>{LANG='en';document.documentElement.lang='en';relang()};
-function relang(){if(x.s===2&&x.night&&x.night.run){shell();return}render()}
-$('#snd').onclick=()=>{SOUND=!SOUND;$('#snd').innerHTML=SND(SOUND);if(SOUND)play('tap')};
-document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';bg();render();
-</script></body></html>
+const ICON={tap:`<svg viewBox="0 0 28 28"><rect x="1" y="5" width="26" height="18" rx="6" fill="#cfc6f7" stroke="#2b1a3d" stroke-width="2.4"/><path d="M9 14H5l3-3M19 14h4l-3-3" stroke="#2b1a3d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8v12" stroke="#2b1a3d" stroke-width="2" stroke-dasharray="2 3"/></svg>`,
+red:`<svg viewBox="0 0 28 28"><circle cx="8.5" cy="14" r="6.5" fill="#ffd3df" stroke="#2b1a3d" stroke-width="2.4"/><circle cx="19.5" cy="14" r="6.5" fill="#ff4f64" stroke="#2b1a3d" stroke-width="2.4"/></svg>`,
+zz:`<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#bfe8d4" stroke="#2b1a3d" stroke-width="2.4"/><text x="6.5" y="19" font-size="12" font-family="Huninn,sans-serif" fill="#2b1a3d">Zz</text></svg>`,
+box:`<svg viewBox="0 0 28 28"><rect x="3" y="8" width="22" height="15" rx="4" fill="#ffe48a" stroke="#2b1a3d" stroke-width="2.4"/><path d="M7 8a7 6 0 0 1 14 0" fill="#ff9ab5" stroke="#2b1a3d" stroke-width="2.2"/></svg>`,
+star:on=>`<svg viewBox="0 0 60 58"><path d="M30 3l8.3 17 18.7 2.7-13.5 13.2 3.2 18.6L30 45.7 13.3 54.5l3.2-18.6L3 22.7 21.7 20z" fill="${on?'#ffb01f':'#e3dcec'}" stroke="#2b1a3d" stroke-width="4" stroke-linejoin="round"/>${on?'<path d="M21 19l4-8" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>':''}</svg>`,
+turn:`<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><path d="M12 24a10 10 0 0 1 18-8M32 20a10 10 0 0 1-18 8" stroke="#2b1a3d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 10v6h-6M14 34v-6h6" stroke="#2b1a3d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+foam:`<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><path d="M6 26h8a8 8 0 0 0 16 0h8v8H6z" fill="#ffe48a" stroke="#2b1a3d" stroke-width="2.6" stroke-linejoin="round"/><circle cx="22" cy="20" r="8" fill="#fff6f1" stroke="#2b1a3d" stroke-width="2.6"/></svg>`};
+let screen='start',result=null;
+function showStart(){screen='start';document.body.dataset.s='start';$('tc').content='#ffc9d9';$('ov').hidden=false;
+ $('card').innerHTML=`<div class="intro"><div class="art"><svg viewBox="-100 -112 200 200"><ellipse cx="0" cy="74" rx="74" ry="10" fill="#2b1a3d18"/><g class="bob">${mochi({face:'S'})}</g><text class="zz" x="58" y="-62" style="animation-iteration-count:infinite">z</text></svg></div>
+ <div><h1>${L("Mochi's Night","麻糬的一夜")}</h1>
+ <p>${L("Mochi is sick and can't turn over alone tonight. If the bed keeps pressing one spot, that skin turns red and gets hurt.","麻糬生病了，今晚沒辦法自己翻身。床一直壓著同一個地方，那塊皮膚就會變紅、受傷。")}</p>
+ <div class="how"><div>${ICON.tap}<span>${L('Tap the left or right side to roll Mochi.','點畫面左邊或右邊，幫麻糬翻身。')}</span></div>
+ <div>${ICON.red}<span>${L('Roll before a pink spot turns red.','在粉紅色的點變紅以前翻身。')}</span></div>
+ <div>${ICON.zz}<span>${L("Don't roll too often, or he can't sleep.",'不要翻太勤，不然他睡不好。')}</span></div>
+ <div>${ICON.box}<span>${L('A gift will arrive at midnight. Tap it!','半夜會送來一個禮物，記得點它！')}</span></div></div>
+ <button class="gold" id="go">${L('Start the night','開始這一夜')}</button></div></div>`;
+ $('go').onclick=start}
+function start(){reset();screen='play';document.body.dataset.s='play';$('tc').content='#cfc6f7';$('ov').hidden=true;G.run=true;setTimeout(()=>{if(G.run&&G.t<4)toast('Tap left or right to roll Mochi.','點左邊或右邊，幫麻糬翻身。')},400)}
+function finish(){G.run=false;screen='end';$('parcel').style.display='none';face=G.inj.some(Boolean)?'A':'H';
+ const inj=G.inj.filter(Boolean).length,avg=Math.round(G.sum/DUR);let st=inj===0?3:inj===1?2:1;if(avg<45)st=Math.max(1,st-1);
+ result={st,inj,avg,rolls:G.rolls};SFX.win();setTimeout(()=>{document.body.dataset.s='end';$('tc').content='#bfe8d4';renderEnd();$('ov').hidden=false;for(let i=0;i<st;i++)setTimeout(()=>SFX.star(i),400+i*180)},1000)}
+function renderEnd(){const r=result,T=[null,['A rough night','好辛苦的一夜'],['A pretty good night!','還不錯的一夜！'],['A perfect night!','完美的一夜！']][r.st];
+ $('card').innerHTML=`<div class="end"><div class="stars">${[0,1,2].map(i=>ICON.star(i<r.st)).join('')}</div><h1>${L(...T)}</h1>
+ <div class="stats"><div><b>${r.inj}</b><small>${L('spots hurt','受傷部位')}</small></div><div><b>${r.rolls}</b><small>${L('rolls','翻身次數')}</small></div><div><b>${r.avg}%</b><small>${L('sleep','平均睡眠')}</small></div></div>
+ <div class="think"><div>${ICON.turn}<span>${L('After a roll, the red faded. What did rolling change?','翻身以後，紅色慢慢退掉。翻身改變了什麼？')}</span></div><div>${ICON.foam}<span>${L('On foam, spots turned red more slowly. What did foam change?','鋪上泡棉以後，紅得比較慢。泡棉改變了什麼？')}</span></div></div>
+ <p class="goq">${L('Back to the slides for Question 6!','回到投影片，回答第 6 題！')}</p>
+ <div class="btns"><button class="ghost" id="again">${L('Play again','再玩一次')}</button></div>
+ <small class="note">${L('A teaching model: times and numbers are simplified.','教學示意，時間和數值都經過簡化。')}</small></div>`;
+ $('again').onclick=start}
+
+$('rl').onclick=()=>roll(-1);$('rr').onclick=()=>roll(1);
+let px=null;const stg=$('stage');
+stg.addEventListener('pointerdown',e=>{px=e.clientX});
+stg.addEventListener('pointerup',e=>{if(px===null||!G.run)return;const dx=e.clientX-px;px=null;if(Math.abs(dx)>28)roll(Math.sign(dx));else{const b=stg.getBoundingClientRect();roll(e.clientX<b.left+b.width/2?-1:1)}});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){roll(-1);e.preventDefault()}else if(e.key==='ArrowRight'){roll(1);e.preventDefault()}else if((e.key==='Enter'||e.key===' ')&&screen!=='play'&&!e.repeat){e.preventDefault();start()}});
+
+function setLang(l){lang=l;localStorage.setItem('mochi-lang',l);H.lang=l==='en'?'en':'zh-Hant';document.querySelectorAll('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=L(...TX[e.dataset.t]));
+ document.querySelectorAll('[data-p]').forEach(e=>{const p=PARTS[e.dataset.p];e.textContent=L(p.e,p.z)});document.querySelectorAll('[data-q]').forEach(e=>{const p=PARTS[e.dataset.q];e.textContent=L(p.se,p.sz)});
+ CH.forEach(c=>{c.dataset.on=L('pressed','受壓中');c.dataset.hurt=L('hurt','受傷')});$('ptx').textContent=L(...TX.box);
+ if(screen==='start')showStart();else if(screen==='end')renderEnd()}
+document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+reset();setLang(lang);requestAnimationFrame(frame);
+window.__mochi={get G(){return G},start,roll,installFoam};
+}
+</script>
+</body></html>
