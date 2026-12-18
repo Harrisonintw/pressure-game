@@ -328,31 +328,6 @@ function drawChart(R,ps,T,tt){
       const xx=X(h),yy=Y(e);if(!started){g.moveTo(xx,yy);started=true}else g.lineTo(xx,yy);lastX=xx;lastY=yy}
     g.stroke();g.fillStyle=g.strokeStyle;g.beginPath();g.arc(lastX,lastY,4,0,6.283);g.fill();txt(lab,lastX+8,lastY-10,`600 12px ${MONO}`,g.strokeStyle)});
 }
-function drawForest(R,r){
-  const stacked=R.w<620,pad=20;
-  txt('COCHRANE CD009958（2026）　壓傷發生的風險比',R.x+pad,R.y+22,`600 ${stacked?10.5:12}px ${MONO}`,'#1c1b1f');
-  const lx=stacked?R.x+pad:R.x+pad,px0=stacked?R.x+pad:R.x+R.w*.34,px1=stacked?R.x+R.w-pad:R.x+R.w*.72,rx=R.x+R.w*.75;
-  const lo=Math.log(.03),hi=Math.log(5),X=v=>px0+(Math.log(v)-lo)/(hi-lo)*(px1-px0);
-  const top=R.y+64,bottom=R.y+R.h-60,rowH=(bottom-top)/FOREST.length;
-  g.strokeStyle='#1c1b1f';g.lineWidth=1;g.beginPath();g.moveTo(X(1),top-12);g.lineTo(X(1),bottom+4);g.stroke();
-  g.beginPath();g.moveTo(px0,bottom+4);g.lineTo(px1,bottom+4);g.stroke();
-  for(const k of [.05,.1,.2,.5,1,2,5]){g.beginPath();g.moveTo(X(k),bottom+4);g.lineTo(X(k),bottom+9);g.stroke();txt(String(k),X(k),bottom+20,`400 10.5px ${MONO}`,'#6d6a72','center')}
-  txt('← 前者壓傷較少',X(1)-8,bottom+40,`500 ${stacked?11:12}px ${SANS}`,'#6d6a72','right');txt('前者壓傷較多 →',X(1)+8,bottom+40,`500 ${stacked?11:12}px ${SANS}`,'#6d6a72','left');
-  FOREST.forEach((f,i)=>{const cy=top+rowH*(i+.5),ly=stacked?cy-18:cy;
-    txt(f.l,lx,stacked?cy-22:cy-9,`700 ${stacked?12.5:14}px ${SANS}`,'#1c1b1f');
-    txt(f.n,lx,stacked?cy-6:cy+12,`400 ${stacked?10.5:12}px ${SANS}`,'#6d6a72');
-    const ky=stacked?cy+14:cy;
-    if(r<=0){txt('?',X(1)+14,ky,`600 14px ${MONO}`,'#6d6a72','center');return}
-    const e=Math.min(1,Math.max(0,r*1.6-i*.3));if(e<=0)return;
-    const a=Math.exp(Math.log(f.rr)+(Math.log(f.lo)-Math.log(f.rr))*e),b=Math.exp(Math.log(f.rr)+(Math.log(f.hi)-Math.log(f.rr))*e);
-    if(i===0)FR={x:X(f.hi),x1:X(1),y:ky};
-    const cross=f.lo<1&&f.hi>1;g.strokeStyle=cross?'#1c1b1f':'#b8124f';g.lineWidth=2;g.beginPath();g.moveTo(X(a),ky);g.lineTo(X(b),ky);g.stroke();
-    g.fillStyle=g.strokeStyle;g.fillRect(X(f.rr)-5,ky-5,10,10);
-    if(e>=1){const s1=`${f.rr.toFixed(2)}（${f.lo.toFixed(2)}–${f.hi.toFixed(2)}）`;
-      if(stacked)txt(s1+'　'+f.c,lx,ky+18,`500 10.5px ${MONO}`,cross?'#1c1b1f':'#b8124f');
-      else{txt(s1,rx,cy-9,`500 12px ${MONO}`,cross?'#1c1b1f':'#b8124f');txt(f.c,rx,cy+12,`400 12px ${SANS}`,'#6d6a72')}}});
-}
-
 
 /* ---------- state ---------- */
 let phase='intro',li=0,choice=null,t=0,runStart=0,replaying=false,hover=-1;const results=[];
@@ -483,8 +458,6 @@ function frame(now){NOW=now;CS={};
         if(CH&&tt>=1.87){const x=CH.X(1.87),y=CH.Y(12);callout(x,y,x-24,y-30,'B 進入受損區','left')}}
       if(li===2){g.save();g.globalAlpha=sm(clamp((now-resT)/500,0,1));const[ax0,ay0]=v2c(B,BX-150,190),[ax1]=v2c(B,BX+150,190);g.strokeStyle='#1c1b1f';g.lineWidth=2;g.beginPath();g.moveTo(ax0,ay0);g.lineTo(ax1,ay0);g.lineTo(ax1-8,ay0-6);g.moveTo(ax1,ay0);g.lineTo(ax1-8,ay0+6);g.stroke();
         g.font=`700 ${W<500?11.5:13}px ${SANS}`;const lt='身體下滑，組織被斜拉',tw=g.measureText(lt).width;g.fillStyle='#1c1b1f';g.fillRect((ax0+ax1)/2-tw/2-8,ay0+12,tw+16,24);txt(lt,(ax0+ax1)/2,ay0+24.5,`700 ${W<500?11.5:13}px ${SANS}`,'#fff','center');g.restore()}}}
-  else if(Lv.kind==='forest'){drawForest({x:0,y:0,w:W,h:H},phase==='ask'?0:phase==='run'?t/T:1);
-    if(showAns&&FR)callout(FR.x1,FR.y-2,FR.x1+40,FR.y-38,'橫線跨過 1：看不出差別','right')}
   for(const k in CA)if(!CS[k])delete CA[k];
   requestAnimationFrame(frame);
 }
