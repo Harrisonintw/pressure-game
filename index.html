@@ -17,26 +17,26 @@ body{background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans TC",system-u
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;border-radius:0}
 button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--eo);outline-offset:2px}
 .app{display:grid;grid-template-rows:auto 1fr;height:100%}
-.top{display:flex;align-items:center;gap:20px;padding:0 32px;height:52px;border-bottom:1px solid var(--ink)}
+.top{display:flex;align-items:center;gap:32px;padding:0 32px;height:64px;border-bottom:1px solid var(--ink)}
 .top h1{font-size:15px;font-weight:900;margin:0;white-space:nowrap}
-.prog{margin-left:auto;display:flex;gap:4px}
-.prog span{font:500 12px/1 "IBM Plex Mono",monospace;min-width:40px;height:26px;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--hair);color:var(--mute)}
-.prog span.on{border-color:var(--ink);color:var(--ink)}
-.prog span.ok{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.prog{flex:1;max-width:680px;margin-left:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.prog span{display:block;border-top:3px solid var(--hair);padding-top:7px;font-size:12px;line-height:1.3;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .3s,color .3s}
+.prog span i{font:500 11px "IBM Plex Mono",monospace;font-style:normal;margin-right:6px}
+.prog span.on{border-color:var(--ink);color:var(--ink);font-weight:700}
+.prog span.ok{border-color:var(--ink);color:var(--ink)}
 .prog span.no{border-color:var(--eo);color:var(--eo)}
 .srcb{font-size:13px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .main{display:grid;grid-template-columns:minmax(340px,430px) 1fr;min-height:0}
 
 /* left column: scrolling body + fixed action bar */
-.q{display:flex;flex-direction:column;border-right:1px solid var(--ink);min-height:0}
-.qbody{flex:1;overflow:auto;padding:32px 32px 24px}
-.bar{display:flex;align-items:center;gap:14px;padding:14px 32px;border-top:1px solid var(--ink);background:var(--bg)}
+.q{border-right:1px solid var(--ink);min-height:0;overflow:auto;padding:36px 32px 40px}
+.bar{display:flex;align-items:center;gap:14px;margin-top:22px}
 .btn{height:48px;padding:0 24px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;white-space:nowrap;transition:background .12s}
 .btn:hover:not(:disabled){background:#3a383f}
 .btn:disabled{background:var(--hair);color:var(--mute);cursor:default}
 .hint{font-size:13px;color:var(--mute);line-height:1.5}
 .kicker{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mute)}
-.qbody h2{font-size:26px;line-height:1.4;font-weight:900;margin:8px 0 6px;text-wrap:balance}
+.q h2{font-size:26px;line-height:1.4;font-weight:900;margin:8px 0 6px;text-wrap:balance}
 .lede{color:var(--mute);margin:0 0 20px}
 .opts{display:grid;gap:8px}
 .opt{display:grid;grid-template-columns:40px 1fr;align-items:center;text-align:left;border:1px solid var(--ink);padding:11px 14px 11px 0;min-height:52px;transition:background .12s,color .12s}
@@ -75,8 +75,13 @@ details p{font-size:14px;color:#3d3b42;margin:8px 0}
 .take li span{font:500 12px "IBM Plex Mono",monospace;padding-top:3px;color:var(--mute)}
 .take li span.no{color:var(--eo)}
 .intro p{margin:0 0 12px}
-.intro .meta{display:flex;gap:18px;margin-top:20px;padding-top:14px;border-top:1px solid var(--hair);font-size:13px;color:var(--mute)}
-.intro .meta b{display:block;font:600 20px "IBM Plex Mono",monospace;color:var(--ink)}
+.intro h2{font-size:34px}
+.qlist{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
+.qlist li{display:grid;grid-template-columns:40px 1fr;padding:11px 0;border-bottom:1px solid var(--hair);font-size:14.5px}
+.qlist li i{font:500 12px "IBM Plex Mono",monospace;font-style:normal;color:var(--mute);padding-top:3px}
+.res{animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.verdict:focus{outline:none}
 
 /* figure */
 .fig{display:flex;flex-direction:column;padding:24px 32px 18px;gap:10px;min-height:0}
@@ -110,17 +115,16 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--ink)
   html,body{height:auto}
   .app{height:auto;min-height:100%}
   .top{padding:0 16px;gap:12px}
-  .prog span{min-width:30px;padding:0 4px}
   .main{display:flex;flex-direction:column}
   .fig{order:-1;padding:12px 16px 6px;position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--ink)}
   .slot{flex:none}
   .cap{flex-wrap:wrap;gap:6px;min-height:0}
   .cap .txt{display:none}
   input[type=range]{width:120px}
-  .q{border-right:0;display:block}
-  .qbody{overflow:visible;padding:18px 16px 110px}
-  .qbody h2{font-size:21px}
-  .bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .q{border-right:0;overflow:visible;padding:18px 16px 110px}
+  .q h2{font-size:21px}.intro h2{font-size:26px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--ink);background:var(--bg)}
+  .top{gap:14px;height:56px}.prog span{font-size:0}.prog span i{font-size:11px}
   .btn{flex:1}
   .bar .hint{display:none}
 }
@@ -135,8 +139,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--ink)
     <button class="srcb" id="srcb">資料來源</button>
   </header>
   <div class="main">
-    <section class="q">
-      <div class="qbody" id="qb" aria-live="polite"></div>
+    <section class="q" id="qs">
+      <div id="qb" aria-live="polite"></div>
       <div class="bar"><button class="btn" id="act"></button><span class="hint" id="hint"></span></div>
     </section>
     <section class="fig" id="fig">
@@ -190,28 +194,28 @@ function pstate(p,t,T){
 
 /* ---------- questions ---------- */
 const LV=[
- {kind:'single',T:3,aspect:1.42,q:'壓太久，損傷會先出現在哪一層？',lede:'這是一塊薦骨附近的組織。持續受壓 3 小時後，哪一層最先壞死？',
+ {kind:'single',short:'損傷從哪裡開始',T:3,aspect:1.42,q:'壓太久，損傷會先出現在哪一層？',lede:'這是一塊薦骨附近的組織。持續受壓 3 小時後，哪一層最先壞死？',
   hint:'也可以直接點切片上的一層',opts:['表層的皮膚','中間的脂肪','骨頭旁的肌肉'],right:2,
   panels:[{sig:16,label:'持續受壓 16 kPa'}],cap:'薦骨附近的組織切片（示意）',
   tk:'損傷先從骨頭旁的肌肉開始，皮膚可能完好。',
   why:'骨頭比軟組織硬得多（骨約 10–20 GPa，軟組織只有 1–100 kPa）。軟組織被夾在骨頭和床之間，變形最大的地方就在骨頭與肌肉的交界。這種從深層開始的損傷，稱為深部組織壓力性損傷（DTPI）。',
   more:['圖中的紅色疊圖標出變形最大的區域；深紅色、細胞核消失的肌纖維代表壞死（示意）。'],
   cite:[['課堂','Week 2 Solid Mechanics 第 42 頁，楊氏模數表'],['研究','NPIAP 2016 分期定義：DTPI 源自 “bone-muscle interface” 的壓力與剪力']]},
- {kind:'pair',chart:true,T:3,aspect:1.12,q:'哪一種壓法比較危險？',lede:'兩塊一樣的組織，用不同方式受壓。',
+ {kind:'pair',short:'壓力與時間',chart:true,T:3,aspect:1.12,q:'哪一種壓法比較危險？',lede:'兩塊一樣的組織，用不同方式受壓。',
   hint:'也可以直接點選左右兩塊切片',opts:['A：30 kPa，壓 30 分鐘就放開','B：12 kPa，連續壓 3 小時','差不多，危險程度一樣'],right:1,
   panels:[{sig:30,release:.5,label:'A　30 kPa × 30 分鐘'},{sig:12,label:'B　12 kPa × 3 小時'}],cap:'兩塊相同的組織切片（示意），下方為損傷門檻',
   tk:'時間會讓損傷門檻下降，低壓久壓反而更危險。',
   why:'大鼠肌肉實驗中，壓 1 小時以內大約要 32 kPa 才會受損，壓 2 小時以上只要約 9 kPa。B 的壓力雖然低，約 2 小時後就進入受損區；A 壓力高，但 30 分鐘就放開。',
   more:['這也呼應課堂的潛變：力量沒有改變，組織仍在持續變形。','這些數值來自大鼠肌肉，不能直接套用到人身上；本頁用它呈現「門檻隨時間下降」的方向。'],
   cite:[['研究','Linder-Ganz E 等人，J Biomech，2006'],['課堂','Week 4 第 5 頁，潛變與臥床病人的壓力性損傷']]},
- {kind:'pair',T:3,aspect:1.5,q:'床頭抬高 45°，薦骨會比平躺更安全嗎？',lede:'同一個人，壓在薦骨的垂直壓力都是 8 kPa，只差床頭角度。',
+ {kind:'pair',short:'剪力',T:3,aspect:1.5,q:'床頭抬高 45°，薦骨會比平躺更安全嗎？',lede:'同一個人，壓在薦骨的垂直壓力都是 8 kPa，只差床頭角度。',
   hint:'也可以直接點選左右兩塊切片',opts:['平躺比較危險','抬高 45° 比較危險','一樣，因為壓力相同'],right:1,
   panels:[{sig:8,ang:0,label:'A　平躺 0°'},{sig:8,ang:45,label:'B　床頭抬高 45°'}],cap:'兩塊相同的組織切片（示意），垂直壓力相同',
   tk:'同樣的壓力，加上剪力就更傷組織。',
   why:'床頭抬高時身體會往下滑，組織被斜向拉扯，產生剪應變 γ。課堂介紹變形模式時，舉的例子正是「Shear: skin ulcers from bed rest」。只看壓力，會低估風險。',
   more:['本頁把剪力換算成額外負擔，數字是教學用的簡化。'],
   cite:[['課堂','Week 2 Solid Mechanics 第 27 頁（變形模式）、第 29–30 頁（剪應變 γ）'],['模型','剪力修正為本頁的簡化假設']]},
- {kind:'forest',T:1,aspect:1.5,aspectM:.9,q:'「每 2 小時翻身一次」是研究證實的最佳頻率嗎？',lede:'這是照護現場最常聽到的規則。',
+ {kind:'forest',short:'翻身頻率',T:1,aspect:1.5,aspectM:.9,q:'「每 2 小時翻身一次」是研究證實的最佳頻率嗎？',lede:'這是照護現場最常聽到的規則。',
   opts:['是，研究已經證實','不是，目前證據不足以定出最佳頻率'],right:1,cap:'Cochrane 系統性回顧：不同翻身方式的壓傷風險比',
   tk:'「每 2 小時」沒有充分證據，翻身頻率應依個人狀況調整。',
   why:'每 2 小時與每 4 小時翻身，壓傷發生率看不出差別（風險比 1.06，95% 信賴區間 0.80–1.41），證據確定性非常低。圖中橫線只要跨過 1，就代表無法確定哪一種比較好。',
@@ -361,7 +365,7 @@ const cur=()=>LV[phase==='intro'||phase==='end'?0:li];
 const nn=i=>String(i+1).padStart(2,'0');
 
 function renderProg(){$('prog').innerHTML=LV.map((_,i)=>{const r=results[i];const c=r===true?'ok':r===false?'no':(i===li&&(phase==='ask'||phase==='run'||phase==='result'))?'on':'';
-  return `<span class="${c}">${nn(i)}${r===true?' ✓':r===false?' ✗':''}</span>`}).join('')}
+  return `<span class="${c}"><i>${nn(i)}${r===true?' ✓':r===false?' ✗':''}</i>${LV[i].short}</span>`}).join('')}
 function optsHTML(Lv,disabled){return `<div class="opts">${Lv.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${i===choice}"${disabled?' disabled':''}><span class="l">${'ABC'[i]}</span><span>${o}</span></button>`).join('')}</div>`}
 function renderQ(){
   renderProg();const qb=$('qb'),act=$('act'),Lv=cur();let h='';
@@ -369,9 +373,8 @@ function renderQ(){
   if(phase==='intro'){
     h=`<div class="intro"><div class="kicker">壓力性損傷・互動問答</div><h2>先猜，再看答案</h2>
       <p class="lede">四個關於壓力性損傷的問題，答案都和直覺相反。每一題先作答，再用組織切片模擬或研究數據揭曉。</p>
-      <p>右圖是薦骨附近的組織切片示意：上方圓形是骨頭，往下依序是肌肉、脂肪、皮膚與床墊。</p>
-      <div class="meta"><span><b>4</b>題</span><span><b>約 3</b>分鐘</span><span><b>W2・W4</b>課堂連結</span></div></div>`;
-    act.textContent='開始';act.disabled=false;$('hint').textContent='每題都附課堂與研究出處';
+      <ol class="qlist">${LV.map((L,i)=>`<li><i>${nn(i)}</i>${L.q}</li>`).join('')}</ol></div>`;
+    act.textContent='開始作答';act.disabled=false;$('hint').textContent='約 3 分鐘，每題附課堂與研究出處';
     $('fn').textContent='圖';$('fc').textContent=LV[0].cap;
   }else if(phase==='end'){
     const sc=results.filter(Boolean).length;
@@ -386,13 +389,13 @@ function renderQ(){
       h+=`<p class="lede">${Lv.lede}</p>`+optsHTML(Lv,phase==='run');
       if(phase==='run')h+=`<div class="run"><div class="k"><span>${Lv.kind==='forest'?'整理研究結果':'模擬中'}</span><b id="rk"></b></div><div class="pbar"><i id="rp"></i></div></div>`;
       act.textContent=phase==='run'?'跳過動畫':'揭曉答案';act.disabled=phase==='ask'&&choice==null;
-      $('hint').textContent=phase==='ask'?(choice==null?(Lv.hint||'選一個答案'):''):'';
+      $('hint').textContent=phase==='ask'?(choice==null?(Lv.hint||'選一個答案'):(narrow()?'':'或按 Enter')):'';
     }else{
       const ok=results[li];
-      h+=`<div class="verdict ${ok?'ok':'no'}"><span class="m">${ok?'答對':'答錯'}</span>${ok?'和研究結果一致':'這也是很多人的直覺'}</div>
+      h+=`<div class="res"><div class="verdict ${ok?'ok':'no'}" tabindex="-1"><span class="m">${ok?'答對':'答錯'}</span>${ok?'和研究結果一致':'這也是很多人的直覺'}</div>
         <div class="pair">${ok?'':`<div><span>你的答案</span><b class="strike">${'ABC'[choice]}　${Lv.opts[choice]}</b></div>`}<div><span>正解</span><b class="right">${'ABC'[Lv.right]}　${Lv.opts[Lv.right]}</b></div></div>
         <p class="tk">${Lv.tk}</p><p class="why">${Lv.why}</p>
-        <details><summary>更多說明與出處</summary>${Lv.more.map(p=>`<p>${p}</p>`).join('')}<div class="cite">${Lv.cite.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join('')}</div></details>`;
+        <details><summary>更多說明與出處</summary>${Lv.more.map(p=>`<p>${p}</p>`).join('')}<div class="cite">${Lv.cite.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join('')}</div></details></div>`;
       act.textContent=li===LV.length-1?'看總結':'下一題';act.disabled=false;
       $('hint').textContent=Lv.kind==='forest'?'':'可以用圖下方的時間軸重看過程';
       $('tools').hidden=Lv.kind==='forest';
@@ -404,8 +407,8 @@ function renderQ(){
 }
 function choose(i){if(phase!=='ask')return;choice=i;renderQ()}
 function startRun(){phase='run';t=0;runStart=performance.now();renderQ();if(reduce)toResult()}
-function toResult(){const Lv=LV[li];t=Lv.T;phase='result';results[li]=choice===Lv.right;$('tr').value=1000;replaying=false;renderQ()}
-function top0(){$('qb').scrollTop=0;if(narrow())scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+function toResult(){const Lv=LV[li];t=Lv.T;phase='result';results[li]=choice===Lv.right;$('tr').value=1000;replaying=false;renderQ();const v=document.querySelector('.verdict');if(v)v.focus({preventScroll:true})}
+function top0(){$('qs').scrollTop=0;if(narrow())scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 function next(){hover=-1;if(li>=LV.length-1){phase='end'}else{li++;phase='ask';choice=null;t=0}renderQ();top0()}
 $('act').addEventListener('click',()=>{
   if(phase==='intro'){phase='ask';li=0;choice=null;renderQ();top0()}
@@ -456,7 +459,7 @@ function outline(P,kind){g.save();g.strokeStyle='#1c1b1f';g.lineWidth=kind==='se
 function fmt(h){const hh=Math.floor(h+1e-6),mm=Math.floor((h-hh)*60+1e-6);return hh+':'+String(mm).padStart(2,'0')}
 function frame(now){
   const Lv=cur(),T=Lv.T;
-  if(phase==='run'){t=Math.min(T,(now-runStart)/(Lv.kind==='forest'?1500:5200)*T);const rp=$('rp'),rk=$('rk');if(rp)rp.style.width=(t/T*100)+'%';if(rk)rk.textContent=Lv.kind==='forest'?'':'受壓 '+fmt(t)+' / '+fmt(T);if(t>=T)toResult()}
+  if(phase==='run'){t=Math.min(T,(now-runStart)/(Lv.kind==='forest'?1500:4200)*T);const rp=$('rp'),rk=$('rk');if(rp)rp.style.width=(t/T*100)+'%';if(rk)rk.textContent=Lv.kind==='forest'?'':'受壓 '+fmt(t)+' / '+fmt(T);if(t>=T)toResult()}
   if(phase==='result'&&replaying){t=Math.min(T,(now-runStart)/5200*T);$('tr').value=Math.round(t/T*1000);if(t>=T)replaying=false}
   const tt=phase==='intro'||phase==='ask'?0:phase==='end'?T:t;
   if(phase==='result'&&Lv.kind!=='forest')$('clock').textContent=fmt(tt)+' / '+fmt(T);
