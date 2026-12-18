@@ -3,107 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>躺著也會受傷｜細胞粒子實驗室</title>
-<meta name="description" content="由上千顆細胞粒子組成的組織切面：拖動骨頭、換床面、調床頭角度、讓時間前進，看深層肌肉細胞被擠壓、發熱、壞死。">
+<title>躺著也會受傷｜組織切片實驗室</title>
+<meta name="description" content="H&E 染色風格的互動組織切片：拖動骨頭、換床面、調床頭角度、讓時間前進，用顯微鏡觀察深層肌肉纖維被擠壓與壞死。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#f5f5f7;--mute:#9a9aa0;--hot:#ff2d75;--warm:#ff8a3d;--pale:#fff3d6;--glass:rgba(22,22,26,.62);--bd:rgba(255,255,255,.12)}
+:root{--ink:#26162e;--mute:#7c6a80;--he:#4a2a7a;--eo:#d81b60;--glass:rgba(255,255,255,.74);--bd:rgba(74,42,122,.14)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;background:#07040a;overflow:hidden}
+html,body{height:100%;margin:0;background:#e9dfe5;overflow:hidden}
 body{color:var(--ink);font:15px/1.5 "Inter","Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #gl.drag{cursor:grabbing}#gl.over{cursor:pointer}
-.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 50%,#000000b0 100%)}
-.hot{background:linear-gradient(95deg,#fff,#ffd0de 25%,var(--hot) 60%,var(--warm));-webkit-background-clip:text;background-clip:text;color:transparent}
-.gl{background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-radius:22px}
+.scope{position:fixed;inset:0;pointer-events:none;background:radial-gradient(closest-side at 50% 48%,transparent 78%,rgba(60,30,70,.10) 92%,rgba(40,20,50,.22) 100%)}
+.gl{background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:20px;box-shadow:0 10px 40px -18px rgba(74,42,122,.45)}
 button{font:inherit;color:inherit}
-button:focus-visible,input:focus-visible{outline:2px solid #64d2ff;outline-offset:2px}
-header{position:fixed;top:18px;left:20px;z-index:5;display:flex;align-items:center;gap:12px}
-header h1{font:900 20px/1 "Inter","Noto Sans TC",sans-serif;margin:0;letter-spacing:-.01em}
+button:focus-visible,input:focus-visible{outline:2px solid #2f7de1;outline-offset:2px}
+.he{color:var(--he)}.eo{color:var(--eo)}
+header{position:fixed;top:16px;left:20px;z-index:5;display:flex;align-items:center;gap:12px}
+header h1{font:900 20px/1 "Inter","Noto Sans TC",sans-serif;margin:0}
 header span{font-size:12px;color:var(--mute);display:block;margin-top:4px}
-header i{width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 16px var(--hot);flex:none}
-#info{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--glass);cursor:pointer;font-weight:700;margin-left:6px}
-#panel{position:fixed;left:20px;top:84px;width:300px;z-index:5;padding:18px;display:grid;gap:18px;max-height:calc(100% - 200px);overflow:auto}
-.ctl .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+header .dot{width:12px;height:12px;border-radius:50%;background:conic-gradient(var(--he) 0 50%,var(--eo) 0);flex:none}
+#info{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--glass);cursor:pointer;font-weight:800;color:var(--he)}
+#panel{position:fixed;left:20px;top:80px;width:290px;z-index:5;padding:18px;display:grid;gap:16px;max-height:calc(100% - 190px);overflow:auto}
+.ctl .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .ctl .h b{font-size:14px}
-.wk{font:700 11px "Inter",sans-serif;color:#000;background:var(--ink);border-radius:6px;padding:1px 7px;margin-right:6px}
+.wk{font:800 11px "Inter",sans-serif;color:#fff;background:var(--he);border-radius:6px;padding:1px 7px;margin-right:6px}
 .ctl .h output{font:700 14px "Inter",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:36px;background:transparent;cursor:pointer;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--hot),var(--warm) var(--p,50%),#3a3a3c var(--p,50%))}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--hot),var(--warm) var(--p,50%),#3a3a3c var(--p,50%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ff2d7540,0 4px 10px #0008}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ff2d7540}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#ffffff0d;border-radius:12px;padding:4px}
-.seg button{border:0;background:transparent;color:var(--mute);font-weight:600;font-size:13px;padding:9px 4px;border-radius:9px;cursor:pointer;min-height:40px;transition:.25s}
-.seg button[aria-pressed=true]{background:var(--ink);color:#000}
-.hint{font-size:12px;color:var(--mute);margin-top:6px}
-#read{position:fixed;right:20px;top:18px;z-index:5;width:290px;padding:18px 20px;display:grid;gap:14px}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:34px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--he),var(--eo) var(--p,50%),#e2d6de var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--he),var(--eo) var(--p,50%),#e2d6de var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0002,0 3px 8px #4a2a7a55}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0002,0 3px 8px #4a2a7a55}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#4a2a7a10;border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--mute);font-weight:700;font-size:13px;padding:9px 4px;border-radius:9px;cursor:pointer;min-height:40px;transition:.25s}
+.seg button[aria-pressed=true]{background:#fff;color:var(--he);box-shadow:0 1px 4px #4a2a7a33}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;cursor:pointer}
+.tg input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:14px;background:#d9ccd6;position:relative;cursor:pointer;transition:.25s;flex:none}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.25s}
+.tg input:checked{background:var(--eo)}.tg input:checked::after{left:21px}
+.hint{font-size:12px;color:var(--mute);margin-top:4px}
+#read{position:fixed;right:20px;top:16px;z-index:5;width:280px;padding:16px 18px;display:grid;gap:12px}
 .rd .k{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:6px}
-.rd .v{font:800 34px/1.05 "Inter",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;transition:color .3s}
-.rd .v small{font-size:.45em;color:var(--mute);font-weight:600;margin-left:4px}
-.rd .v.r{color:var(--hot);text-shadow:0 0 24px #ff2d7570}
-.meter{height:8px;border-radius:4px;background:#2c2c2e;overflow:hidden;margin-top:8px;position:relative}
-.meter i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,var(--hot),var(--warm),var(--pale));transition:width .2s}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.row2 .v{font-size:26px}
-#time{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;width:min(760px,calc(100% - 40px))}
-.pb{width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#000;cursor:pointer;display:grid;place-items:center;flex:none}
-.turn{height:52px;border-radius:26px;border:0;padding:0 22px;font-weight:800;font-size:16px;cursor:pointer;flex:none;color:#fff;background:linear-gradient(95deg,var(--hot),var(--warm));box-shadow:0 8px 28px -6px #ff2d75aa;transition:transform .15s}
+.rd .v{font:800 32px/1.05 "Inter",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;transition:color .3s}
+.rd .v small{font-size:.45em;color:var(--mute);font-weight:700;margin-left:4px}
+.rd .v.r{color:var(--eo)}
+.meter{height:8px;border-radius:4px;background:#eadfe6;overflow:hidden;margin-top:8px;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,var(--he),var(--eo));transition:width .2s}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row2 .v{font-size:24px}
+#obj{position:fixed;right:20px;top:252px;z-index:5;display:flex;gap:4px;padding:5px;border-radius:14px}
+#obj button{border:0;background:transparent;border-radius:10px;height:38px;padding:0 12px;font:800 13px "Inter",sans-serif;color:var(--mute);cursor:pointer}
+#obj button[aria-pressed=true]{background:var(--he);color:#fff}
+#obj span{font-size:11px;color:var(--mute);align-self:center;padding:0 6px 0 4px}
+#time{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;width:min(740px,calc(100% - 40px))}
+.pb{width:52px;height:52px;border-radius:50%;border:0;background:var(--he);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.turn{height:52px;border-radius:26px;border:0;padding:0 22px;font-weight:800;font-size:16px;cursor:pointer;flex:none;color:#fff;background:var(--eo);box-shadow:0 8px 22px -8px #d81b60;transition:transform .15s}
 .turn:active{transform:scale(.96)}
 .clock{flex:1;display:grid;gap:6px}
 .clock .top{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
 .clock .top b{color:var(--ink);font:800 18px "Inter",sans-serif;font-variant-numeric:tabular-nums}
-.tl{position:relative;height:8px;border-radius:4px;background:#2c2c2e;overflow:hidden}
-.tl i{position:absolute;inset:0 auto 0 0;background:#ffffff66;border-radius:4px}
+.tl{position:relative;height:8px;border-radius:4px;background:#eadfe6;overflow:hidden}
+.tl i{position:absolute;inset:0 auto 0 0;background:var(--he);border-radius:4px;opacity:.6}
 .spd{display:flex;gap:4px;flex:none}
 .spd button{border:1px solid var(--bd);background:transparent;color:var(--mute);border-radius:10px;padding:0 10px;height:36px;cursor:pointer;font-weight:700;font-size:12px}
-.spd button[aria-pressed=true]{color:#000;background:var(--ink)}
+.spd button[aria-pressed=true]{color:#fff;background:var(--he);border-color:var(--he)}
 .rs{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:transparent;cursor:pointer;flex:none;color:var(--mute)}
-.lbl{position:fixed;z-index:3;font:700 12px "Inter","Noto Sans TC",sans-serif;color:#fff;padding:5px 10px;border-radius:999px;background:#00000090;border:1px solid #ffffff30;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;transition:opacity .3s;opacity:0}
-#drag{position:fixed;z-index:3;pointer-events:none;font:700 13px "Inter","Noto Sans TC",sans-serif;padding:8px 14px;border-radius:999px;background:#fff;color:#000;transform:translate(-50%,-170%);white-space:nowrap;box-shadow:0 8px 24px #0008;transition:opacity .4s;opacity:0;animation:bob 1.6s ease-in-out infinite}
-#drag::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
-@keyframes bob{50%{margin-top:6px}}
-#toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-160%);z-index:8;max-width:min(520px,calc(100% - 40px));padding:14px 18px;display:flex;gap:12px;align-items:flex-start;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-170%);z-index:8;max-width:min(520px,calc(100% - 40px));padding:14px 18px;display:flex;gap:12px;align-items:flex-start;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 #toast.on{transform:translate(-50%,0)}
 #toast .wk{margin-top:2px;flex:none}
-#toast b{display:block;font-size:15px}#toast span{font-size:13px;color:#c7c7cc}
-.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#000000a0;padding:20px}
+#toast b{display:block;font-size:15px}#toast span{font-size:13px;color:#5d4a62}
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(38,22,46,.35);padding:20px}
 .modal[hidden]{display:none}
-.modal .gl{max-width:560px;width:100%;padding:28px;max-height:90%;overflow:auto}
-.modal h2{font:900 40px/1.05 "Inter","Noto Sans TC",sans-serif;margin:0 0 10px;letter-spacing:-.03em}
-.modal p{color:#c7c7cc;margin:0 0 12px}
+.modal .gl{max-width:560px;width:100%;padding:28px;max-height:90%;overflow:auto;background:rgba(255,255,255,.92)}
+.modal h2{font:900 38px/1.08 "Inter","Noto Sans TC",sans-serif;margin:0 0 10px;letter-spacing:-.02em}
+.modal p{color:#4d3b52;margin:0 0 12px}
 .modal .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .modal .stats div{font-size:12px;color:var(--mute)}
 .modal .stats strong{display:block;font:800 30px/1.1 "Inter",sans-serif;color:var(--ink)}
 .modal .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.modal .btns button{height:48px;border-radius:24px;padding:0 22px;border:0;font-weight:800;cursor:pointer;background:var(--ink);color:#000}
-.modal .btns button.sec{background:#ffffff18;color:var(--ink)}
-.modal ol{padding-left:18px;color:#c7c7cc;font-size:13px;margin:6px 0 14px}.modal li{margin-bottom:6px}
+.modal .btns button{height:48px;border-radius:24px;padding:0 22px;border:0;font-weight:800;cursor:pointer;background:var(--he);color:#fff}
+.modal .btns button.sec{background:#4a2a7a14;color:var(--he)}
+.modal ol{padding-left:18px;color:#4d3b52;font-size:13px;margin:6px 0 14px}.modal li{margin-bottom:6px}
 .modal h3{font-size:14px;margin:16px 0 4px}
-.modal a{color:#64d2ff}
+.modal a{color:#2f6fd0}
 .steps{display:grid;gap:10px;margin:16px 0}
-.steps div{display:flex;gap:12px;align-items:center;font-size:14px;color:#d1d1d6}
-.steps kbd{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#ffffff14;border:1px solid var(--bd);font:800 13px "Inter","Noto Sans TC",sans-serif;color:var(--ink)}
+.steps div{display:flex;gap:12px;align-items:center;font-size:14px;color:#3d2c44}
+.steps kbd{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#4a2a7a12;font:800 13px "Inter","Noto Sans TC",sans-serif;color:var(--he)}
 @media(max-width:860px){
-  header{top:12px;left:14px}header span{display:none}
+  header{top:10px;left:14px}header span{display:none}
   #read{left:14px;right:14px;top:58px;width:auto;padding:10px 14px;grid-template-columns:repeat(3,1fr);gap:8px}
-  #read .rd .v{font-size:22px}#read .row2{display:contents}#read .rd .k span+span{display:none}
+  #read .rd .v{font-size:21px}#read .row2{display:contents}#read .rd .k span+span{display:none}
   #read .dm{grid-column:1/-1}#read .dm .v{display:none}#read .dm .k span+span{display:inline}
-  #panel{left:14px;right:14px;top:auto;bottom:90px;width:auto;max-height:32%;padding:12px 14px;gap:10px}
+  #panel{left:14px;right:14px;top:auto;bottom:88px;width:auto;max-height:31%;padding:12px 14px;gap:10px}
   #panel .hint{display:none}
+  #obj{top:auto;right:14px;bottom:calc(88px + 31% + 8px);padding:3px}#obj span{display:none}#obj button{height:32px;padding:0 9px}
   #time{bottom:12px;width:calc(100% - 28px);gap:8px}
+  #toast{width:calc(100% - 28px)}
   .spd{display:none}.turn{padding:0 16px;font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="gl" aria-label="粒子組織切面。拖動發光的骨頭可改變負荷與滑動，在組織上拖曳可以攪動細胞。"></canvas>
-<div class="vig"></div>
+<canvas id="gl" aria-label="H&E 染色風格的組織切片。拖動骨頭可改變負荷與滑動，拖曳空白處可移動切片，滾輪可縮放。"></canvas>
+<div class="scope"></div>
 
-<header><i></i><div><h1>躺著也會受傷</h1><span>細胞粒子實驗室</span></div><button id="info" aria-label="說明與出處">i</button></header>
+<header><span class="dot"></span><div><h1>躺著也會受傷</h1><span>組織切片實驗室 · H&amp;E 染色風格示意</span></div><button id="info" aria-label="說明與出處">i</button></header>
 
 <section id="panel" class="gl" aria-label="控制">
   <div class="ctl"><div class="h"><b><span class="wk">W2</span>體重負荷 F</b><output id="fo">100 N</output></div>
@@ -112,6 +117,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
     <div class="seg" id="surf"><button data-s="0" aria-pressed="false">硬床板</button><button data-s="1" aria-pressed="true">泡棉</button><button data-s="2" aria-pressed="false">氣墊床</button></div></div>
   <div class="ctl"><div class="h"><b><span class="wk">W2</span>床頭角度</b><output id="go">30°</output></div>
     <input id="g" type="range" min="0" max="60" step="5" value="30" aria-label="床頭角度"><div class="hint">也可以把骨頭左右拖，模擬身體下滑</div></div>
+  <label class="tg"><span><span class="wk">W2</span>應變疊圖</span><input type="checkbox" id="ov"></label>
 </section>
 
 <section id="read" class="gl" aria-live="polite">
@@ -120,8 +126,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
     <div class="rd"><div class="k"><span>剪應變 γ</span></div><div class="v" id="gv"></div></div>
     <div class="rd"><div class="k"><span>連續受壓</span></div><div class="v" id="lv"></div></div>
   </div>
-  <div class="rd dm"><div class="k"><span>深層肌肉損傷 <b id="dvs"></b></span><span id="thv"></span></div><div class="v" id="dv"></div><div class="meter"><i id="dm" style="width:0"></i></div></div>
+  <div class="rd dm"><div class="k"><span>壞死肌纖維 <b id="dvs"></b></span><span id="thv"></span></div><div class="v" id="dv"></div><div class="meter"><i id="dm" style="width:0"></i></div></div>
 </section>
+
+<div id="obj" class="gl" role="group" aria-label="物鏡倍率"><span>物鏡</span><button data-z="1" aria-pressed="true">4×</button><button data-z="1.8" aria-pressed="false">10×</button><button data-z="2.8" aria-pressed="false">20×</button></div>
 
 <section id="time" class="gl" aria-label="時間">
   <button class="pb" id="play" aria-label="開始"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path id="pi" d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button>
@@ -134,16 +142,17 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 <div id="toast" class="gl" role="status"><span class="wk" id="tw">W2</span><div><b id="tt"></b><span id="ts"></span></div></div>
 
 <div class="modal" id="intro"><div class="gl">
-  <h2>你來照顧<br><span class="hot">這塊組織 8 小時。</span></h2>
-  <p>每一顆光點都是一個細胞。上方發光的圓是骨頭，往下依序是肌肉、脂肪、皮膚和床面。細胞越熱，代表越接近損傷門檻；變成灰燼色，就是壞死了。</p>
+  <h2>在顯微鏡下，<br><span class="eo">照顧這塊組織 8 小時。</span></h2>
+  <p>這是一張薦骨附近的組織切片示意，用 H&amp;E 染色的配色：<span class="eo">粉紅</span>是細胞質與膠原，<span class="he">紫色</span>是細胞核。由上而下依序是骨頭、骨骼肌、脂肪、真皮、表皮，最下面是床面。</p>
   <div class="steps">
-    <div><kbd>拖</kbd>拖動骨頭：上下改變負荷，左右模擬身體下滑；在組織上拖曳可以攪動細胞</div>
+    <div><kbd>拖</kbd>拖動骨頭：上下改變負荷，左右模擬身體下滑</div>
     <div><kbd>床</kbd>換床面：接觸面積變大，應力就下降</div>
-    <div><kbd>▶</kbd>讓時間前進：壓越久，肌肉能承受的門檻越低</div>
+    <div><kbd>▶</kbd>讓時間前進：壓越久，肌纖維能承受的門檻越低</div>
     <div><kbd>T</kbd>適時按「翻身」，讓組織休息</div>
+    <div><kbd>鏡</kbd>切換物鏡倍率或用滾輪放大，拖曳空白處移動切片</div>
   </div>
-  <p style="font-size:13px;color:var(--mute)">目標：8 小時後深層肌肉損傷保持 0%，翻身次數越少越好。</p>
-  <div class="btns"><button id="go1">開始挑戰</button><button class="sec" id="go2">先自己玩玩看</button></div>
+  <p style="font-size:13px;color:var(--mute)">目標：8 小時後沒有任何壞死的肌纖維，翻身次數越少越好。</p>
+  <div class="btns"><button id="go1">開始挑戰</button><button class="sec" id="go2">先自己看看</button></div>
 </div></div>
 
 <div class="modal" id="end" hidden><div class="gl">
@@ -158,6 +167,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
     <li>Week 2 Solid Mechanics：應力 σ = F/A、剪應變 γ（第 29–30 頁）；變形模式「Shear: skin ulcers from bed rest」（第 27 頁）；組織楊氏模數，骨 10–20 GPa、皮膚 15–40 kPa（第 42 頁）。</li>
     <li>Week 3 Viscoelastic Materials：皮膚屬黏彈性材料（第 11 頁）。</li>
     <li>Week 4：潛變「progressive deformation under constant stress over time」，連結臥床病人的壓力性損傷（第 5 頁）。</li>
+    <li>Week 6 Complexity and Organization of Vertebrate Body：結締組織負責支撐並儲存脂肪（第 51 頁），基質中的膠原纖維（第 53 頁）；骨骼肌纖維是多核細胞（第 59 頁）。</li>
     <li>Week 10 Cardiovascular System：微血管小動脈端血壓約 35 mmHg（第 14 頁）。</li>
   </ol>
   <h3>研究資料</h3>
@@ -167,7 +177,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
     <li>氣墊床可能降低風險，證據確定性低：Shi 等人，Cochrane，2021。<a href="https://pubmed.ncbi.nlm.nih.gov/34398473/" target="_blank" rel="noopener">連結</a></li>
     <li>住院成人盛行率 12.8%：Li 等人，2020。<a href="https://pubmed.ncbi.nlm.nih.gov/32113142/" target="_blank" rel="noopener">連結</a></li>
   </ol>
-  <p style="font-size:13px;color:var(--mute)">負荷、床面面積、損傷累積與細胞顏色都是教學用的簡化模型，不是有限元素計算，也不是翻身時間建議或醫療建議。</p>
+  <p style="font-size:13px;color:var(--mute)">切片為程式繪製的示意圖，不是真實病理影像。負荷、床面面積與損傷累積都是教學用的簡化模型，不是翻身時間建議或醫療建議。</p>
   <div class="btns"><button id="closeA">關閉</button></div>
 </div></div>
 
@@ -179,16 +189,15 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=innerWidth<860;
 const fill=e=>e.style.setProperty('--p',((+e.value-+e.min)/(+e.max-+e.min)*100)+'%');
 
+/* ---------- simulation ---------- */
 const AREA=[10,40,80],SPREAD=[.62,1,1.45],SNAME=['硬床板','泡棉','氣墊床'];
 const S={F:100,s:1,ang:30,h:0,load:0,dmg:0,turns:0,play:false,spd:20,lift:0,liftT:-1,ended:false,challenge:false,firstDmg:false};
 const thrK=h=>h<=1?32:h>=2?9:32-23*(h-1);
 const sigma=()=>10*S.F/AREA[S.s];
 const gamma=()=>Math.tan(S.ang*Math.PI/180)*.5;
 const eff=()=>sigma()*(1+.6*gamma());
-
 const seen={};let tT=0;
-function toast(key,wk,t,s){if(seen[key])return;seen[key]=1;$('tw').textContent=wk;$('tt').textContent=t;$('ts').textContent=s;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),5200)}
-
+function toast(key,wk,t,s){if(seen[key])return;seen[key]=1;$('tw').textContent=wk;$('tt').textContent=t;$('ts').textContent=s;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),5600)}
 const F=$('f'),G=$('g');
 function ui(){
   F.value=S.F;G.value=S.ang;fill(F);fill(G);
@@ -206,9 +215,10 @@ function ui(){
   $('tp').style.width=clamp(S.h/8,0,1)*100+'%';
   $('mode').textContent=S.challenge?'照護挑戰 8 小時':'自由操作';
 }
-F.addEventListener('input',()=>{S.F=+F.value;ui();toast('F','W2','應力 σ = F ⁄ A','力越大、接觸面積越小，應力就越大。')});
+F.addEventListener('input',()=>{S.F=+F.value;ui();toast('F','W2','應力 σ = F ⁄ A','力越大、接觸面積越小，骨頭下方的肌纖維被壓得越扁。')});
 G.addEventListener('input',()=>{S.ang=+G.value;ui();toast('G','W2','剪力：床頭抬高，身體下滑','課堂第 27 頁：“Shear: skin ulcers from bed rest.”')});
 $('surf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.s=+b.dataset.s;ui();toast('S','W2','面積變大，應力變小','同樣的體重，氣墊床讓身體陷入，用更大面積分擔。')});
+$('ov').addEventListener('change',()=>toast('O','W2','應變疊圖','顏色越深紅，代表該處變形越接近損傷門檻。最深的地方在骨頭下方，而不是皮膚。'));
 document.querySelectorAll('#spd button').forEach(b=>b.addEventListener('click',()=>{S.spd=+b.dataset.v;document.querySelectorAll('#spd button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 function setPlay(p){S.play=p;$('pi').setAttribute('d',p?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z');$('play').setAttribute('aria-label',p?'暫停':'開始');
   if(p)toast('P','W4','潛變：力沒變，組織還在陷','課堂第 5 頁：progressive deformation under constant stress over time.')}
@@ -228,132 +238,161 @@ $('about').addEventListener('click',e=>{if(e.target.id==='about')$('about').hidd
 function finish(){
   S.ended=true;setPlay(false);const d=Math.round(S.dmg*100);
   $('e1').textContent=S.turns;$('e2').textContent=d+'%';$('e3').textContent=SNAME[S.s];
-  $('eh').innerHTML=d===0?'<span class="hot">零損傷。</span>':'深層肌肉<br><span class="hot">受損 '+d+'%。</span>';
-  $('ep').textContent=d===0?(S.turns<=4?'翻身次數也很省。換個床面或加大負荷，再試一次。':'組織安全了。試試看能不能用更少的翻身次數做到。'):'皮膚表面可能仍然完整，損傷卻藏在骨頭旁的深層。試試換床面，或更早翻身。';
+  $('eh').innerHTML=d===0?'<span class="eo">零壞死。</span>':'深層肌纖維<br><span class="eo">損傷 '+d+'%。</span>';
+  $('ep').textContent=d===0?(S.turns<=4?'翻身次數也很省。換個床面或加大負荷，再試一次。':'組織安全了。試試看能不能用更少的翻身次數做到。'):'放大看看：表皮仍然完整，壞死的肌纖維卻藏在骨頭旁的深層。試試換床面，或更早翻身。';
   $('end').hidden=false;
 }
 ui();
 
-/* ---------- particle tissue ---------- */
+/* ---------- slide geometry (virtual 1700 x 900) ---------- */
 const cv=$('gl'),cx=cv.getContext('2d');
-const VW=1700,VH=900,BX=850,BY=330,BR=112,YM=560,YF=640,YS=666,YB=770,XL=370,XR=1330;
-const VIEW=mobile?{x:350,y:120,w:1000,h:700}:{x:0,y:40,w:1700,h:820};
-let sc=1,ox=0,oy=0,dpr=1;
+const BX=850,BY=300,BR=108,YM=540,YF=636,YD=704,YE=722,YB=800,XL=360,XR=1340;
+const VIEW=mobile?{x:340,y:110,w:1020,h:720}:{x:60,y:40,w:1580,h:800};
+let base={s:1,x:0,y:0},zoom={z:1,tz:1,px:0,py:0,tpx:0,tpy:0},dpr=1;
 function size(){
   dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
-  let ax=0,ay=0,aw=innerWidth,ah=innerHeight;
-  if(mobile){ay=110;ah=innerHeight-110-(innerHeight*.32+110)}
-  sc=Math.min(aw/VIEW.w,ah/VIEW.h);ox=ax+(aw-VIEW.w*sc)/2-VIEW.x*sc;oy=ay+(ah-VIEW.h*sc)/2-VIEW.y*sc;
+  let ay=0,ah=innerHeight;if(mobile){ay=104;ah=innerHeight-104-(innerHeight*.31+96)}
+  base.s=Math.min(innerWidth/VIEW.w,ah/VIEW.h);base.x=(innerWidth-VIEW.w*base.s)/2-VIEW.x*base.s;base.y=ay+(ah-VIEW.h*base.s)/2-VIEW.y*base.s;
 }
 addEventListener('resize',size);size();
-const toV=(px,py)=>[(px-ox)/sc,(py-oy)/sc];
+const SC=()=>base.s*zoom.z;
+const toV=(px,py)=>[(px-base.x-zoom.px)/SC(),(py-base.y-zoom.py)/SC()];
+function zoomAt(z,vx,vy,smooth){z=clamp(z,1,3.2);const sx=base.x+vx*base.s*zoom.z+zoom.px,sy=base.y+vy*base.s*zoom.z+zoom.py;
+  zoom.tz=z;zoom.tpx=sx-base.x-vx*base.s*z;zoom.tpy=sy-base.y-vy*base.s*z;if(z===1){zoom.tpx=0;zoom.tpy=0}if(!smooth){zoom.z=z;zoom.px=zoom.tpx;zoom.py=zoom.tpy}
+  document.querySelectorAll('#obj button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.z-z)<.05))}
+document.querySelectorAll('#obj button').forEach(b=>b.addEventListener('click',()=>{const z=+b.dataset.z;
+  zoom.tz=z;const fx=BX,fy=(BY+BR+YE)/2+20;zoom.tpx=innerWidth/2-base.x-fx*base.s*z;zoom.tpy=(mobile?base.y+VIEW.h*base.s/2+base.y*0:innerHeight/2)-base.y-fy*base.s*z;
+  if(z===1){zoom.tpx=0;zoom.tpy=0}document.querySelectorAll('#obj button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(z>1)toast('Z','W6','放大觀察','肌纖維邊緣的紫色小點是細胞核，課堂第 59 頁提到骨骼肌纖維是多核細胞；脂肪細胞則是一顆顆大空泡。')}));
+cv.addEventListener('wheel',e=>{e.preventDefault();const[vx,vy]=toV(e.clientX,e.clientY);zoomAt(zoom.tz*Math.exp(-e.deltaY*.0015),vx,vy,true)},{passive:false});
 
-/* build particles */
-const P=[];const sp=mobile?11:8.5;
-function add(x,y,L){P.push({rx:x,ry:y,x,y,vx:0,vy:0,L,q:0,j:Math.random()*6.28,dead:0})}
-for(let y=70;y<YB;y+=sp)for(let x=XL;x<=XR;x+=sp){
-  const jx=x+(Math.random()-.5)*sp*.8,jy=y+(Math.random()-.5)*sp*.8;
-  if(Math.hypot(jx-BX,jy-BY)<BR+4)continue;
-  const L=jy<YM?0:jy<YF?1:jy<YS?2:3;
-  if(L===2&&Math.random()<.0)continue;
-  add(jx,jy,L);
-}
-const BONE=[];for(let i=0;i<(mobile?380:700);i++){const a=Math.random()*6.283,r=BR*Math.sqrt(Math.random());BONE.push({a,r,j:Math.random()*6.28})}
-/* layer colours: rgb */
-const BASE=[[196,52,86],[232,180,92],[246,190,168],[150,150,160]];
-const BEDC=[[150,150,160],[190,170,255],[90,200,250]];
-const ASH=[150,128,138];
-function ramp(e){e=clamp(e,0,1);const c=[[255,45,117],[255,138,61],[255,243,214]];if(e<.5){const t=e/.5;return c[0].map((v,i)=>v+(c[1][i]-v)*t)}const t=(e-.5)/.5;return c[1].map((v,i)=>v+(c[2][i]-v)*t)}
-/* glow sprite */
-const spr=document.createElement('canvas');spr.width=spr.height=64;{const g=spr.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
-const tint={};function glow(rgb){const k=rgb.map(v=>v>>4).join();if(tint[k])return tint[k];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.drawImage(spr,0,0);g.globalCompositeOperation='source-in';g.fillStyle=`rgb(${rgb.map(v=>(v>>4)<<4)})`;g.fillRect(0,0,64,64);return tint[k]=c}
+/* random */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
-/* pointer: drag bone or stir the tissue */
-let drag=null,stir=null,hover=false;
+/* muscle fibres (cross-section) */
+const MU=[];{const sx=34,sy=30;for(let r=0,y=60;y<YM-8;r++,y+=sy)for(let x=XL+(r%2?sx/2:0);x<=XR;x+=sx){
+  const cx0=x+(rnd()-.5)*8,cy0=y+(rnd()-.5)*8;if(Math.hypot(cx0-BX,cy0-BY)<BR+16)continue;
+  const nn=rnd()<.6?1:2,nuc=[];for(let i=0;i<nn;i++)nuc.push(rnd()*6.283);
+  MU.push({x:cx0,y:cy0,rx:13+rnd()*4,ry:11.5+rnd()*3.5,rot:rnd()*3.14,l:rnd()*.08,nuc,q:0,dead:0,j:rnd()})}}
+/* adipocytes */
+const FA=[];{const s=40;for(let r=0,y=YM+16;y<YF-6;r++,y+=s*.86)for(let x=XL+(r%2?s/2:0);x<=XR;x+=s){FA.push({x:x+(rnd()-.5)*8,y:y+(rnd()-.5)*6,r:17+rnd()*5,n:rnd()*6.283,hasN:rnd()<.35})}}
+/* dermis collagen + fibroblasts */
+const COL=[];for(let i=0;i<90;i++){const y=YF+6+rnd()*(YD-YF-12),x=XL+rnd()*(XR-XL-60);COL.push({x,y,len:40+rnd()*70,a:(rnd()-.5)*.5,w:rnd()*6.283})}
+const FB=[];for(let i=0;i<70;i++)FB.push({x:XL+rnd()*(XR-XL),y:YF+8+rnd()*(YD-YF-14),a:(rnd()-.5)*.6});
+/* epidermis cells */
+const EP=[];for(let x=XL;x<=XR;x+=7)EP.push({x:x+(rnd()-.5)*2,o:rnd()});
+/* bone osteons */
+const OS=[];for(let i=0;i<7;i++){const a=rnd()*6.283,r=rnd()*(BR-34);OS.push({x:Math.cos(a)*r,y:Math.sin(a)*r,r:16+rnd()*10})}
+const LAC=[];for(let i=0;i<70;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*(BR-6);LAC.push({x:Math.cos(a)*r,y:Math.sin(a)*r,a:rnd()*3})}
+/* inflammatory cells: appear near dead fibres */
+const INF=[];for(let i=0;i<260;i++)INF.push({i:Math.floor(rnd()*1e6),ox:(rnd()-.5)*40,oy:(rnd()-.5)*36,t:rnd()});
+
+/* ---------- deformation field ---------- */
 const cur={d:20,sh:0,lift:0,soft:.4,spread:1,I:.5,bx:BX,by:BY};
-const onBone=(vx,vy)=>Math.hypot(vx-cur.bx,vy-cur.by)<BR*1.15;
+const gap=YE-(BY+BR);
+function disp(x,y){
+  const d=cur.d,db=d*cur.soft,sh=cur.sh,sx=118*cur.spread,ddx=x-BX;
+  if(y>=YE){const q=clamp((y-YE)/(YB-YE),0,1),w=Math.exp(-((ddx/(sx*1.6))**2));return[0,db*w*(1-q*.75),0,0]}
+  if(y<BY){const w=Math.exp(-((ddx/300)**2));return[sh*w,d*w,0,0]}
+  const surf=BY+BR*Math.sqrt(Math.max(0,1-(ddx/BR)**2)),s=clamp((y-surf)/gap,0,1),ww=sx*(1+s*1.25),w=Math.exp(-((ddx/ww)**2));
+  const dy=w*(d*(1-s)+db*s),dx=sh*(1-s)*Math.exp(-((ddx/420)**2))+(ddx/ww)*w*(d-db)*.42*Math.sin(Math.PI*s);
+  const g=(s+.04)/.2,pr=g*Math.exp(1-g),I=cur.I*Math.exp(-((ddx/(sx*.95))**2))*pr+Math.abs(sh)/110*.22*(1-s);
+  const c=clamp((d-db)/gap*w*(1.25-s)*1.5,0,.62);
+  return[dx,dy,c,I,pr*Math.exp(-((ddx/130)**2))];
+}
+
+/* ---------- pointer ---------- */
+let drag=null,pan=null,hover=false;
+const onBone=(vx,vy)=>Math.hypot(vx-cur.bx,vy-cur.by)<BR*1.1;
 cv.addEventListener('pointerdown',e=>{const[vx,vy]=toV(e.clientX,e.clientY);cv.setPointerCapture(e.pointerId);
-  if(onBone(vx,vy)){drag={x:e.clientX,y:e.clientY,F:S.F,a:S.ang};seen.drag=1;cv.classList.add('drag')}else stir={x:vx,y:vy,px:vx,py:vy};e.preventDefault()});
-cv.addEventListener('pointermove',e=>{const[vx,vy]=toV(e.clientX,e.clientY);
-  if(drag){const k=520/innerHeight;S.F=clamp(Math.round((drag.F+(e.clientY-drag.y)*k)/5)*5,40,200);S.ang=clamp(Math.round((drag.a+(e.clientX-drag.x)*.15)/5)*5,0,60);ui();
-    toast('F','W2','應力 σ = F ⁄ A','往下壓：力越大，骨頭下方的細胞越擠、越熱。');if(Math.abs(e.clientX-drag.x)>30)toast('G','W2','剪力：身體下滑','課堂第 27 頁：“Shear: skin ulcers from bed rest.”')}
-  else if(stir){stir.px=stir.x;stir.py=stir.y;stir.x=vx;stir.y=vy}
-  else if(e.pointerType==='mouse'){hover=onBone(vx,vy);cv.classList.toggle('over',hover)}});
-const up=()=>{drag=null;stir=null;cv.classList.remove('drag')};
+  if(onBone(vx,vy)){drag={x:e.clientX,y:e.clientY,F:S.F,a:S.ang};seen.drag=1}else pan={x:e.clientX,y:e.clientY,px:zoom.tpx,py:zoom.tpy};cv.classList.add('drag');e.preventDefault()});
+cv.addEventListener('pointermove',e=>{
+  if(drag){const k=500/innerHeight;S.F=clamp(Math.round((drag.F+(e.clientY-drag.y)*k)/5)*5,40,200);S.ang=clamp(Math.round((drag.a+(e.clientX-drag.x)*.15)/5)*5,0,60);ui();
+    toast('F','W2','應力 σ = F ⁄ A','往下壓：骨頭下方的肌纖維被壓扁、顏色變淡（缺血）。');if(Math.abs(e.clientX-drag.x)>30)toast('G','W2','剪力：身體下滑','課堂第 27 頁：“Shear: skin ulcers from bed rest.”')}
+  else if(pan&&zoom.tz>1){zoom.tpx=pan.px+(e.clientX-pan.x);zoom.tpy=pan.py+(e.clientY-pan.y);zoom.px=zoom.tpx;zoom.py=zoom.tpy}
+  else if(e.pointerType==='mouse'){const[vx,vy]=toV(e.clientX,e.clientY);hover=onBone(vx,vy);cv.classList.toggle('over',hover)}});
+const up=()=>{drag=null;pan=null;cv.classList.remove('drag')};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 
-/* loop */
+/* ---------- drawing ---------- */
+const BEDS=[{f:'#cfcfd6',l:'硬床板'},{f:'#e6def3',l:'泡棉床墊'},{f:'#dbeefb',l:'氣墊床'}];
+function band(yTop,yBot,fillStyle){cx.beginPath();for(let x=XL;x<=XR;x+=20){const[dx,dy]=disp(x,yTop);cx[x===XL?'moveTo':'lineTo'](x+dx,yTop+dy)}
+  for(let x=XR;x>=XL;x-=20){const[dx,dy]=disp(x,yBot);cx.lineTo(x+dx,yBot+dy)}cx.closePath();cx.fillStyle=fillStyle;cx.fill()}
+function heat(I){I=clamp(I,0,1.2);return I<.5?`rgba(216,27,96,${I*.5})`:`rgba(${(216+(120-216)*(I-.5)*2)|0},${(27*(1-(I-.5)*2))|0},${(96-60*(I-.5)*2)|0},${.25+.35*(I-.5)})`}
+
 let last=performance.now(),T=0,uiT=0;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
   if(S.liftT>=0){S.liftT+=dt;S.lift=Math.sin(Math.min(1,S.liftT/1.2)*Math.PI);if(S.liftT>=.6)S.load=0;if(S.liftT>=1.2){S.liftT=-1;S.lift=0}}
   if(S.play&&!S.ended){const dH=dt*S.spd/60;S.h+=dH;
     if(S.lift<.5){S.load+=dH;const th=thrK(S.load),e=eff();if(e>th){S.dmg=clamp(S.dmg+(e/th-1)*dH*.12,0,1);
-      if(!S.firstDmg){S.firstDmg=true;toast('D','DTPI','骨頭旁的肌肉細胞開始壞死','皮膚還完整，傷卻從最深層開始：這就是深部組織壓力性損傷。')}}}
+      if(!S.firstDmg){S.firstDmg=true;toast('D','DTPI','骨頭旁的肌纖維開始壞死','壞死纖維染得更紅、細胞核消失（示意）。表皮仍然完整，這就是深部組織壓力性損傷。')}}}
     if(S.challenge&&S.h>=8){S.h=8;ui();finish()}}
   uiT+=dt;if(uiT>.1){uiT=0;ui()}
-
-  /* targets */
-  const L=S.lift,th=thrK(S.load),e=eff(),creep=1-Math.exp(-S.load/1.1),sp=SPREAD[S.s];
-  const a=1-Math.exp(-dt*(reduce?30:4));
-  cur.d=lerp(cur.d,(14+72*Math.pow(clamp(S.F/200,0,1),.8)/Math.sqrt(sp)+30*creep)*(1-L),a);
-  cur.sh=lerp(cur.sh,gamma()*110*(1-L),a);cur.lift=lerp(cur.lift,L,Math.min(1,a*2));
+  const L=S.lift,th=thrK(S.load),e=eff(),creep=1-Math.exp(-S.load/1.1),sp=SPREAD[S.s],a=1-Math.exp(-dt*(reduce?30:4));
+  cur.d=lerp(cur.d,(14+70*Math.pow(clamp(S.F/200,0,1),.8)/Math.sqrt(sp)+30*creep)*(1-L),a);
+  cur.sh=lerp(cur.sh,gamma()*100*(1-L),a);cur.lift=lerp(cur.lift,L,Math.min(1,a*2));
   cur.soft=lerp(cur.soft,[.06,.38,.6][S.s],a);cur.spread=lerp(cur.spread,sp,a);
   cur.I=lerp(cur.I,clamp(e/th,0,2.2)*.5*(1-L),a);
-  const d=cur.d,db=d*cur.soft,sh=cur.sh,sx=118*cur.spread;
-  cur.bx=BX+sh;cur.by=BY+d-cur.lift*60;
-  const gap=YS-(BY+BR);
-  const killT=1-S.dmg*.62;
+  cur.bx=BX+cur.sh;cur.by=BY+cur.d-cur.lift*55;
+  zoom.z=lerp(zoom.z,zoom.tz,1-Math.exp(-dt*6));zoom.px=lerp(zoom.px,zoom.tpx,1-Math.exp(-dt*6));zoom.py=lerp(zoom.py,zoom.tpy,1-Math.exp(-dt*6));
+  const ov=$('ov').checked,killT=1-S.dmg*.62;
 
-  /* trails */
-  cx.setTransform(dpr,0,0,dpr,0,0);cx.globalCompositeOperation='source-over';
-  cx.fillStyle=reduce?'#07040a':'rgba(7,4,10,.38)';cx.fillRect(0,0,innerWidth,innerHeight);
-  cx.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
-  cx.globalCompositeOperation='lighter';
+  /* background: glass slide */
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#efe6eb';cx.fillRect(0,0,innerWidth,innerHeight);
+  const s=SC();cx.setTransform(dpr*s,0,0,dpr*s,dpr*(base.x+zoom.px),dpr*(base.y+zoom.py));
 
-  const bedC=BEDC[S.s],hot=[];
-  const sz=mobile?3.6:2.6;
-  for(const p of P){
-    let dx=0,dy=0,I=0;const ddx=p.rx-BX;
-    if(p.L===3){const q=(p.ry-YS)/(YB-YS),w=Math.exp(-((ddx/(sx*1.6))**2));dy=db*w*(1-q*.75)}
-    else if(p.ry<BY){const w=Math.exp(-((ddx/300)**2));dy=d*w;dx=sh*w}
-    else{const s=clamp((p.ry-(BY+BR*Math.sqrt(Math.max(0,1-(ddx/BR)**2))))/gap,0,1);
-      const ww=sx*(1+s*1.25),w=Math.exp(-((ddx/ww)**2));
-      dy=w*(d*(1-s)+db*s);dx=sh*(1-s)*Math.exp(-((ddx/420)**2))+(ddx/ww)*w*(d-db)*.42*Math.sin(Math.PI*s);
-      const g=(s+.04)/.2,pr=g*Math.exp(1-g);I=cur.I*Math.exp(-((ddx/(sx*.95))**2))*pr+Math.abs(sh)/110*.22*(1-s);
-      if(p.L<=1)p.q=Math.exp(-((ddx/(118*1.1))**2))*pr;}
-    /* death */
-    if(S.dmg>0&&p.L<=1&&p.q>killT+p.j*.01)p.dead=Math.min(1,p.dead+dt*1.5);
-    if(S.dmg===0)p.dead=0;
-    /* spring + flow noise */
-    const wob=1.4*(1-p.dead*.85),tx=p.rx+dx+Math.sin(T*.9+p.j)*wob,ty=p.ry+dy+Math.cos(T*.7+p.j*1.3)*wob;
-    p.vx+=(tx-p.x)*.09;p.vy+=(ty-p.y)*.09;
-    if(stir){const sx2=p.x-stir.x,sy2=p.y-stir.y,dd=sx2*sx2+sy2*sy2;if(dd<5000){const f=1-dd/5000;p.vx+=(stir.x-stir.px)*.35*f+sx2*.02*f;p.vy+=(stir.y-stir.py)*.35*f+sy2*.02*f}}
-    const bxd=p.x-cur.bx,byd=p.y-cur.by,bd=Math.hypot(bxd,byd);if(bd<BR+3&&p.L<3){const k=(BR+3-bd)/bd;p.x+=bxd*k;p.y+=byd*k}
-    p.vx*=.8;p.vy*=.8;p.x+=p.vx;p.y+=p.vy;
-    /* colour */
-    let c=p.L===3?bedC:BASE[p.L],al=p.L===3?.45:.55;
-    if(I>.05&&p.L<3){c=ramp(I/1.1);const t=clamp((I-.05)/.35,0,1);c=BASE[p.L].map((v,i)=>v+(c[i]-v)*t);al=.55+.4*t;if(I>.45&&!p.dead)hot.push(p,I)}
-    if(p.dead>0){c=c.map((v,i)=>v+(ASH[i]-v)*p.dead);al=lerp(al,.5,p.dead)}
-    cx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${al})`;cx.fillRect(p.x-sz/2,p.y-sz/2,sz,sz);
+  /* bed */
+  const bed=BEDS[S.s];band(YE,YB,bed.f);
+  if(S.s===1){cx.strokeStyle='#c7b9e3';cx.lineWidth=1.2;for(let i=0;i<60;i++){const x=XL+((i*97)%(XR-XL)),y=YE+12+((i*37)%60),[dx,dy]=disp(x,y);cx.beginPath();cx.arc(x+dx,y+dy,5+(i%4)*2,0,6.283);cx.stroke()}}
+  if(S.s===2){cx.strokeStyle='#a9d6f3';cx.lineWidth=2;for(let x=XL+30;x<XR;x+=70){const[dx,dy]=disp(x,YE+40);cx.beginPath();cx.ellipse(x+dx,YE+40+dy,30,26,0,0,6.283);cx.stroke()}}
+  /* tissue base: muscle interstitium, fat, dermis, epidermis */
+  band(40,YM,'#f6dbe6');band(YM,YF,'#fbf3f6');band(YF,YD,'#eeaac5');band(YD,YE,'#b98ab8');
+  /* stratum corneum line + basal layer */
+  cx.strokeStyle='#f3c9dc';cx.lineWidth=3;cx.beginPath();for(let x=XL;x<=XR;x+=14){const[dx,dy]=disp(x,YE-1);cx[x===XL?'moveTo':'lineTo'](x+dx,YE-1+dy)}cx.stroke();
+  cx.fillStyle='#5a2f7f';for(const p of EP){const[dx,dy]=disp(p.x,YD+3);cx.beginPath();cx.ellipse(p.x+dx,YD+3+dy,3,2.2,0,0,6.283);cx.fill()}
+  cx.fillStyle='rgba(110,60,140,.55)';for(const p of EP){if(p.o<.5)continue;const yy=YD+9+p.o*6,[dx,dy]=disp(p.x,yy);cx.beginPath();cx.ellipse(p.x+dx,yy+dy,2.4,1.6,0,0,6.283);cx.fill()}
+  /* dermis collagen */
+  cx.strokeStyle='rgba(214,90,140,.55)';cx.lineWidth=2.2;cx.lineCap='round';
+  for(const c of COL){cx.beginPath();for(let t=0;t<=1.0001;t+=.2){const x=c.x+t*c.len*Math.cos(c.a),y=c.y+t*c.len*Math.sin(c.a)+Math.sin(t*9+c.w)*3,[dx,dy]=disp(x,y);cx[t?'lineTo':'moveTo'](x+dx,y+dy)}cx.stroke()}
+  cx.fillStyle='#4b2a6e';for(const f of FB){const[dx,dy,c]=disp(f.x,f.y);cx.beginPath();cx.ellipse(f.x+dx,f.y+dy,4.5,1.6*(1-c*.5),f.a,0,6.283);cx.fill()}
+  /* adipocytes */
+  for(const f of FA){const[dx,dy,c]=disp(f.x,f.y);const x=f.x+dx,y=f.y+dy;cx.beginPath();cx.ellipse(x,y,f.r*(1+c*.5),f.r*(1-c*.7),0,0,6.283);cx.fillStyle='#fffafc';cx.fill();cx.strokeStyle='#d98fb3';cx.lineWidth=1.6;cx.stroke();
+    if(f.hasN){cx.fillStyle='#4b2a6e';cx.beginPath();cx.ellipse(x+Math.cos(f.n)*f.r*.92,y+Math.sin(f.n)*f.r*(1-c*.7)*.92,3.6,1.6,f.n+1.57,0,6.283);cx.fill()}}
+  /* muscle fibres */
+  const deadList=[];
+  for(const m of MU){const[dx,dy,c,I,q]=disp(m.x,m.y);m.q=q||0;
+    if(S.dmg>0&&m.q>killT+m.j*.04)m.dead=Math.min(1,m.dead+dt*1.2);if(S.dmg===0)m.dead=0;
+    const x=m.x+dx,y=m.y+dy,k=c,rx=m.rx*(1+k*.55),ry=m.ry*(1-k);
+    const pale=k*1.1,dd=m.dead;
+    const L0=74+m.l*60;let hue=338,sat=58,lig=L0+pale*10;
+    if(dd>0){sat=lerp(sat,80,dd);lig=lerp(lig,62,dd)}
+    cx.fillStyle=`hsl(${hue},${sat}%,${Math.min(92,lig)}%)`;
+    cx.beginPath();cx.ellipse(x,y,rx,ry,m.rot*(1-k),0,6.283);cx.fill();
+    if(dd>.3){cx.strokeStyle=`rgba(255,240,246,${dd*.9})`;cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x-rx*.6,y-ry*.2);cx.lineTo(x+rx*.4,y+ry*.3);cx.stroke();deadList.push(m,x,y)}
+    if(dd<.8){cx.fillStyle=`rgba(75,42,110,${1-dd})`;for(const n of m.nuc){cx.beginPath();cx.ellipse(x+Math.cos(n)*rx*.82,y+Math.sin(n)*ry*.82,3.4,1.7,n+1.57,0,6.283);cx.fill()}}
+    if(ov&&I>.06){cx.fillStyle=heat(I);cx.beginPath();cx.ellipse(x,y,rx+3,ry+3,0,0,6.283);cx.fill()}
   }
-  /* glow on hot cells */
-  for(let i=0;i<hot.length;i+=2){const p=hot[i],I=hot[i+1];cx.globalAlpha=clamp((I-.4)*.7,0,.5);const r=I>.9?20:13;cx.drawImage(glow(ramp(I/1.1)),p.x-r,p.y-r,r*2,r*2)}
-  cx.globalAlpha=1;
+  if(ov){for(const f of FA){const[dx,dy,c,I]=disp(f.x,f.y);if(I>.06){cx.fillStyle=heat(I);cx.beginPath();cx.arc(f.x+dx,f.y+dy,f.r,0,6.283);cx.fill()}}}
+  /* inflammatory cells around necrosis */
+  if(deadList.length){cx.fillStyle='#3b1d5c';const n=deadList.length/3;for(const p of INF){const k=p.i%n,m=deadList[k*3];if(m.dead<.6||p.t>m.dead-.4)continue;cx.beginPath();cx.arc(deadList[k*3+1]+p.ox,deadList[k*3+2]+p.oy,2.6,0,6.283);cx.fill()}}
   /* bone */
-  const bh=hover||drag?1:0;
-  cx.globalAlpha=.1+.08*bh;cx.drawImage(glow([255,240,225]),cur.bx-BR*1.9,cur.by-BR*1.9,BR*3.8,BR*3.8);cx.globalAlpha=1;
-  for(const b of BONE){const r=b.r+Math.sin(T*1.5+b.j)*1.5,x=cur.bx+Math.cos(b.a+T*.04)*r,y=cur.by+Math.sin(b.a+T*.04)*r;cx.fillStyle=`rgba(255,246,232,${.5+.3*(1-b.r/BR)})`;cx.fillRect(x-1.6,y-1.6,3.2,3.2)}
-  /* labels */
-  cx.globalCompositeOperation='source-over';
-  cx.font='600 22px Inter,"Noto Sans TC",sans-serif';cx.textBaseline='middle';
-  const lab=(t,x,y,al)=>{cx.fillStyle=`rgba(245,245,247,${al})`;cx.fillText(t,x,y)};
-  cx.textAlign='left';
-  lab('肌肉',XR+22,(220+YM)/2,.75);lab('脂肪',XR+22,(YM+YF)/2+db*.2,.75);lab('皮膚',XR+22,(YF+YS)/2+db*.6,.75);lab(['硬床板','泡棉床墊','氣墊床'][S.s],XR+22,(YS+YB)/2+db*.5,.75);
-  cx.textAlign='center';lab('骨頭',cur.bx,cur.by,.9);
-  cx.font='500 16px Inter,"Noto Sans TC",sans-serif';lab('例如薦骨',cur.bx,cur.by+26,.55);
-  if(!seen.drag&&$('intro').hidden){const yy=cur.by-BR-46+Math.sin(T*3)*6;cx.fillStyle='#fff';cx.beginPath();cx.roundRect?cx.roundRect(cur.bx-92,yy-22,184,44,22):cx.rect(cur.bx-92,yy-22,184,44);cx.fill();
-    cx.beginPath();cx.moveTo(cur.bx-8,yy+21);cx.lineTo(cur.bx+8,yy+21);cx.lineTo(cur.bx,yy+31);cx.fill();cx.fillStyle='#000';cx.font='700 19px Inter,"Noto Sans TC",sans-serif';cx.fillText('拖住骨頭往下壓 ↓',cur.bx,yy+1)}
+  const bx=cur.bx,by=cur.by;
+  cx.save();cx.beginPath();cx.arc(bx,by,BR,0,6.283);cx.fillStyle='#f2a9c4';cx.fill();cx.clip();
+  cx.strokeStyle='rgba(200,80,130,.35)';cx.lineWidth=1.2;for(let r=BR-6;r>BR-26;r-=5){cx.beginPath();cx.arc(bx,by,r,0,6.283);cx.stroke()}
+  for(const o of OS){for(let r=o.r;r>3;r-=4){cx.beginPath();cx.arc(bx+o.x,by+o.y,r,0,6.283);cx.stroke()}cx.fillStyle='#fbe9f0';cx.beginPath();cx.arc(bx+o.x,by+o.y,3.5,0,6.283);cx.fill()}
+  cx.fillStyle='#6b3a8a';for(const l of LAC){cx.beginPath();cx.ellipse(bx+l.x,by+l.y,2.6,1.2,l.a,0,6.283);cx.fill()}
+  cx.restore();
+  cx.strokeStyle=hover||drag?'#4a2a7a':'#c4547f';cx.lineWidth=hover||drag?4:2.5;cx.beginPath();cx.arc(bx,by,BR,0,6.283);cx.stroke();
+
+  /* annotations */
+  cx.font='700 20px Inter,"Noto Sans TC",sans-serif';cx.textBaseline='middle';cx.textAlign='left';
+  const ann=(t,sub,y,yy)=>{const[dx,dy]=disp(XR-4,yy);cx.strokeStyle='rgba(74,42,122,.45)';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(XR-4+dx,yy+dy);cx.lineTo(XR+30,y);cx.stroke();
+    cx.fillStyle='#26162e';cx.fillText(t,XR+38,y-9);cx.fillStyle='#7c6a80';cx.font='500 15px Inter,"Noto Sans TC",sans-serif';cx.fillText(sub,XR+38,y+13);cx.font='700 20px Inter,"Noto Sans TC",sans-serif'};
+  ann('骨骼肌','橫切面',420,400);ann('脂肪組織','皮下組織',YM+50,(YM+YF)/2);ann('真皮','膠原纖維',YF+60,(YF+YD)/2);ann('表皮','貼著床面',YE+20,YD+8);ann(bed.l,'床面',YB-4,(YE+YB)/2);
+  cx.textAlign='center';cx.fillStyle='#4a2a7a';cx.font='800 20px Inter,"Noto Sans TC",sans-serif';cx.fillText('骨（薦骨）',bx,by-BR-18);
+  if(!seen.drag&&$('intro').hidden){const yy=by-BR-84+Math.sin(T*3)*5;cx.fillStyle='#4a2a7a';cx.beginPath();if(cx.roundRect)cx.roundRect(bx-96,yy-22,192,44,22);else cx.rect(bx-96,yy-22,192,44);cx.fill();
+    cx.beginPath();cx.moveTo(bx-8,yy+21);cx.lineTo(bx+8,yy+21);cx.lineTo(bx,yy+31);cx.fill();cx.fillStyle='#fff';cx.font='800 18px Inter,"Noto Sans TC",sans-serif';cx.fillText('拖住骨頭往下壓 ↓',bx,yy+1)}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
